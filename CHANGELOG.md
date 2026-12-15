@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-12-14) - UNRELEASED, provisional
+## 1.0.0 (2026-12-15) - provisional
 
 First Esconet release of the brand system. It is built from the generator that powered HexaData Brand 2.1.9, so every entry below this one is that system's history, kept for reference. Nothing here is tagged or published.
 
@@ -9,6 +9,7 @@ First Esconet release of the brand system. It is built from the generator that p
 - Names: `--esc-*`, `.esc-*`, `<esconet-*>`, `Esconet*`, package `@esconet/brand`. The public-API contract snapshot was reset for this new product line.
 - Logos: three official files (horizontal on light, horizontal on dark, icon). The other five ids (centred x3, horizontal mono, icon on dark) are marked PLACEHOLDER tiles until the official files arrive. Clear-space and minimum-size rules are PROPOSED, not approved.
 - Brand Kit: `brand/kit/Esconet-Brand-Kit-v1.0.pdf`, a provisional build that shows the placeholders. The three HexaData kit PDFs were removed.
+- CI: the Figma, Adobe Express and Claude Design System sync checks run but do not block until those external assets exist.
 - Licence text, README and docs prose still need an Esconet rewrite and legal review; the hosting origin in `brand/content.json` is a placeholder.
 
 ## 2.1.9 (2026-12-09)
