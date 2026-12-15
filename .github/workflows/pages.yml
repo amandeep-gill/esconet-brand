@@ -1,7 +1,7 @@
 name: Pages
 # Deploys the website AND the hosted channel to GitHub Pages: on every push to main, and monthly so the signed manifest
 # never reaches its 120-day expiry. /v2/ follows main; released /<version>/ folders come from their release archive.
-# Needs: Settings > Pages > Source = "GitHub Actions", and the secret HEXA_SIGNING_JWK (Ed25519 private JWK whose public key is
+# Needs: Settings > Pages > Source = "GitHub Actions", and the secret ESC_SIGNING_JWK (Ed25519 private JWK whose public key is
 # in brand/keys.json), best stored in the environment "signing" limited to main and v* tags.
 # Without the secret the run fails and the last good, signed deployment stays live.
 on:
@@ -48,7 +48,7 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: site-unsigned, path: site-out }
       - name: Sign /v2/ (no npm install in this job)
-        env: { HEXA_SIGNING_JWK: '${{ secrets.HEXA_SIGNING_JWK }}' }
+        env: { ESC_SIGNING_JWK: '${{ secrets.ESC_SIGNING_JWK }}' }
         run: node scripts/sign-channel.mjs --dir site-out --require-signed
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

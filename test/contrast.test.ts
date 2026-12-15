@@ -8,7 +8,7 @@ test('black on white is 21:1 and identical colours are 1:1', () => {
 });
 
 test('contrast is symmetric', () => {
-  assert.equal(contrastRatio('#009BB6', '#F8FAFC'), contrastRatio('#F8FAFC', '#009BB6'));
+  assert.equal(contrastRatio('#00BFA6', '#F8F8F8'), contrastRatio('#F8F8F8', '#00BFA6'));
 });
 
 test('luminance extremes', () => {
@@ -39,5 +39,5 @@ test('hex parsing is strict', () => {
     assert.equal(isHex6(bad), false, String(bad));
   }
   assert.throws(() => parseHex('#abc'));
-  assert.equal(hexToChannels('#009BB6'), '0 155 182');
+  assert.equal(hexToChannels('#00BFA6'), '0 191 166');
 });

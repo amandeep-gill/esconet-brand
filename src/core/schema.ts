@@ -14,7 +14,7 @@ import {
 } from './tokens.js';
 
 /** Resolved, fully-populated manifest: what consumers read. Zero runtime dependencies: validation is hand-written below. */
-export interface HexaManifest {
+export interface EsconetManifest {
   /** 1 = palette + taglines. 2 adds `descriptor` and `assets` (logo content hashes used for cache-busting). */
   readonly schemaVersion: 1 | 2;
   readonly revision: number;
@@ -41,7 +41,7 @@ export interface ManifestWarning {
 
 export type ManifestRejection = 'schema' | 'expired' | 'rollback' | 'contrast';
 export type ParseResult =
-  | { readonly ok: true; readonly manifest: HexaManifest; readonly warnings: readonly ManifestWarning[] }
+  | { readonly ok: true; readonly manifest: EsconetManifest; readonly warnings: readonly ManifestWarning[] }
   | { readonly ok: false; readonly reason: ManifestRejection; readonly detail: string };
 
 export interface ParseOptions {
@@ -82,7 +82,7 @@ function readRecord(v: unknown, path: string): { ok: true; value: [string, unkno
   return { ok: true, value: entries };
 }
 
-export const DEFAULT_MANIFEST: HexaManifest = Object.freeze({
+export const DEFAULT_MANIFEST: EsconetManifest = Object.freeze({
   schemaVersion: 2,
   revision: BRAND_REVISION,
   issuedAt: BRAND_ISSUED_AT,
@@ -201,7 +201,7 @@ function parseManifestUnsafe(input: unknown, options: ParseOptions): ParseResult
   const failures = checkContrast(palette);
   if (failures.length > 0) return { ok: false, reason: 'contrast', detail: failures.join('; ') };
 
-  const manifest: HexaManifest = Object.freeze({
+  const manifest: EsconetManifest = Object.freeze({
     schemaVersion,
     revision,
     issuedAt,
@@ -225,10 +225,10 @@ export function parseManifest(input: unknown, options: ParseOptions = {}): Parse
  * Strict check of an already-resolved manifest (useful for consumers and tests). Keeps the `safeParse` shape the previous
  * schema library exposed, so existing callers keep working: `{ success: true, data }` or `{ success: false, error: { issues } }`.
  */
-export const HexaManifestSchema = {
+export const EsconetManifestSchema = {
   safeParse(
     input: unknown,
-  ): { success: true; data: HexaManifest } | { success: false; error: { issues: { path: (string | number)[]; message: string }[] } } {
+  ): { success: true; data: EsconetManifest } | { success: false; error: { issues: { path: (string | number)[]; message: string }[] } } {
     const r = parseManifest(input, { minRevision: 0, now: 0 });
     if (r.ok && r.warnings.length === 0) return { success: true, data: r.manifest };
     const issues = r.ok

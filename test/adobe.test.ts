@@ -20,7 +20,7 @@ test('the Adobe payload carries the brand colours, fonts and logo fingerprints',
 
 test('the swatch export is a well-formed ASE file with every colour', () => {
   const { colors } = json('adobe/sync-payload.json') as { colors: Record<string, string> };
-  const ase: Buffer = toAse('HexaData', colors);
+  const ase: Buffer = toAse('Esconet', colors);
   assert.equal(ase.toString('ascii', 0, 4), 'ASEF');
   assert.equal(ase.readUInt32BE(4), 0x00010000);
   assert.equal(ase.readUInt32BE(8), Object.keys(colors).length + 2);

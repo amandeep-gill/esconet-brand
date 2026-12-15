@@ -19,7 +19,7 @@ const manifest = (over: Record<string, unknown> = {}) => ({
   schemaVersion: 1,
   revision: 2,
   issuedAt: '2026-11-13T00:00:00Z',
-  tokens: { palette: { cyan: '#009AB4' }, taglines: { primary: 'Updated tagline.' } },
+  tokens: { palette: { teal: '#009AB4' }, taglines: { primary: 'Updated tagline.' } },
   ...over,
 });
 
@@ -54,7 +54,7 @@ test('happy path: signed manifest is verified, parsed and returned', async () =>
   assert.ok(r.ok, JSON.stringify(r));
   if (r.ok) {
     assert.equal(r.manifest.revision, 2);
-    assert.equal(r.manifest.tokens.palette.cyan, '#009AB4');
+    assert.equal(r.manifest.tokens.palette.teal, '#009AB4');
     assert.equal(r.manifest.tokens.taglines.primary, 'Updated tagline.');
   }
 });
@@ -185,7 +185,7 @@ test('signed but invalid content is still rejected (expiry, rollback, contrast, 
   const cases: [Record<string, unknown>, string, number?][] = [
     [manifest({ expiresAt: '2026-11-30T00:00:00Z' }), 'expired'],
     [manifest({ revision: 1 }), 'rollback', 5],
-    [manifest({ tokens: { palette: { copper: '#3A2A00' } } }), 'contrast'],
+    [manifest({ tokens: { palette: { subtleYellow: '#3A2A00' } } }), 'contrast'],
     [manifest({ schemaVersion: 9 }), 'schema'],
   ];
   for (const [m, reason, minRevision] of cases) {

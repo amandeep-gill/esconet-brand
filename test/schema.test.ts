@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_MANIFEST, DEFAULT_PALETTE, HexaManifestSchema, checkContrast, parseManifest } from '../src/core/index.ts';
+import { DEFAULT_MANIFEST, DEFAULT_PALETTE, EsconetManifestSchema, checkContrast, parseManifest } from '../src/core/index.ts';
 
 const base = (tokens: unknown, extra: Record<string, unknown> = {}) => ({
   schemaVersion: 1,
@@ -15,7 +15,7 @@ const ok = (r: ReturnType<typeof parseManifest>) => {
 };
 
 test('DEFAULT_MANIFEST is itself valid, strict and passes the contrast guard', () => {
-  assert.ok(HexaManifestSchema.safeParse(DEFAULT_MANIFEST).success);
+  assert.ok(EsconetManifestSchema.safeParse(DEFAULT_MANIFEST).success);
   assert.deepEqual(checkContrast(DEFAULT_PALETTE), []);
 });
 
@@ -25,38 +25,40 @@ test('empty tokens resolve to brand defaults', () => {
 });
 
 test('valid override is applied and upper-cased', () => {
-  const r = ok(parseManifest(base({ palette: { cyan: '#009AB4' } })));
-  assert.equal(r.manifest.tokens.palette.cyan, '#009AB4');
+  const r = ok(parseManifest(base({ palette: { teal: '#009AB4' } })));
+  assert.equal(r.manifest.tokens.palette.teal, '#009AB4');
   assert.equal(r.warnings.length, 0);
 });
 
 test('bad colours fall back per key with a warning (not all-or-nothing)', () => {
   const r = ok(
     parseManifest(
-      base({ palette: { cyan: '#FFF', deepBlue: '#046AA7FF', green: 'white', copper: 'rgb(0,0,0)', crimson: 12, obsidian: '#121E37' } }),
+      base({
+        palette: { teal: '#FFF', esconetBlue: '#00529FFF', green: 'white', subtleYellow: 'rgb(0,0,0)', crimson: 12, charcoal: '#121E37' },
+      }),
     ),
   );
-  assert.equal(r.manifest.tokens.palette.cyan, DEFAULT_PALETTE.cyan);
-  assert.equal(r.manifest.tokens.palette.obsidian, '#121E37'); // the valid sibling still applied
+  assert.equal(r.manifest.tokens.palette.teal, DEFAULT_PALETTE.teal);
+  assert.equal(r.manifest.tokens.palette.charcoal, '#121E37'); // the valid sibling still applied
   assert.equal(r.warnings.filter((w) => w.code === 'invalid-color').length, 5);
 });
 
 test('pure black / white are refused as tokens (Brand Kit v1.0)', () => {
-  const r = ok(parseManifest(base({ palette: { white: '#ffffff', obsidian: '#000000' } })));
-  assert.equal(r.manifest.tokens.palette.white, DEFAULT_PALETTE.white);
-  assert.equal(r.manifest.tokens.palette.obsidian, DEFAULT_PALETTE.obsidian);
+  const r = ok(parseManifest(base({ palette: { paper: '#ffffff', charcoal: '#000000' } })));
+  assert.equal(r.manifest.tokens.palette.paper, DEFAULT_PALETTE.paper);
+  assert.equal(r.manifest.tokens.palette.charcoal, DEFAULT_PALETTE.charcoal);
   assert.equal(r.warnings.filter((w) => w.code === 'forbidden-color').length, 2);
 });
 
 test('unknown keys are ignored with a warning, including prototype-pollution shaped keys', () => {
   const evil = JSON.parse(
-    '{"palette":{"__proto__":"#112233","constructor":"#112233","teal":"#112233"},"taglines":{"__proto__":"x","tertiary":"x"}}',
+    '{"palette":{"__proto__":"#112233","constructor":"#112233","cyan":"#112233"},"taglines":{"__proto__":"x","tertiary":"x"}}',
   );
   const r = ok(parseManifest(base(evil)));
   // own '__proto__' keys are dropped outright (safe); the rest are reported.
   assert.equal(r.warnings.filter((w) => w.code === 'unknown-key').length, 3);
   assert.ok(!Object.hasOwn(r.manifest.tokens.palette, '__proto__'));
-  assert.equal(({} as Record<string, unknown>).teal, undefined);
+  assert.equal(({} as Record<string, unknown>).cyan, undefined);
   assert.equal(Object.getPrototypeOf(r.manifest.tokens.palette), Object.prototype);
 });
 
@@ -77,19 +79,19 @@ test('markup in a tagline is just data (rendered as text by React)', () => {
   assert.equal(r.manifest.tokens.taglines.primary, '<img src=x onerror=alert(1)>');
 });
 
-test('a slightly different but compliant cyan passes the guard', () => {
-  assert.ok(parseManifest(base({ palette: { cyan: '#009AB4' } })).ok);
+test('a slightly different but compliant teal passes the guard', () => {
+  assert.ok(parseManifest(base({ palette: { teal: '#009AB4' } })).ok);
 });
 
 test('contrast guard rejects a manifest that would break an allowed pair', () => {
-  // Darken copper so obsidian text on copper fails.
-  const r = parseManifest(base({ palette: { copper: '#3A2A00' } }));
+  // Darken subtleYellow so charcoal text on subtleYellow fails.
+  const r = parseManifest(base({ palette: { subtleYellow: '#3A2A00' } }));
   assert.ok(!r.ok && r.reason === 'contrast', JSON.stringify(r));
-  assert.match((r as { detail: string }).detail, /copper/);
+  assert.match((r as { detail: string }).detail, /subtleYellow/);
 });
 
-test('contrast guard rejects making obsidian/white too close', () => {
-  const r = parseManifest(base({ palette: { obsidian: '#9AA5B8' } }));
+test('contrast guard rejects making charcoal/white too close', () => {
+  const r = parseManifest(base({ palette: { charcoal: '#9AA5B8' } }));
   assert.ok(!r.ok && r.reason === 'contrast');
 });
 

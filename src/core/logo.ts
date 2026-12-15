@@ -1,8 +1,8 @@
 /* GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). */
 
 /** Where the evergreen hosted channel lives. Apps may self-host instead and pass their own base. */
-export const BRAND_ORIGIN = "https://hexadata-esconet-technologies.github.io/hexadata-brand";
-export const BRAND_DESCRIPTOR = "servers and workstations";
+export const BRAND_ORIGIN = "https://esconet-technologies.github.io/esconet-brand";
+export const BRAND_DESCRIPTOR = "enterprise technology solutions";
 export const DEFAULT_LOGO_BASE = `${BRAND_ORIGIN}/v2/logo/`;
 
 export type LogoForm = 'icon' | 'centered' | 'horizontal';
@@ -29,14 +29,14 @@ export interface LogoVariant {
 }
 
 export const LOGO_VARIANTS: readonly LogoVariant[] = [
-  { id: 'centered-primary-on-light', form: 'centered', tone: 'primary', background: 'light', opaque: false, sha256: '9295fe94b82e9e6fe2e94f88ead90dd3c96f0b7a13f191bd858b6d5e2bf440e8', width: 442, height: 296 },
-  { id: 'centered-primary-on-dark', form: 'centered', tone: 'primary', background: 'dark', opaque: false, sha256: '48db2b750456409c496f1fdedb10cd43713c7b39c288af94aaba31af89f0cda7', width: 456, height: 293 },
-  { id: 'centered-mono', form: 'centered', tone: 'mono', background: 'dark', opaque: false, sha256: '8e5212c0170ccef8a92729038a376e89cb8906022259381ba5c804d732823acf', width: 479, height: 362 },
-  { id: 'horizontal-primary-on-light', form: 'horizontal', tone: 'primary', background: 'light', opaque: false, sha256: '735e68dcc4dae14cd9494f3889f854df3bacf75fff9ada376290ae4b1b367f98', width: 471, height: 131 },
-  { id: 'horizontal-primary-on-dark', form: 'horizontal', tone: 'primary', background: 'dark', opaque: false, sha256: '7623570ea35acac284278993737566bdee07e138ee7a9c961dd3e5f08cd12498', width: 461, height: 132 },
-  { id: 'horizontal-mono', form: 'horizontal', tone: 'mono', background: 'dark', opaque: false, sha256: '13fbdb43916f1f04037f48e2b7ee0dd7eb08de4e901de1808109589cb344400c', width: 473, height: 141 },
-  { id: 'icon-on-light', form: 'icon', tone: 'primary', background: 'light', opaque: true, sha256: 'af0fad8d00fde41619d042d379db04e264e524f8dfb07678a70adf1893cfb725', width: 4096, height: 4096 },
-  { id: 'icon-on-dark', form: 'icon', tone: 'primary', background: 'dark', opaque: true, sha256: '37c6df1f49cd6fc77e3af0135fc1e6a9136ddf75d9d587aec1740c5c5439c582', width: 4096, height: 4096 },
+  { id: 'centered-primary-on-light', form: 'centered', tone: 'primary', background: 'light', opaque: false, sha256: 'fcee63f88f14e185db8298e5b911eedc42eff377950cfd96a5988254dfa826c0', width: 320, height: 320 },
+  { id: 'centered-primary-on-dark', form: 'centered', tone: 'primary', background: 'dark', opaque: false, sha256: 'bea7145617295b1c3dc86a53e4c691e99c7a387452792d02280e1884a775ab60', width: 320, height: 320 },
+  { id: 'centered-mono', form: 'centered', tone: 'mono', background: 'dark', opaque: false, sha256: '688af77923a9be70b6b6fd340aac684aab573adb2b3f0991f8c504690759903c', width: 320, height: 320 },
+  { id: 'horizontal-primary-on-light', form: 'horizontal', tone: 'primary', background: 'light', opaque: false, sha256: 'd7f3c17e86d9396404a2ed609ae6fd4ef47ac2bf0cb6dd2a6ab29ec8aef9b2e6', width: 454, height: 112 },
+  { id: 'horizontal-primary-on-dark', form: 'horizontal', tone: 'primary', background: 'dark', opaque: false, sha256: 'd2bc879694d53af7d92daa5a31dbb515dfe6e8f60b17cbe487b958ac6897d684', width: 484, height: 120 },
+  { id: 'horizontal-mono', form: 'horizontal', tone: 'mono', background: 'dark', opaque: false, sha256: '9288e9bb52ec6d66ae4db296d86c05d1c549ef4acc4efce007da8842b7035bc1', width: 454, height: 112 },
+  { id: 'icon-on-light', form: 'icon', tone: 'primary', background: 'light', opaque: false, sha256: 'b60c0b21d776b537ec6fe7dc9dde73798d820cd4a9faf05b0e6387d9d1159bbd', width: 283, height: 283 },
+  { id: 'icon-on-dark', form: 'icon', tone: 'primary', background: 'dark', opaque: true, sha256: '0be8521feaa589a1022b2ed99c3a8ea4aca19393fededff9f7e964bbb97eaf84', width: 500, height: 500 },
 ];
 
 /**

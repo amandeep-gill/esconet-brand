@@ -23,7 +23,7 @@ const manifest = {
   schemaVersion: 1,
   revision: 2,
   issuedAt: '2026-11-13T00:00:00Z',
-  tokens: { palette: { cyan: '#009AB4' }, taglines: { primary: 'Signed update applied.' } },
+  tokens: { palette: { teal: '#009AB4' }, taglines: { primary: 'Signed update applied.' } },
 };
 const good = await sign(manifest);
 const tampered = {
@@ -32,7 +32,7 @@ const tampered = {
 };
 
 // --- bundle the demo against dist (not src) --------------------------------
-const out = mkdtempSync(join(tmpdir(), 'hexa-e2e-'));
+const out = mkdtempSync(join(tmpdir(), 'esconet-e2e-'));
 await build({
   entryPoints: [join(root, 'test/e2e/demo.tsx')],
   outfile: join(out, 'demo.js'),
@@ -43,12 +43,12 @@ await build({
   minify: true,
   logLevel: 'warning',
   define: { __KEY__: JSON.stringify(pub), 'process.env.NODE_ENV': '"production"' },
-  alias: { '@hexadata/brand/react': join(root, 'dist/react/index.js') },
+  alias: { '@esconet/brand/react': join(root, 'dist/react/index.js') },
   absWorkingDir: root,
 });
 writeFileSync(
   join(out, 'index.html'),
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>e2e</title><link rel="stylesheet" href="/hexadata.css"></head><body><div id="root"></div><script src="/demo.js"></script></body></html>',
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>e2e</title><link rel="stylesheet" href="/esconet.css"></head><body><div id="root"></div><script src="/demo.js"></script></body></html>',
 );
 
 const brandOrigin = JSON.parse(readFileSync(join(root, 'brand/content.json'), 'utf8')).origin;
@@ -56,27 +56,27 @@ const CSP = `default-src 'none'; script-src 'self'; style-src 'self'; connect-sr
 const gallery = (
   liveOff,
 ) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>gallery</title><link rel="stylesheet" href="/all.css"></head><body>
-<main class="hd-container hd-stack">
-<h1 data-check>Supercomputing, On-demand.</h1><p data-check>Body text <a data-check href="#">link</a></p>
-<p class="hd-muted" data-check>Muted</p>
-<div class="hd-cluster"><button class="hd-btn" data-check>Primary</button><button class="hd-btn hd-btn--secondary" data-check>Secondary</button><button class="hd-btn hd-btn--ghost" data-check>Ghost</button><button class="hd-btn hd-btn--danger" data-check>Danger</button></div>
-<div class="hd-alert hd-alert--danger" data-check>Danger</div><div class="hd-alert hd-alert--warning" data-check>Warning</div><div class="hd-alert hd-alert--success" data-check>Success</div><div class="hd-alert hd-alert--accent" data-check>Accent</div>
-<div class="hd-card" data-check>Card</div><div class="hd-card hd-card--alt" data-check>Alt card <a data-check href="#">link</a></div>
-<span class="hd-badge" data-check>Badge</span><span class="hd-badge hd-badge--accent" data-check>Accent</span>
-<label class="hd-field"><span class="hd-label" data-check>Name</span><input class="hd-input" data-check placeholder="Placeholder"></label>
-<table class="hd-table"><thead><tr><th data-check>H</th></tr></thead><tbody><tr><td data-check>C</td></tr></tbody></table>
-<hexa-logo id="lg" base="/logo/" alt="HexaData"></hexa-logo><hexa-logo id="lgi" form="icon" base="/logo/"></hexa-logo>
-<hexa-tagline id="et" variant="secondary"></hexa-tagline><hexa-theme-toggle></hexa-theme-toggle><hexa-tooltip text="Tip text"><button class="hd-btn" id="tb">Tip</button></hexa-tooltip>
-<footer class="hd-footer" data-check>Footer <a data-check href="#">link</a></footer>
-</main><script src="/elements.js"${liveOff ? ' data-hd-live="off"' : ''}></script></body></html>`;
+<main class="esc-container esc-stack">
+<h1 data-check>Expertise That Speaks Through Technology.</h1><p data-check>Body text <a data-check href="#">link</a></p>
+<p class="esc-muted" data-check>Muted</p>
+<div class="esc-cluster"><button class="esc-btn" data-check>Primary</button><button class="esc-btn esc-btn--secondary" data-check>Secondary</button><button class="esc-btn esc-btn--ghost" data-check>Ghost</button><button class="esc-btn esc-btn--danger" data-check>Danger</button></div>
+<div class="esc-alert esc-alert--danger" data-check>Danger</div><div class="esc-alert esc-alert--warning" data-check>Warning</div><div class="esc-alert esc-alert--success" data-check>Success</div><div class="esc-alert esc-alert--accent" data-check>Accent</div>
+<div class="esc-card" data-check>Card</div><div class="esc-card esc-card--alt" data-check>Alt card <a data-check href="#">link</a></div>
+<span class="esc-badge" data-check>Badge</span><span class="esc-badge esc-badge--accent" data-check>Accent</span>
+<label class="esc-field"><span class="esc-label" data-check>Name</span><input class="esc-input" data-check placeholder="Placeholder"></label>
+<table class="esc-table"><thead><tr><th data-check>H</th></tr></thead><tbody><tr><td data-check>C</td></tr></tbody></table>
+<esconet-logo id="lg" base="/logo/" alt="Esconet"></esconet-logo><esconet-logo id="lgi" form="icon" base="/logo/"></esconet-logo>
+<esconet-tagline id="et" variant="secondary"></esconet-tagline><esconet-theme-toggle></esconet-theme-toggle><esconet-tooltip text="Tip text"><button class="esc-btn" id="tb">Tip</button></esconet-tooltip>
+<footer class="esc-footer" data-check>Footer <a data-check href="#">link</a></footer>
+</main><script src="/elements.js"${liveOff ? ' data-esc-live="off"' : ''}></script></body></html>`;
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   const path = url.pathname;
   const files = { '/': ['index.html', 'text/html'], '/demo.js': ['demo.js', 'text/javascript'] };
   res.setHeader('Content-Security-Policy', CSP);
-  if (path === '/hexadata.css') {
+  if (path === '/esconet.css') {
     res.setHeader('content-type', 'text/css');
-    return res.end(readFileSync(join(root, 'dist/css/hexadata.css')));
+    return res.end(readFileSync(join(root, 'dist/css/esconet.css')));
   }
   if (path === '/all.css') {
     res.setHeader('content-type', 'text/css');
@@ -150,21 +150,21 @@ const css = (page, name) => page.evaluate((n) => getComputedStyle(document.docum
 
 await check('default mode: renders tagline, ZERO requests beyond own origin, no CSP violations', async () => {
   const { ctx, page, requests, consoleErrors } = await open('mode=none', good);
-  assert.equal(await page.textContent('#tag'), 'Supercomputing, On-demand.');
+  assert.equal(await page.textContent('#tag'), 'Expertise That Speaks Through Technology.');
   assert.ok(
     requests.every((r) => r.url.startsWith(origin)),
     'third-party request: ' + requests.map((r) => r.url).join(', '),
   );
   assert.deepEqual(consoleErrors, []);
-  assert.equal(await css(page, '--hd-cyan'), '#009BB6');
+  assert.equal(await css(page, '--esc-teal'), '#00BFA6');
   await ctx.close();
 });
 
 await check('signed update: applied via CSSOM under strict CSP; request has no cookies/referrer', async () => {
   const { ctx, page, requests, consoleErrors } = await open('mode=remote', good);
   await page.waitForFunction(() => document.getElementById('tag').textContent === 'Signed update applied.');
-  assert.equal(await css(page, '--hd-cyan'), '#009AB4');
-  assert.equal(await css(page, '--hd-cyan-rgb'), '0 154 180');
+  assert.equal(await css(page, '--esc-teal'), '#009AB4');
+  assert.equal(await css(page, '--esc-teal-rgb'), '0 154 180');
   const m = requests.find((r) => new URL(r.url).origin === 'https://brand.example.com');
   assert.ok(m, 'manifest request missing');
   assert.equal(m.headers.cookie, undefined);
@@ -177,8 +177,8 @@ await check('signed update: applied via CSSOM under strict CSP; request has no c
 await check('tampered manifest is rejected: defaults stay, issue reported as bad-signature', async () => {
   const { ctx, page } = await open('mode=remote', tampered);
   await page.waitForFunction(() => window.__issues.length > 0);
-  assert.equal(await page.textContent('#tag'), 'Supercomputing, On-demand.');
-  assert.equal(await css(page, '--hd-cyan'), '#009BB6');
+  assert.equal(await page.textContent('#tag'), 'Expertise That Speaks Through Technology.');
+  assert.equal(await css(page, '--esc-teal'), '#00BFA6');
   assert.equal((await page.evaluate(() => window.__issues[0])).reason, 'bad-signature');
   await ctx.close();
 });
@@ -198,26 +198,26 @@ await check('nothing is stored: no localStorage, sessionStorage, cookies, Indexe
   await ctx.close();
 });
 
-await check('semantic CSS follows prefers-color-scheme and data-theme (light=white/obsidian, dark=obsidian/white)', async () => {
+await check('semantic CSS follows prefers-color-scheme and data-theme (light=white/charcoal, dark=charcoal/white)', async () => {
   const probe = (page) =>
     page.evaluate(() => {
       const el = document.createElement('div');
-      el.style.background = 'var(--hd-bg)';
-      el.style.color = 'var(--hd-fg)';
+      el.style.background = 'var(--esc-bg)';
+      el.style.color = 'var(--esc-fg)';
       document.body.append(el);
       const c = getComputedStyle(el);
       return [c.backgroundColor, c.color];
     });
   const l = await open('mode=none', good, { colorScheme: 'light' });
-  assert.deepEqual(await probe(l.page), ['rgb(248, 250, 252)', 'rgb(18, 30, 54)']);
+  assert.deepEqual(await probe(l.page), ['rgb(248, 248, 248)', 'rgb(17, 24, 39)']);
   // explicit override beats the OS preference
   await l.page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
-  assert.deepEqual(await probe(l.page), ['rgb(18, 30, 54)', 'rgb(248, 250, 252)']);
+  assert.deepEqual(await probe(l.page), ['rgb(17, 24, 39)', 'rgb(248, 248, 248)']);
   await l.ctx.close();
   const d = await open('mode=none', good, { colorScheme: 'dark' });
-  assert.deepEqual(await probe(d.page), ['rgb(18, 30, 54)', 'rgb(248, 250, 252)']);
+  assert.deepEqual(await probe(d.page), ['rgb(17, 24, 39)', 'rgb(248, 248, 248)']);
   await d.page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
-  assert.deepEqual(await probe(d.page), ['rgb(248, 250, 252)', 'rgb(18, 30, 54)']);
+  assert.deepEqual(await probe(d.page), ['rgb(248, 248, 248)', 'rgb(17, 24, 39)']);
   await d.ctx.close();
 });
 
@@ -236,8 +236,8 @@ for (const [scheme, shown, hidden] of [
     await page.goto(`${origin}/gallery?live=off`);
     await page.waitForLoadState('networkidle');
     const vis = (sel) => page.locator(sel).isVisible();
-    assert.equal(await vis(`#lg .hd-logo__img--${shown}`), true);
-    assert.equal(await vis(`#lg .hd-logo__img--${hidden}`), false);
+    assert.equal(await vis(`#lg .esc-logo__img--${shown}`), true);
+    assert.equal(await vis(`#lg .esc-logo__img--${hidden}`), false);
     const ok = await page.evaluate(() =>
       [...document.querySelectorAll('#lg img, #lgi img')]
         .filter((i) => getComputedStyle(i).display !== 'none')
@@ -246,7 +246,7 @@ for (const [scheme, shown, hidden] of [
     assert.ok(ok.length === 2 && ok.every(Boolean), 'visible logos must load');
     // a forced theme wins over the OS preference
     await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), scheme === 'light' ? 'dark' : 'light');
-    assert.equal(await vis(`#lg .hd-logo__img--${hidden}`), true);
+    assert.equal(await vis(`#lg .esc-logo__img--${hidden}`), true);
     assert.deepEqual(bad, []);
     await ctx.close();
   });
@@ -291,13 +291,17 @@ await check(
     assert.equal(manifestRequests.length, 1, `one manifest request; saw: ${on.requests.map((r) => r.url).join(' | ')}`);
     assert.equal(manifestRequests[0].headers.cookie, undefined);
     assert.equal(manifestRequests[0].headers.referer, undefined);
-    assert.equal(await on.page.textContent('#et'), 'Engineered in India. Built for the World.', 'forged tagline must not apply');
+    assert.equal(
+      await on.page.textContent('#et'),
+      'Precise in knowledge. Confident in communication. Credible in every claim.',
+      'forged tagline must not apply',
+    );
     await on.ctx.close();
     const off = await open('?live=off');
     assert.deepEqual(
       off.requests.filter((r) => r.url.startsWith(brandOrigin)),
       [],
-      'data-hd-live="off" means zero brand-origin requests',
+      'data-esc-live="off" means zero brand-origin requests',
     );
     await off.ctx.close();
   },
@@ -314,14 +318,14 @@ await check('custom elements: tagline text, theme toggle (no storage), accessibl
   });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(`${origin}/gallery?live=off`);
-  assert.equal(await page.textContent('#et'), 'Engineered in India. Built for the World.');
-  const toggle = page.locator('hexa-theme-toggle button');
+  assert.equal(await page.textContent('#et'), 'Precise in knowledge. Confident in communication. Credible in every claim.');
+  const toggle = page.locator('esconet-theme-toggle button');
   assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
   await toggle.click();
   assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme')), 'dark');
   assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
-  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(18, 30, 54)');
-  const tip = page.locator('.hd-tooltip');
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(17, 24, 39)');
+  const tip = page.locator('.esc-tooltip');
   assert.equal(await tip.isHidden(), true);
   await page.focus('#tb');
   assert.equal(await tip.isVisible(), true);

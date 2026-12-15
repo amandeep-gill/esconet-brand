@@ -4,9 +4,9 @@
 //   <out>/v2/          evergreen: redeployed on every release; apps that point here update with no release
 //   <out>/<version>/   immutable copy of the same files (pin this + the SRI hashes in integrity.json for reproducibility)
 //
-// Layout of each:  css/{all,hexadata,base,components,fonts,fonts-fallback}.css  css/fonts/*.woff2   fonts/ttf/*.ttf
-//                  js/hexadata.js (custom elements + live update)   logo/*   tokens.json   manifest.json   integrity.json   version.json
-// The signing key comes from $HEXA_SIGNING_JWK or --key. Without one the manifest is written as manifest.unsigned.json
+// Layout of each:  css/{all,esconet,base,components,fonts,fonts-fallback}.css  css/fonts/*.woff2   fonts/ttf/*.ttf
+//                  js/esconet.js (custom elements + live update)   logo/*   tokens.json   manifest.json   integrity.json   version.json
+// The signing key comes from $ESC_SIGNING_JWK or --key. Without one the manifest is written as manifest.unsigned.json
 // (clients ignore it) and version.json says signed:false: fine for previews, never for production (--require-signed fails instead).
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -60,7 +60,7 @@ if (jwk) {
     );
   envelope = await signManifest(payload, jwk, kid);
 } else if (requireSigned) {
-  throw new Error('build-channel: --require-signed but no signing key ($HEXA_SIGNING_JWK or --key)');
+  throw new Error('build-channel: --require-signed but no signing key ($ESC_SIGNING_JWK or --key)');
 }
 
 // ---- tokens.json (resolved view for tooling) -------------------------------
@@ -78,7 +78,7 @@ const tokens = {
   fonts: core.FONTS,
   foundations: core.FOUNDATIONS,
   logo: core.LOGO_VARIANTS.map((v) => ({ ...v, file: `logo/${v.id}${v.form === 'icon' ? '-256' : ''}.png` })),
-  license: 'Software: Apache-2.0. HexaData Brand Assets: see BRAND-LICENSE.md in the repository.',
+  license: 'Software: Apache-2.0. Esconet Brand Assets: see BRAND-LICENSE.md in the repository.',
 };
 
 // ---- assemble ---------------------------------------------------------------
@@ -86,10 +86,10 @@ const stage = join(outDir, '.stage');
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(stage, { recursive: true });
 const put = (from, to) => cpSync(join(root, from), join(stage, to), { recursive: true });
-for (const f of ['all', 'hexadata', 'base', 'components', 'fonts', 'fonts-fallback']) put(`dist/css/${f}.css`, `css/${f}.css`);
+for (const f of ['all', 'esconet', 'base', 'components', 'fonts', 'fonts-fallback']) put(`dist/css/${f}.css`, `css/${f}.css`);
 put('dist/css/fonts', 'css/fonts');
 put('dist/fonts/ttf', 'fonts/ttf');
-put('dist/elements/auto.js', 'js/hexadata.js');
+put('dist/elements/auto.js', 'js/esconet.js');
 put('dist/logo', 'logo');
 put('dist/licenses', 'licenses');
 // README artwork (hero banner and palette bar), generated from the brand data so the README never shows a stale brand.

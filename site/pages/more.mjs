@@ -17,13 +17,13 @@ export function examplesIndex(ctx) {
       'list',
       'Pages',
       null,
-      html`<div class="hd-grid">
+      html`<div class="esc-grid">
         ${items.map(
           ([href, t, d]) =>
-            html`<a class="hd-card hd-card--interactive site-card-link" href="${base}examples/${href}"
+            html`<a class="esc-card esc-card--interactive site-card-link" href="${base}examples/${href}"
               ><h3>${t}</h3>
               <p>${d}</p>
-              <span class="hd-link">Open example</span></a
+              <span class="esc-link">Open example</span></a
             >`,
         )}
       </div>`,
@@ -41,17 +41,17 @@ export function exampleLanding(ctx) {
   return page(ctx, {
     path: 'examples/landing/',
     title: 'Example: landing page',
-    body: html`<section class="hd-hero">
-        <div class="hd-container hd-stack">
-          <p class="hd-eyebrow">HexaData servers and workstations</p>
+    body: html`<section class="esc-hero">
+        <div class="esc-container esc-stack">
+          <p class="esc-eyebrow">Esconet servers and workstations</p>
           <h1>${data.taglines.primary}</h1>
           <p class="site-lede">
-            ${data.descriptor}: HexaData is an enterprise hardware engineering vendor specialising in high-performance computing platforms
+            ${data.descriptor}: Esconet is an enterprise hardware engineering vendor specialising in high-performance computing platforms
             and custom GPU servers.
           </p>
-          <div class="hd-cluster">
-            <a class="hd-btn hd-btn--lg" href="#">Talk to an engineer</a
-            ><a class="hd-btn hd-btn--secondary hd-btn--lg" href="#">Browse systems</a>
+          <div class="esc-cluster">
+            <a class="esc-btn esc-btn--lg" href="#">Talk to an engineer</a
+            ><a class="esc-btn esc-btn--secondary esc-btn--lg" href="#">Browse systems</a>
           </div>
         </div>
       </section>
@@ -59,23 +59,23 @@ export function exampleLanding(ctx) {
         'products',
         'Built for the workloads that matter',
         null,
-        html`<div class="hd-grid">
+        html`<div class="esc-grid">
           ${products.map(
             ([t, d], i) =>
-              html`<div class="hd-card ${i === 1 ? 'hd-card--alt' : ''}">
-                <span class="hd-badge ${i === 1 ? '' : 'hd-badge--accent'}">${i === 1 ? 'Popular' : 'New'}</span>
+              html`<div class="esc-card ${i === 1 ? 'esc-card--alt' : ''}">
+                <span class="esc-badge ${i === 1 ? '' : 'esc-badge--accent'}">${i === 1 ? 'Popular' : 'New'}</span>
                 <h3>${t}</h3>
                 <p>${d}</p>
-                <a class="hd-link" href="#">Learn more</a>
+                <a class="esc-link" href="#">Learn more</a>
               </div>`,
           )}
         </div>`,
       )}
-      <section class="hd-section hd-surface-alt">
-        <div class="hd-container hd-stack">
+      <section class="esc-section esc-surface-alt">
+        <div class="esc-container esc-stack">
           <h2>${data.taglines.secondary}</h2>
           <p>Designed, validated and supported by one team.</p>
-          <div><a class="hd-btn" href="#">Request a quote</a></div>
+          <div><a class="esc-btn" href="#">Request a quote</a></div>
         </div>
       </section>`,
   });
@@ -97,22 +97,22 @@ export function exampleDashboard(ctx) {
     path: 'examples/dashboard/',
     title: 'Example: dashboard',
     body: html`${pageHead('Example', 'Fleet overview', 'A dense application screen: stats, a table and status that never relies on colour alone.')}
-      <div class="hd-container hd-stack">
-        <div class="hd-alert hd-alert--warning" role="alert">
+      <div class="esc-container esc-stack">
+        <div class="esc-alert esc-alert--warning" role="alert">
           <strong>Maintenance window.</strong> Rack C3 cooling service starts at 02:00 IST.
         </div>
-        <div class="hd-grid">
+        <div class="esc-grid">
           ${stats.map(
             ([l, n, tone, word]) =>
-              html`<div class="hd-card">
-                <p class="hd-muted">${l}</p>
+              html`<div class="esc-card">
+                <p class="esc-muted">${l}</p>
                 <p class="site-stat">${n}</p>
-                <span class="hd-badge hd-badge--${tone}">${word}</span>
+                <span class="esc-badge esc-badge--${tone}">${word}</span>
               </div>`,
           )}
         </div>
-        <div class="hd-table-wrap">
-          <table class="hd-table">
+        <div class="esc-table-wrap">
+          <table class="esc-table">
             <caption>
               Recent jobs
             </caption>
@@ -129,7 +129,7 @@ export function exampleDashboard(ctx) {
                   html`<tr>
                     <th scope="row">${n}</th>
                     <td>${s}</td>
-                    <td><span class="hd-badge hd-badge--${tone}">${st}</span></td>
+                    <td><span class="esc-badge esc-badge--${tone}">${st}</span></td>
                   </tr>`,
               )}
             </tbody>
@@ -143,36 +143,36 @@ export function exampleSignIn(ctx) {
   return page(ctx, {
     path: 'examples/sign-in/',
     title: 'Example: sign in',
-    body: html`<section class="hd-section">
-      <div class="hd-container site-narrow">
-        <div class="hd-card hd-stack">
+    body: html`<section class="esc-section">
+      <div class="esc-container site-narrow">
+        <div class="esc-card esc-stack">
           <div>${logoMarkup(ctx, { size: 'lg' })}</div>
           <h1 class="site-h2">Sign in</h1>
-          <div class="hd-alert hd-alert--danger" role="alert">
+          <div class="esc-alert esc-alert--danger" role="alert">
             <strong>Could not sign in.</strong> Check your email and password and try again.
           </div>
-          <form class="hd-stack" novalidate>
-            <div class="hd-field">
-              <label class="hd-label" for="si-email">Email</label
+          <form class="esc-stack" novalidate>
+            <div class="esc-field">
+              <label class="esc-label" for="si-email">Email</label
               ><input
-                class="hd-input"
+                class="esc-input"
                 id="si-email"
                 type="email"
                 autocomplete="username"
                 aria-invalid="true"
                 aria-describedby="si-email-err"
               />
-              <p class="hd-error" id="si-email-err">Enter a valid email address.</p>
+              <p class="esc-error" id="si-email-err">Enter a valid email address.</p>
             </div>
-            <div class="hd-field">
-              <label class="hd-label" for="si-pw">Password</label
-              ><input class="hd-input" id="si-pw" type="password" autocomplete="current-password" aria-describedby="si-pw-help" />
-              <p class="hd-help" id="si-pw-help">At least 12 characters.</p>
+            <div class="esc-field">
+              <label class="esc-label" for="si-pw">Password</label
+              ><input class="esc-input" id="si-pw" type="password" autocomplete="current-password" aria-describedby="si-pw-help" />
+              <p class="esc-help" id="si-pw-help">At least 12 characters.</p>
             </div>
-            <label class="hd-choice"><input class="hd-check" type="checkbox" /> Keep me signed in on this device</label>
-            <button class="hd-btn hd-btn--block" type="submit">Sign in</button>
+            <label class="esc-choice"><input class="esc-check" type="checkbox" /> Keep me signed in on this device</label>
+            <button class="esc-btn esc-btn--block" type="submit">Sign in</button>
           </form>
-          <p><a class="hd-link" href="#">Forgot your password?</a></p>
+          <p><a class="esc-link" href="#">Forgot your password?</a></p>
         </div>
       </div>
     </section>`,
@@ -187,12 +187,12 @@ export function stacksPage(ctx) {
       'css',
       'CSS (any framework)',
       'Self-hosted fonts, tokens, base styles and components.',
-      `npm install @hexadata/brand
+      `npm install @esconet/brand
 
 /* app.css */
-@import '@hexadata/brand/fonts-fallback.css';
-@import '@hexadata/brand/fonts.css';
-@import '@hexadata/brand/all.css';`,
+@import '@esconet/brand/fonts-fallback.css';
+@import '@esconet/brand/fonts.css';
+@import '@esconet/brand/all.css';`,
     ],
     [
       'html',
@@ -200,58 +200,58 @@ export function stacksPage(ctx) {
       'Point at the evergreen hosted channel: it updates with no release. Pin /<version>/ plus the SRI hashes in integrity.json for reproducible builds.',
       `<link rel="stylesheet" href="${o}/v2/css/fonts.css">
 <link rel="stylesheet" href="${o}/v2/css/all.css">
-<script src="${o}/v2/js/hexadata.js" defer></script>
+<script src="${o}/v2/js/esconet.js" defer></script>
 
-<hexa-logo form="horizontal"></hexa-logo>
-<button class="hd-btn">Get started</button>`,
+<esconet-logo form="horizontal"></esconet-logo>
+<button class="esc-btn">Get started</button>`,
     ],
     [
       'react',
       'React and Next.js (App Router safe)',
       'Provider, logo, tagline and component wrappers. Live brand updates are on by default; pass live={false} for none.',
-      `import '@hexadata/brand/all.css';
-import { HexaProvider, HexaLogo, Button } from '@hexadata/brand/react';
+      `import '@esconet/brand/all.css';
+import { EsconetProvider, EsconetLogo, Button } from '@esconet/brand/react';
 
 export default function Layout({ children }) {
   return (
-    <HexaProvider>
-      <HexaLogo />
+    <EsconetProvider>
+      <EsconetLogo />
       {children}
-    </HexaProvider>
+    </EsconetProvider>
   );
 }`,
     ],
     [
       'tw4',
       'Tailwind CSS v4',
-      'Strict by default: only brand colours exist, bg-hd-cyan/50 works.',
+      'Strict by default: only brand colours exist, bg-esc-teal/50 works.',
       `@import 'tailwindcss';
-@import '@hexadata/brand/css';
-@import '@hexadata/brand/tailwind/theme.css';`,
+@import '@esconet/brand/css';
+@import '@esconet/brand/tailwind/theme.css';`,
     ],
     [
       'tw3',
       'Tailwind CSS v3',
       'A preset; pass createPreset({ extend: true }) to keep Tailwind defaults.',
       `// tailwind.config.js
-module.exports = { presets: [require('@hexadata/brand/tailwind')] };`,
+module.exports = { presets: [require('@esconet/brand/tailwind')] };`,
     ],
     [
       'elements',
       'Vue, Svelte, Angular and others',
       'Framework-agnostic custom elements; no wrapper needed.',
-      `import { defineHexaElements } from '@hexadata/brand/elements';
-defineHexaElements();
+      `import { defineEsconetElements } from '@esconet/brand/elements';
+defineEsconetElements();
 
-<hexa-tagline variant="secondary"></hexa-tagline>
-<hexa-theme-toggle label="Dark mode"></hexa-theme-toggle>`,
+<esconet-tagline variant="secondary"></esconet-tagline>
+<esconet-theme-toggle label="Dark mode"></esconet-theme-toggle>`,
     ],
     [
       'native',
       'React Native',
-      'Theme object with colours per mode, foundations in dp and font names. Copy the official TTFs from @hexadata/brand/fonts/ttf.',
-      `import { HexaNativeProvider, useHexaNativeTheme } from '@hexadata/brand/native';
-const theme = useHexaNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light');
+      'Theme object with colours per mode, foundations in dp and font names. Copy the official TTFs from @esconet/brand/fonts/ttf.',
+      `import { EsconetNativeProvider, useEsconetNativeTheme } from '@esconet/brand/native';
+const theme = useEsconetNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light');
 // theme.colors.bg, theme.fonts.display.bold, theme.space['4']`,
     ],
     [
@@ -280,7 +280,7 @@ export function downloadsPage(ctx) {
       <td>${note}</td>
     </tr>`;
   const kit = ctx.pdf
-    ? html`${tr(`Brand Kit v${data.kit} (PDF)`, `downloads/HexaData-Brand-Kit-v${data.kit}.pdf`, 'Current guidelines')}`
+    ? html`${tr(`Brand Kit v${data.kit} (PDF)`, `downloads/Esconet-Brand-Kit-v${data.kit}.pdf`, 'Current guidelines')}`
     : '';
   return page(ctx, {
     path: 'downloads/',
@@ -290,9 +290,9 @@ export function downloadsPage(ctx) {
       'docs',
       'Guidelines',
       null,
-      html`<div class="hd-table-wrap">
-        <table class="hd-table">
-          <caption class="hd-sr-only">
+      html`<div class="esc-table-wrap">
+        <table class="esc-table">
+          <caption class="esc-sr-only">
             Documents
           </caption>
           <thead>
@@ -312,9 +312,9 @@ export function downloadsPage(ctx) {
       'data',
       'Tokens and code',
       null,
-      html`<div class="hd-table-wrap">
-        <table class="hd-table">
-          <caption class="hd-sr-only">
+      html`<div class="esc-table-wrap">
+        <table class="esc-table">
+          <caption class="esc-sr-only">
             Tokens and code
           </caption>
           <thead>
@@ -328,7 +328,7 @@ export function downloadsPage(ctx) {
             ${tr('Resolved tokens', 'v2/tokens.json', 'Palette, roles, foundations, taglines, logo list')}
             ${tr('Signed manifest', 'v2/manifest.json', 'What live updates verify (Ed25519)')}
             ${tr('All styles', 'v2/css/all.css', 'Tokens + base + components')}
-            ${tr('Custom elements', 'v2/js/hexadata.js', 'hexa-logo, hexa-tagline, hexa-theme-toggle, hexa-tooltip')}
+            ${tr('Custom elements', 'v2/js/esconet.js', 'esconet-logo, esconet-tagline, esconet-theme-toggle, esconet-tooltip')}
             ${tr('Integrity hashes', 'v2/integrity.json', 'SRI sha384 for CSS and JS')}
           </tbody>
         </table>
@@ -338,9 +338,9 @@ export function downloadsPage(ctx) {
       'fonts',
       'Fonts (SIL OFL 1.1)',
       'Official static TTFs, unmodified. Free to use under the OFL; the licence text is included.',
-      html`<div class="hd-table-wrap">
-        <table class="hd-table">
-          <caption class="hd-sr-only">
+      html`<div class="esc-table-wrap">
+        <table class="esc-table">
+          <caption class="esc-sr-only">
             Fonts
           </caption>
           <thead>
@@ -372,7 +372,7 @@ export function changelogPage(ctx) {
     path: 'changelog/',
     title: 'Changelog',
     body: html`${pageHead('Project', 'Changelog')}
-      <div class="hd-container site-prose">${markdown(ctx.data.changelog.replace(/^# Changelog\s*/, ''), { baseHeading: 2, repoBase: 'https://github.com/HexaData-Esconet-Technologies/hexadata-brand/blob/main/' })}</div>`,
+      <div class="esc-container site-prose">${markdown(ctx.data.changelog.replace(/^# Changelog\s*/, ''), { baseHeading: 2, repoBase: 'https://github.com/Esconet-Technologies/esconet-brand/blob/main/' })}</div>`,
   });
 }
 
@@ -383,7 +383,7 @@ export function legalPage(ctx) {
     path: 'legal/',
     title: 'Brand licence and trademarks',
     body: html`${pageHead('Legal', 'Brand licence and trademark policy')}
-      <div class="hd-container site-prose">${markdown(body, { baseHeading: 2, repoBase: 'https://github.com/HexaData-Esconet-Technologies/hexadata-brand/blob/main/' })}</div>`,
+      <div class="esc-container site-prose">${markdown(body, { baseHeading: 2, repoBase: 'https://github.com/Esconet-Technologies/esconet-brand/blob/main/' })}</div>`,
   });
 }
 
@@ -391,12 +391,12 @@ export function notFound(ctx) {
   return page(ctx, {
     path: '404.html',
     title: 'Page not found',
-    body: html`<section class="hd-hero">
-      <div class="hd-container hd-stack">
-        <p class="hd-eyebrow">404</p>
+    body: html`<section class="esc-hero">
+      <div class="esc-container esc-stack">
+        <p class="esc-eyebrow">404</p>
         <h1>Page not found</h1>
         <p class="site-lede">That page does not exist. Try the navigation above, or start from the home page.</p>
-        <div><a class="hd-btn" href="${ctx.base}">Home</a></div>
+        <div><a class="esc-btn" href="${ctx.base}">Home</a></div>
       </div>
     </section>`,
   });

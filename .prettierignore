@@ -2,7 +2,7 @@ dist
 node_modules
 package-lock.json
 src/core/tokens.ts
-src/css/hexadata.css
+src/css/esconet.css
 src/tailwind/preset.cjs
 src/tailwind/theme.css
 docs/contrast-matrix.md

@@ -1,134 +1,130 @@
 {
   "$generated": "GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).",
-  "version": "2.1.9",
-  "revision": 2,
+  "version": "1.0.0",
+  "revision": 1,
   "colors": {
-    "cyan": {
-      "hex": "#009BB6",
-      "css": "--hd-cyan"
+    "charcoal": {
+      "hex": "#111827",
+      "css": "--esc-charcoal"
     },
-    "deep-blue": {
-      "hex": "#046AA7",
-      "css": "--hd-deep-blue"
+    "esconet-blue": {
+      "hex": "#00529F",
+      "css": "--esc-esconet-blue"
     },
-    "obsidian": {
-      "hex": "#121E36",
-      "css": "--hd-obsidian"
+    "light-blue": {
+      "hex": "#00AAED",
+      "css": "--esc-light-blue"
     },
-    "vivid-cerulean": {
-      "hex": "#01A3E5",
-      "css": "--hd-vivid-cerulean"
+    "teal": {
+      "hex": "#00BFA6",
+      "css": "--esc-teal"
     },
-    "midnight": {
-      "hex": "#040F49",
-      "css": "--hd-midnight"
+    "subtle-yellow": {
+      "hex": "#F9C730",
+      "css": "--esc-subtle-yellow"
     },
-    "grey": {
-      "hex": "#A3B1C6",
-      "css": "--hd-grey"
+    "light-grey": {
+      "hex": "#DDDADA",
+      "css": "--esc-light-grey"
     },
-    "white": {
-      "hex": "#F8FAFC",
-      "css": "--hd-white"
+    "paper": {
+      "hex": "#F8F8F8",
+      "css": "--esc-paper"
     },
     "crimson": {
       "hex": "#FF3B30",
-      "css": "--hd-crimson"
-    },
-    "copper": {
-      "hex": "#F59E0B",
-      "css": "--hd-copper"
+      "css": "--esc-crimson"
     },
     "green": {
       "hex": "#10B981",
-      "css": "--hd-green"
+      "css": "--esc-green"
     }
   },
   "roles": {
     "bg": {
-      "light": "white",
-      "dark": "obsidian",
-      "css": "--hd-bg"
+      "light": "paper",
+      "dark": "charcoal",
+      "css": "--esc-bg"
     },
     "fg": {
-      "light": "obsidian",
-      "dark": "white",
-      "css": "--hd-fg"
+      "light": "charcoal",
+      "dark": "paper",
+      "css": "--esc-fg"
     },
     "fg-strong": {
-      "light": "midnight",
-      "dark": "white",
-      "css": "--hd-fg-strong"
+      "light": "charcoal",
+      "dark": "paper",
+      "css": "--esc-fg-strong"
     },
     "fg-muted": {
-      "light": "obsidian",
-      "dark": "grey",
-      "css": "--hd-fg-muted"
+      "light": "charcoal",
+      "dark": "light-grey",
+      "css": "--esc-fg-muted"
     },
     "bg-alt": {
-      "light": "white",
-      "dark": "midnight",
-      "css": "--hd-bg-alt"
+      "light": "paper",
+      "dark": "charcoal",
+      "css": "--esc-bg-alt"
     },
     "fg-on-alt": {
-      "light": "obsidian",
-      "dark": "white",
-      "css": "--hd-fg-on-alt"
+      "light": "charcoal",
+      "dark": "paper",
+      "css": "--esc-fg-on-alt"
     },
     "accent": {
-      "light": "deep-blue",
-      "dark": "vivid-cerulean",
-      "css": "--hd-accent"
+      "light": "esconet-blue",
+      "dark": "light-blue",
+      "css": "--esc-accent"
     },
     "border-strong": {
-      "light": "obsidian",
-      "dark": "grey",
-      "css": "--hd-border-strong"
+      "light": "charcoal",
+      "dark": "light-grey",
+      "css": "--esc-border-strong"
     },
     "border-subtle": {
-      "light": "grey",
-      "dark": "grey",
-      "css": "--hd-border-subtle"
+      "light": "light-grey",
+      "dark": "light-grey",
+      "css": "--esc-border-subtle"
     },
     "accent-fill": {
-      "light": "deep-blue",
-      "dark": "vivid-cerulean",
-      "css": "--hd-accent-fill"
+      "light": "esconet-blue",
+      "dark": "light-blue",
+      "css": "--esc-accent-fill"
     },
     "on-accent-fill": {
-      "light": "white",
-      "dark": "obsidian",
-      "css": "--hd-on-accent-fill"
+      "light": "paper",
+      "dark": "charcoal",
+      "css": "--esc-on-accent-fill"
     },
     "accent-fill-hover": {
-      "light": "midnight",
-      "dark": "cyan",
-      "css": "--hd-accent-fill-hover"
+      "light": "charcoal",
+      "dark": "teal",
+      "css": "--esc-accent-fill-hover"
     },
     "indicator": {
-      "light": "cyan",
-      "dark": "vivid-cerulean",
-      "css": "--hd-indicator"
+      "light": "esconet-blue",
+      "dark": "light-blue",
+      "css": "--esc-indicator"
     },
     "danger": {
       "light": "crimson",
       "dark": "crimson",
-      "css": "--hd-danger"
+      "css": "--esc-danger"
     },
     "warning": {
-      "light": "copper",
-      "dark": "copper",
-      "css": "--hd-warning"
+      "light": "subtle-yellow",
+      "dark": "subtle-yellow",
+      "css": "--esc-warning"
     },
     "success": {
       "light": "green",
       "dark": "green",
-      "css": "--hd-success"
+      "css": "--esc-success"
     },
     "on-status": {
-      "light": "obsidian",
-      "dark": "obsidian",
-      "css": "--hd-on-status"
+      "light": "charcoal",
+      "dark": "charcoal",
+      "css": "--esc-on-status"
     }
   },
   "space": {
@@ -169,7 +165,7 @@
   },
   "fonts": {
     "display": {
-      "family": "Space Grotesk",
+      "family": "Manrope",
       "weights": [
         400,
         500,
@@ -178,7 +174,7 @@
       ]
     },
     "body": {
-      "family": "Inter Tight",
+      "family": "Inter",
       "weights": [
         400,
         500,
@@ -187,7 +183,7 @@
       ]
     },
     "mono": {
-      "family": "JetBrains Mono",
+      "family": "ui-monospace",
       "weights": [
         400,
         500,
@@ -239,7 +235,7 @@
     }
   ],
   "taglines": {
-    "primary": "Supercomputing, On-demand.",
-    "secondary": "Engineered in India. Built for the World."
+    "primary": "Expertise That Speaks Through Technology.",
+    "secondary": "Precise in knowledge. Confident in communication. Credible in every claim."
   }
 }

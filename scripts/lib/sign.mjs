@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 
 export const b64u = (bytes) => Buffer.from(bytes).toString('base64url');
 
-/** Loads the signing key from HEXA_SIGNING_JWK (JSON, for CI secrets) or a file path. Returns undefined when neither is provided. */
+/** Loads the signing key from ESC_SIGNING_JWK (JSON, for CI secrets) or a file path. Returns undefined when neither is provided. */
 export function loadSigningJwk(filePath) {
-  const raw = process.env.HEXA_SIGNING_JWK ?? (filePath ? readFileSync(filePath, 'utf8') : undefined);
+  const raw = process.env.ESC_SIGNING_JWK ?? (filePath ? readFileSync(filePath, 'utf8') : undefined);
   if (!raw) return undefined;
   const jwk = JSON.parse(raw);
   if (jwk.kty !== 'OKP' || jwk.crv !== 'Ed25519' || typeof jwk.d !== 'string')

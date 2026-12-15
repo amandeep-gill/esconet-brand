@@ -16,24 +16,24 @@ async function build(candidates: string[]): Promise<string> {
 
 test('v4 theme: brand utilities exist and reference the CSS variables (OTA-overridable)', async () => {
   const css = await build([
-    'bg-hd-cyan',
-    'text-hd-deep-blue',
-    'bg-hd-bg',
-    'text-hd-fg',
-    'border-hd-border-strong',
+    'bg-esc-teal',
+    'text-esc-esconet-blue',
+    'bg-esc-bg',
+    'text-esc-fg',
+    'border-esc-border-strong',
     'font-display',
     'font-body',
     'font-mono',
   ]);
-  assert.match(css, /background-color:\s*var\(--hd-cyan\)/);
-  assert.match(css, /color:\s*var\(--hd-deep-blue\)/);
-  assert.match(css, /var\(--hd-bg\)/);
-  assert.match(css, /font-family:\s*var\(--hd-font-display\)/);
+  assert.match(css, /background-color:\s*var\(--esc-teal\)/);
+  assert.match(css, /color:\s*var\(--esc-esconet-blue\)/);
+  assert.match(css, /var\(--esc-bg\)/);
+  assert.match(css, /font-family:\s*var\(--esc-font-display\)/);
 });
 
 test('v4 theme: opacity modifiers work on brand colours', async () => {
-  const css = await build(['bg-hd-cyan/50']);
-  assert.match(css, /color-mix\(.*var\(--hd-cyan\)\s*50%/);
+  const css = await build(['bg-esc-teal/50']);
+  assert.match(css, /color-mix\(.*var\(--esc-teal\)\s*50%/);
 });
 
 test('v4 theme: strict by default, so off-brand Tailwind colours generate nothing', async () => {
@@ -49,34 +49,34 @@ test('v4 theme: strict by default, so off-brand Tailwind colours generate nothin
 
 test('v4 theme: black/white/gray are aliased to brand shades, never pure', async () => {
   const css = await build(['bg-black', 'text-white', 'bg-gray']);
-  assert.match(css, /var\(--hd-obsidian\)/);
-  assert.match(css, /var\(--hd-white\)/);
-  assert.match(css, /var\(--hd-grey\)/);
+  assert.match(css, /var\(--esc-charcoal\)/);
+  assert.match(css, /var\(--esc-paper\)/);
+  assert.match(css, /var\(--esc-light-grey\)/);
   assert.ok(!/#000(000)?\b|#fff(fff)?\b/i.test(css));
 });
 
 test('v4 theme: every palette colour and semantic role has a utility', async () => {
   const roles = Object.keys(SEMANTIC.light);
   const names = [...PALETTE_KEYS, ...roles].map(kebab);
-  const css = await build(names.map((n) => `bg-hd-${n}`));
-  for (const n of names) assert.ok(css.includes(`--hd-${n})`), `bg-hd-${n} missing`);
+  const css = await build(names.map((n) => `bg-esc-${n}`));
+  for (const n of names) assert.ok(css.includes(`--esc-${n})`), `bg-esc-${n} missing`);
 });
 
 test('v3 preset: strict mode replaces palette; every colour supports <alpha-value>', () => {
   const preset = require('../src/tailwind/preset.cjs');
   const { colors } = preset.theme;
-  assert.ok(colors.hd && colors.hd.cyan);
+  assert.ok(colors.esc && colors.esc.teal);
   assert.equal(colors.red, undefined);
   assert.equal(colors.slate, undefined);
-  const flat = [colors.black, colors.white, colors.gray.DEFAULT, ...Object.values<string>(colors.hd)];
-  for (const v of flat) assert.match(v, /^rgb\(var\(--hd-[a-z-]+-rgb\) \/ <alpha-value>\)$/);
-  assert.ok(preset.theme.extend.fontFamily.display[0] === '"Space Grotesk"');
+  const flat = [colors.black, colors.white, colors.gray.DEFAULT, ...Object.values<string>(colors.esc)];
+  for (const v of flat) assert.match(v, /^rgb\(var\(--esc-[a-z-]+-rgb\) \/ <alpha-value>\)$/);
+  assert.ok(preset.theme.extend.fontFamily.display[0] === '"Manrope"');
 });
 
 test('v3 preset: createPreset({extend:true}) keeps Tailwind defaults; createPreset is non-enumerable', () => {
   const preset = require('../src/tailwind/preset.cjs');
   const ext = preset.createPreset({ extend: true });
-  assert.ok(ext.theme.extend.colors.hd);
+  assert.ok(ext.theme.extend.colors.esc);
   assert.equal(ext.theme.colors, undefined);
   assert.equal(Object.keys(preset).includes('createPreset'), false);
 });
@@ -86,6 +86,6 @@ test('v3 preset: font stacks end in a generic family and include metric fallback
   assert.equal(fontFamily.display.at(-1), 'sans-serif');
   assert.equal(fontFamily.body.at(-1), 'sans-serif');
   assert.equal(fontFamily.mono.at(-1), 'monospace');
-  assert.ok(fontFamily.display.includes('"Space Grotesk Fallback"'));
+  assert.ok(fontFamily.display.includes('"Manrope Fallback"'));
   assert.ok(fontFamily.body.includes('"Noto Sans Devanagari"'));
 });

@@ -5,111 +5,111 @@
   "fallbacks": {
     "black": "#000000",
     "white": "#FFFFFF",
-    "note": "Brand Kit v1.0: pure black/white are acceptable ONLY where the defined shades are technically unusable (print, email clients, forced-colors) or as a fallback. They are never palette or manifest tokens."
+    "note": "The Esconet brand deck: pure black/white are acceptable ONLY where the defined shades are technically unusable (print, email clients, forced-colors) or as a fallback. They are never palette or manifest tokens."
   },
   "colors": {
-    "cyan": {
-      "hex": "#009BB6",
+    "charcoal": {
+      "hex": "#111827",
+      "rgb": [
+        17,
+        24,
+        39
+      ],
+      "cmykNominal": [
+        56,
+        38,
+        0,
+        85
+      ],
+      "pantone": null
+    },
+    "esconetBlue": {
+      "hex": "#00529F",
       "rgb": [
         0,
-        155,
-        182
+        82,
+        159
       ],
       "cmykNominal": [
         100,
-        15,
+        48,
         0,
-        29
+        38
       ],
       "pantone": null
     },
-    "deepBlue": {
-      "hex": "#046AA7",
+    "lightBlue": {
+      "hex": "#00AAED",
       "rgb": [
-        4,
-        106,
-        167
+        0,
+        170,
+        237
       ],
       "cmykNominal": [
-        98,
-        37,
+        100,
+        28,
         0,
-        35
+        7
       ],
       "pantone": null
     },
-    "obsidian": {
-      "hex": "#121E36",
+    "teal": {
+      "hex": "#00BFA6",
       "rgb": [
-        18,
-        30,
-        54
+        0,
+        191,
+        166
       ],
       "cmykNominal": [
-        67,
-        44,
+        100,
         0,
-        79
+        13,
+        25
       ],
       "pantone": null
     },
-    "vividCerulean": {
-      "hex": "#01A3E5",
+    "subtleYellow": {
+      "hex": "#F9C730",
       "rgb": [
+        249,
+        199,
+        48
+      ],
+      "cmykNominal": [
+        0,
+        20,
+        81,
+        2
+      ],
+      "pantone": null
+    },
+    "lightGrey": {
+      "hex": "#DDDADA",
+      "rgb": [
+        221,
+        218,
+        218
+      ],
+      "cmykNominal": [
+        0,
         1,
-        163,
-        229
-      ],
-      "cmykNominal": [
-        100,
-        29,
-        0,
-        10
+        1,
+        13
       ],
       "pantone": null
     },
-    "midnight": {
-      "hex": "#040F49",
-      "rgb": [
-        4,
-        15,
-        73
-      ],
-      "cmykNominal": [
-        95,
-        79,
-        0,
-        71
-      ],
-      "pantone": null
-    },
-    "grey": {
-      "hex": "#A3B1C6",
-      "rgb": [
-        163,
-        177,
-        198
-      ],
-      "cmykNominal": [
-        18,
-        11,
-        0,
-        22
-      ],
-      "pantone": null
-    },
-    "white": {
-      "hex": "#F8FAFC",
+    "paper": {
+      "hex": "#F8F8F8",
       "rgb": [
         248,
-        250,
-        252
+        248,
+        248
       ],
       "cmykNominal": [
-        2,
-        1,
         0,
-        1
+        0,
+        0,
+        3
       ],
       "pantone": null
     },
@@ -125,21 +125,6 @@
         77,
         81,
         0
-      ],
-      "pantone": null
-    },
-    "copper": {
-      "hex": "#F59E0B",
-      "rgb": [
-        245,
-        158,
-        11
-      ],
-      "cmykNominal": [
-        0,
-        36,
-        96,
-        4
       ],
       "pantone": null
     },

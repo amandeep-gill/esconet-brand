@@ -74,7 +74,7 @@ test('manifest v2: descriptor and logo hashes are validated; bad ones fall back 
 
 test('startLive applies a verified update, reports tampering, and stop() restores the baked values', async () => {
   const k = await makeKey();
-  const m = { schemaVersion: 2, revision: 5, issuedAt: '2026-11-13T00:00:00Z', tokens: { palette: { cyan: '#009AB4' } } };
+  const m = { schemaVersion: 2, revision: 5, issuedAt: '2026-11-13T00:00:00Z', tokens: { palette: { teal: '#009AB4' } } };
   const set = new Map<string, string>();
   const target = {
     style: {
@@ -89,7 +89,7 @@ test('startLive applies a verified update, reports tampering, and stop() restore
   );
   const r = await h.done;
   assert.ok(r?.ok);
-  assert.equal(set.get('--hd-cyan'), '#009AB4');
+  assert.equal(set.get('--esc-teal'), '#009AB4');
   assert.deepEqual(seen, [5]);
   h.stop();
   assert.equal(set.size, 0, 'stop() removes what was applied');

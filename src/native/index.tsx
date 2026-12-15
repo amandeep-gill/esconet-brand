@@ -4,7 +4,7 @@ import {
   FOUNDATIONS,
   SEMANTIC,
   startLive,
-  type HexaManifest,
+  type EsconetManifest,
   type LiveIssue,
   type PaletteKey,
   type RemoteConfig,
@@ -12,11 +12,11 @@ import {
   type ThemeMode,
 } from '../core/index.js';
 
-const HexaNativeContext = createContext<HexaManifest>(DEFAULT_MANIFEST);
+const EsconetNativeContext = createContext<EsconetManifest>(DEFAULT_MANIFEST);
 
-export type HexaNativeIssue = LiveIssue;
+export type EsconetNativeIssue = LiveIssue;
 
-export interface HexaNativeProviderProps {
+export interface EsconetNativeProviderProps {
   readonly children: ReactNode;
   /**
    * Opt-in signed runtime updates (OFF by default on native). React Native (Hermes) has no WebCrypto Ed25519, so you
@@ -25,11 +25,11 @@ export interface HexaNativeProviderProps {
    * rejected with reason 'no-verifier' and the baked-in brand stays active. Nothing is persisted to device storage.
    */
   readonly remote?: RemoteConfig;
-  readonly onIssue?: (issue: HexaNativeIssue) => void;
+  readonly onIssue?: (issue: EsconetNativeIssue) => void;
 }
 
-export function HexaNativeProvider({ children, remote, onIssue }: HexaNativeProviderProps): ReactElement {
-  const [manifest, setManifest] = useState<HexaManifest>(DEFAULT_MANIFEST);
+export function EsconetNativeProvider({ children, remote, onIssue }: EsconetNativeProviderProps): ReactElement {
+  const [manifest, setManifest] = useState<EsconetManifest>(DEFAULT_MANIFEST);
   const onIssueRef = useRef(onIssue);
   onIssueRef.current = onIssue;
   const remoteRef = useRef(remote);
@@ -42,20 +42,20 @@ export function HexaNativeProvider({ children, remote, onIssue }: HexaNativeProv
   }, [remoteKey]);
 
   const value = useMemo(() => manifest, [manifest]);
-  return <HexaNativeContext.Provider value={value}>{children}</HexaNativeContext.Provider>;
+  return <EsconetNativeContext.Provider value={value}>{children}</EsconetNativeContext.Provider>;
 }
 
-export function useHexaNativeManifest(): HexaManifest {
-  return useContext(HexaNativeContext);
+export function useEsconetNativeManifest(): EsconetManifest {
+  return useContext(EsconetNativeContext);
 }
 
-export interface HexaNativeTheme {
+export interface EsconetNativeTheme {
   readonly palette: Readonly<Record<PaletteKey, string>>;
-  readonly taglines: HexaManifest['tokens']['taglines'];
+  readonly taglines: EsconetManifest['tokens']['taglines'];
   /** Semantic colours already resolved for the requested mode. */
   readonly colors: Readonly<Record<SemanticRole, string>>;
   readonly fonts: typeof NATIVE_FONTS;
-  /** Foundation scales in dp (rem x 16). Approved 2026-11-15 (docs/FOUNDATIONS-PROPOSAL.md). */
+  /** Foundation scales in dp (rem x 16). Provisional (docs/FOUNDATIONS-PROPOSAL.md). */
   readonly space: Readonly<Record<string, number>>;
   readonly radius: Readonly<Record<string, number>>;
   readonly fontSize: Readonly<Record<string, number>>;
@@ -72,18 +72,14 @@ const scale = (g: Readonly<Record<string, string>>): Record<string, number> =>
 
 /** PostScript-style family names. Bundle matching static TTFs (see README → React Native fonts). */
 export const NATIVE_FONTS = {
-  display: { regular: 'SpaceGrotesk-Regular', medium: 'SpaceGrotesk-Medium', semibold: 'SpaceGrotesk-SemiBold', bold: 'SpaceGrotesk-Bold' },
-  body: { regular: 'InterTight-Regular', medium: 'InterTight-Medium', semibold: 'InterTight-SemiBold', bold: 'InterTight-Bold' },
-  mono: {
-    regular: 'JetBrainsMono-Regular',
-    medium: 'JetBrainsMono-Medium',
-    semibold: 'JetBrainsMono-SemiBold',
-    bold: 'JetBrainsMono-Bold',
-  },
+  display: { regular: 'Manrope-Regular', medium: 'Manrope-Medium', semibold: 'Manrope-SemiBold', bold: 'Manrope-Bold' },
+  body: { regular: 'Inter-Regular', medium: 'Inter-Medium', semibold: 'Inter-SemiBold', bold: 'Inter-Bold' },
+  // The Esconet deck defines no monospace typeface: React Native's generic monospace face is used (no font to bundle).
+  mono: { regular: 'monospace', medium: 'monospace', semibold: 'monospace', bold: 'monospace' },
 } as const;
 
 /** Pure helper (also usable outside React): resolve the theme for a manifest + colour scheme. */
-export function resolveNativeTheme(manifest: HexaManifest, mode: ThemeMode): HexaNativeTheme {
+export function resolveNativeTheme(manifest: EsconetManifest, mode: ThemeMode): EsconetNativeTheme {
   const roles = SEMANTIC[mode];
   const colors = Object.fromEntries(
     (Object.keys(roles) as SemanticRole[]).map((role) => [role, manifest.tokens.palette[roles[role]]]),
@@ -100,8 +96,8 @@ export function resolveNativeTheme(manifest: HexaManifest, mode: ThemeMode): Hex
   };
 }
 
-/** Hook: `const theme = useHexaNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light')`. */
-export function useHexaNativeTheme(mode: ThemeMode = 'light'): HexaNativeTheme {
-  const manifest = useHexaNativeManifest();
+/** Hook: `const theme = useEsconetNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light')`. */
+export function useEsconetNativeTheme(mode: ThemeMode = 'light'): EsconetNativeTheme {
+  const manifest = useEsconetNativeManifest();
   return useMemo(() => resolveNativeTheme(manifest, mode), [manifest, mode]);
 }

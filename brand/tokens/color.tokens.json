@@ -1,60 +1,60 @@
 {
-  "$description": "HexaData Brand Kit v1.0 palette. Source of truth; do not add shades (Kit: DO NOT use any other shades of Black, Grey and White).",
+  "$description": "Esconet Brand Guidelines palette. Source: brand deck 'Colour Palette' (Esconet Blue #00529F, Light Blue #00AAED, Teal #00BFA6, Subtle Yellow #F9C730, Light Grey #DDDADA). PROVISIONAL, pending owner sign-off: charcoal #111827 (near-black stand-in for the deck's #000000, owner-chosen), paper #f8f8f8 (Light Grey 20% tint, page surface), crimson #ff3b30 and green #10b981 (status colours carried over unchanged; the deck defines none). Pure black/white are never tokens.",
   "color": {
-    "cyan": {
+    "charcoal": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.0, 0.607843, 0.713725],
-        "hex": "#009bb6"
+        "components": [0.066667, 0.094118, 0.152941],
+        "hex": "#111827"
       }
     },
-    "deepBlue": {
+    "esconetBlue": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.015686, 0.415686, 0.654902],
-        "hex": "#046aa7"
+        "components": [0.0, 0.321569, 0.623529],
+        "hex": "#00529f"
       }
     },
-    "obsidian": {
+    "lightBlue": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.070588, 0.117647, 0.211765],
-        "hex": "#121e36"
+        "components": [0.0, 0.666667, 0.929412],
+        "hex": "#00aaed"
       }
     },
-    "vividCerulean": {
+    "teal": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.003922, 0.639216, 0.898039],
-        "hex": "#01a3e5"
+        "components": [0.0, 0.74902, 0.65098],
+        "hex": "#00bfa6"
       }
     },
-    "midnight": {
+    "subtleYellow": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.015686, 0.058824, 0.286275],
-        "hex": "#040f49"
+        "components": [0.976471, 0.780392, 0.188235],
+        "hex": "#f9c730"
       }
     },
-    "grey": {
+    "lightGrey": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.639216, 0.694118, 0.776471],
-        "hex": "#a3b1c6"
+        "components": [0.866667, 0.854902, 0.854902],
+        "hex": "#dddada"
       }
     },
-    "white": {
+    "paper": {
       "$type": "color",
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.972549, 0.980392, 0.988235],
-        "hex": "#f8fafc"
+        "components": [0.972549, 0.972549, 0.972549],
+        "hex": "#f8f8f8"
       }
     },
     "crimson": {
@@ -63,14 +63,6 @@
         "colorSpace": "srgb",
         "components": [1.0, 0.231373, 0.188235],
         "hex": "#ff3b30"
-      }
-    },
-    "copper": {
-      "$type": "color",
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.960784, 0.619608, 0.043137],
-        "hex": "#f59e0b"
       }
     },
     "green": {

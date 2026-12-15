@@ -12,9 +12,9 @@ export function emit(t: Tokens, { write }: Ctx): void {
     $generated: 'GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).',
     version: t.version,
     revision: t.revision,
-    colors: Object.fromEntries(Object.entries(t.palette).map(([k, v]) => [kebab(k), { hex: v.toUpperCase(), css: `--hd-${kebab(k)}` }])),
+    colors: Object.fromEntries(Object.entries(t.palette).map(([k, v]) => [kebab(k), { hex: v.toUpperCase(), css: `--esc-${kebab(k)}` }])),
     roles: Object.fromEntries(
-      roles.map((r) => [kebab(r), { light: kebab(t.semantic.light[r]!), dark: kebab(t.semantic.dark[r]!), css: `--hd-${kebab(r)}` }]),
+      roles.map((r) => [kebab(r), { light: kebab(t.semantic.light[r]!), dark: kebab(t.semantic.dark[r]!), css: `--esc-${kebab(r)}` }]),
     ),
     space: num(F.space),
     radius: num(F.radius),
@@ -22,7 +22,7 @@ export function emit(t: Tokens, { write }: Ctx): void {
     fonts: Object.fromEntries(Object.entries(t.fonts).map(([k, f]) => [k, { family: f.family, weights: f.weights }])),
     shadows: Object.entries(F.shadow).map(([k, css]) => ({
       name: k,
-      layers: [...css.matchAll(/0 (\d+)px (\d+)px 0 rgb\(var\(--hd-midnight-rgb\) \/ ([0-9.]+)\)/g)].map((m) => ({
+      layers: [...css.matchAll(/0 (\d+)px (\d+)px 0 rgb\(var\(--esc-charcoal-rgb\) \/ ([0-9.]+)\)/g)].map((m) => ({
         y: Number(m[1]),
         blur: Number(m[2]),
         alpha: Number(m[3]),

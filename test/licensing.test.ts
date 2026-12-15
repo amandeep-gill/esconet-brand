@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * The repo is open (Apache-2.0 software) but the HexaData Brand Assets are protected. These tests keep that split from
+ * The repo is open (Apache-2.0 software) but the Esconet Brand Assets are protected. These tests keep that split from
  * eroding: every protected path must be named in BRAND-LICENSE.md, and nothing may claim the assets are open.
  */
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -14,7 +14,7 @@ const pkg = JSON.parse(read('package.json')) as { license: string; files: string
 
 test('software is Apache-2.0; brand assets carry their own licence reference in the package licence expression', () => {
   assert.match(read('LICENSE'), /^\s*Apache License\s+Version 2\.0, January 2004/);
-  assert.equal(pkg.license, 'Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand');
+  assert.equal(pkg.license, 'Apache-2.0 AND OFL-1.1 AND LicenseRef-Esconet-Brand');
   assert.equal(pkg.publishConfig.access, 'public');
   for (const f of ['LICENSE', 'BRAND-LICENSE.md', 'NOTICE']) assert.ok(pkg.files.includes(f), `${f} must ship in the package`);
 });
@@ -27,8 +27,8 @@ test('BRAND-LICENSE.md names every protected asset location and the reuse guide 
     'brand/kit/**',
     'brand/tokens/**',
     'brand/content.json',
-    'Supercomputing, On-demand.',
-    'Engineered in India. Built for the World.',
+    'Expertise That Speaks Through Technology.',
+    'Precise in knowledge. Confident in communication. Credible in every claim.',
     'SIL Open Font License',
     'Apache License 2.0',
   ]) {

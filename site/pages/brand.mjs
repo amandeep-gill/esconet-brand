@@ -1,34 +1,32 @@
 import { html } from '../lib/html.mjs';
 import { logoMarkup, page, pageHead, section } from '../lib/layout.mjs';
 
-const CORE = ['cyan', 'deepBlue', 'obsidian', 'vividCerulean', 'midnight'];
-const STATUS = ['crimson', 'copper', 'green'];
+const CORE = ['esconetBlue', 'lightBlue', 'teal'];
+const STATUS = ['crimson', 'subtleYellow', 'green'];
 /** Visible spelling (en-IN). Ids and attributes keep the public name `centered`. */
 const formLabel = (form) => (form === 'centered' ? 'centred' : form);
-const NEUTRAL = ['grey', 'white'];
+const NEUTRAL = ['charcoal', 'lightGrey', 'paper'];
 const NAMES = {
-  deepBlue: 'Deep Blue',
-  vividCerulean: 'Vivid Cerulean',
-  cyan: 'Cyan',
-  obsidian: 'Obsidian',
-  midnight: 'Midnight',
+  esconetBlue: 'Esconet Blue',
+  lightBlue: 'Light Blue',
+  teal: 'Teal',
+  charcoal: 'Charcoal',
   crimson: 'Crimson',
-  copper: 'Copper',
+  subtleYellow: 'Subtle Yellow',
   green: 'Green',
-  grey: 'Grey',
-  white: 'White',
+  lightGrey: 'Light Grey',
+  paper: 'Paper',
 };
 const USE = {
-  cyan: 'Accent fills and non-text UI. Text on cyan is Obsidian.',
-  deepBlue: 'Primary action fill (white text) and links on light surfaces.',
-  obsidian: 'Dark mode background; primary dark text on light surfaces.',
-  vividCerulean: 'Accent text and primary fill on dark surfaces (Obsidian text on it).',
-  midnight: 'Secondary dark surface; alternative dark text.',
-  crimson: 'Error / destructive. Solid fill with Obsidian text.',
-  copper: 'Warning. Solid fill with Obsidian text.',
-  green: 'Success. Solid fill with Obsidian text.',
-  grey: 'Hairlines, dividers and borders; muted text on dark surfaces.',
-  white: 'Light mode background; primary light text on dark surfaces.',
+  esconetBlue: 'Primary action fill (paper text) and links on light surfaces. Never on charcoal.',
+  lightBlue: 'Accent text and primary fill on dark surfaces (Charcoal text on it). Never text on paper.',
+  teal: 'Accent fill (Charcoal text on it) and accent text on dark surfaces; hover fill in dark mode.',
+  charcoal: 'Dark mode background; primary dark text on light surfaces; text on accent and status fills.',
+  crimson: 'Error / destructive. Solid fill with Charcoal text.',
+  subtleYellow: 'Warning. Solid fill with Charcoal text.',
+  green: 'Success. Solid fill with Charcoal text.',
+  lightGrey: 'Hairlines, dividers and borders; muted text on dark surfaces.',
+  paper: 'Light mode background; primary light text on dark surfaces.',
 };
 
 export function home(ctx) {
@@ -51,15 +49,15 @@ export function home(ctx) {
   return page(ctx, {
     path: '',
     title: 'Home',
-    body: html`<section class="hd-hero site-hero">
-        <div class="hd-container site-hero__inner">
+    body: html`<section class="esc-hero site-hero">
+        <div class="esc-container site-hero__inner">
           <div>
-            <p class="hd-eyebrow">The official HexaData brand system</p>
+            <p class="esc-eyebrow">The official Esconet brand system</p>
             <h1 class="site-hero__title">${data.taglines.primary}</h1>
             <p class="site-lede">${data.taglines.secondary}</p>
-            <div class="hd-cluster">
-              <a class="hd-btn hd-btn--lg" href="${base}stacks/">Use the brand</a>
-              <a class="hd-btn hd-btn--secondary hd-btn--lg" href="${base}logo/">See the identity</a>
+            <div class="esc-cluster">
+              <a class="esc-btn esc-btn--lg" href="${base}stacks/">Use the brand</a>
+              <a class="esc-btn esc-btn--secondary esc-btn--lg" href="${base}logo/">See the identity</a>
             </div>
           </div>
           <div class="site-hero__logo" aria-hidden="true">${logoMarkup(ctx, { form: 'icon', size: 'xl', alt: '' })}</div>
@@ -69,19 +67,19 @@ export function home(ctx) {
         'why',
         'One source of truth',
         'This site is built from the same files your apps import, so what you see here is what ships.',
-        html`<div class="hd-grid">
+        html`<div class="esc-grid">
           ${features.map(
             ([t, d]) =>
-              html`<div class="hd-card">
+              html`<div class="esc-card">
                 <h3>${t}</h3>
                 <p>${d}</p>
               </div>`,
           )}
         </div>`,
       )}
-      <section class="hd-section hd-surface-alt" aria-labelledby="stats-h">
-        <div class="hd-container">
-          <h2 id="stats-h" class="hd-sr-only">Brand at a glance</h2>
+      <section class="esc-section esc-surface-alt" aria-labelledby="stats-h">
+        <div class="esc-container">
+          <h2 id="stats-h" class="esc-sr-only">Brand at a glance</h2>
           <ul class="site-stats">
             ${stats.map(([n, l]) => html`<li><span class="site-stats__n">${n}</span><span>${l}</span></li>`)}
           </ul>
@@ -91,12 +89,12 @@ export function home(ctx) {
         'live',
         'See it live',
         'Toggle the theme in the header. Components follow automatically: no per-theme code.',
-        html`<div class="hd-card hd-stack">
-          <div class="hd-cluster">
-            <button class="hd-btn">Primary</button><button class="hd-btn hd-btn--secondary">Secondary</button
-            ><span class="hd-badge hd-badge--success">Active</span><span class="hd-badge hd-badge--warning">Pending</span>
+        html`<div class="esc-card esc-stack">
+          <div class="esc-cluster">
+            <button class="esc-btn">Primary</button><button class="esc-btn esc-btn--secondary">Secondary</button
+            ><span class="esc-badge esc-badge--success">Active</span><span class="esc-badge esc-badge--warning">Pending</span>
           </div>
-          <div class="hd-alert hd-alert--accent" role="status">Liquid-cooled GPU racks, engineered in India, built for the world.</div>
+          <div class="esc-alert esc-alert--accent" role="status">Liquid-cooled GPU racks, engineered in India, built for the world.</div>
         </div>`,
       )}`,
   });
@@ -108,7 +106,7 @@ function logoPanel(ctx, id, form, background) {
   const on = background;
   return html`<figure class="site-panel site-panel--${background}">
     <div class="site-panel__stage">
-      ${logoMarkup(ctx, { form, size: form === 'icon' ? 'lg' : 'lg', on, tone: 'primary', alt: `HexaData ${formLabel(form)} logo on ${background}` })}
+      ${logoMarkup(ctx, { form, size: form === 'icon' ? 'lg' : 'lg', on, tone: 'primary', alt: `Esconet ${formLabel(form)} logo on ${background}` })}
     </div>
     <figcaption>${v.id}</figcaption>
   </figure>`;
@@ -144,8 +142,8 @@ export function logoPage(ctx) {
           ${logoPanel(ctx, 'c-l', 'centered', 'light')}${logoPanel(ctx, 'c-d', 'centered', 'dark')}
           ${logoPanel(ctx, 'i-l', 'icon', 'light')}${logoPanel(ctx, 'i-d', 'icon', 'dark')}
         </div>
-        <p class="hd-help">
-          In code the right artwork is chosen for you, from the theme: <code>&lt;HexaLogo /&gt;</code> or <code>&lt;hexa-logo&gt;</code>.
+        <p class="esc-help">
+          In code the right artwork is chosen for you, from the theme: <code>&lt;EsconetLogo /&gt;</code> or <code>&lt;esconet-logo&gt;</code>.
         </p>`,
     )}
     ${section(
@@ -155,13 +153,13 @@ export function logoPage(ctx) {
       html`<div class="site-panels">
         <figure class="site-panel site-panel--dark">
           <div class="site-panel__stage">
-            ${logoMarkup(ctx, { form: 'horizontal', tone: 'mono', on: 'dark', size: 'lg', alt: 'HexaData mono horizontal logo' })}
+            ${logoMarkup(ctx, { form: 'horizontal', tone: 'mono', on: 'dark', size: 'lg', alt: 'Esconet mono horizontal logo' })}
           </div>
           <figcaption>horizontal-mono</figcaption>
         </figure>
         <figure class="site-panel site-panel--dark">
           <div class="site-panel__stage">
-            ${logoMarkup(ctx, { form: 'centered', tone: 'mono', on: 'dark', size: 'lg', alt: 'HexaData mono centred logo' })}
+            ${logoMarkup(ctx, { form: 'centered', tone: 'mono', on: 'dark', size: 'lg', alt: 'Esconet mono centred logo' })}
           </div>
           <figcaption>centered-mono</figcaption>
         </figure>
@@ -171,18 +169,18 @@ export function logoPage(ctx) {
       'rules',
       'Using the logo',
       null,
-      html`<div class="hd-grid">
-          <div class="hd-card">
+      html`<div class="esc-grid">
+          <div class="esc-card">
             <h3>Clear space</h3>
             <p>${rules.clearSpace}</p>
           </div>
-          <div class="hd-card">
+          <div class="esc-card">
             <h3>Minimum size</h3>
             <p>
               Icon ${rules.minWidthPx.icon} px, centred ${rules.minWidthPx.centered} px, horizontal ${rules.minWidthPx.horizontal} px wide.
             </p>
           </div>
-          <div class="hd-card hd-card--alt">
+          <div class="esc-card esc-card--alt">
             <h3>Never</h3>
             <ul>
               ${rules.never.map((n) => html`<li>${n}</li>`)}
@@ -192,12 +190,12 @@ export function logoPage(ctx) {
         <h3>Approved uses without asking</h3>
         <ul>
           <li>Co-branding with partner logos</li>
-          <li>Sponsor acknowledgements, where HexaData is a sponsor</li>
+          <li>Sponsor acknowledgements, where Esconet is a sponsor</li>
           <li>"Logo garden" displays alongside other companies</li>
-          <li>Educational or research applications that use HexaData technologies and products</li>
+          <li>Educational or research applications that use Esconet technologies and products</li>
         </ul>
         <p>
-          Anything else needs written authorisation from HexaData or Esconet Technologies Limited. See the
+          Anything else needs written authorisation from Esconet or Esconet Technologies Limited. See the
           <a href="${base}legal/">brand licence and trademark policy</a>.
         </p>`,
     )}
@@ -205,9 +203,9 @@ export function logoPage(ctx) {
       'files',
       'Files',
       'Wordmarks are trimmed to the artwork. Icons are published at 64, 128, 256, 512 and 1024 px. The official masters are PNG; vector masters will follow.',
-      html`<div class="hd-table-wrap">
-        <table class="hd-table">
-          <caption class="hd-sr-only">
+      html`<div class="esc-table-wrap">
+        <table class="esc-table">
+          <caption class="esc-sr-only">
             Logo files
           </caption>
           <thead>
@@ -232,7 +230,7 @@ export function logoPage(ctx) {
 const swatch = (ctx, key) => {
   const { data } = ctx;
   const hex = data.palette[key];
-  const dark = ['obsidian', 'midnight', 'deepBlue'].includes(key);
+  const dark = ['charcoal', 'esconetBlue'].includes(key);
   return html`<li class="site-swatch">
     <button
       type="button"
@@ -243,8 +241,8 @@ const swatch = (ctx, key) => {
       <span class="site-swatch__hint" aria-hidden="true">Copy</span>
     </button>
     <div class="site-swatch__meta">
-      <strong>${NAMES[key]}</strong><code>${hex}</code><span>RGB ${data.rgb(hex)}</span><span><code>--hd-${data.kebab(key)}</code></span
-      ><span class="hd-help">${USE[key]}</span>
+      <strong>${NAMES[key]}</strong><code>${hex}</code><span>RGB ${data.rgb(hex)}</span><span><code>--esc-${data.kebab(key)}</code></span
+      ><span class="esc-help">${USE[key]}</span>
     </div>
   </li>`;
 };
@@ -263,7 +261,7 @@ export function colourPage(ctx) {
       return html`<td><span class="site-dot sw-${key}" aria-hidden="true"></span> ${NAMES[key]} <code>${data.palette[key]}</code></td>`;
     };
     return html`<tr>
-      <th scope="row"><code>--hd-${data.kebab(r)}</code></th>
+      <th scope="row"><code>--esc-${data.kebab(r)}</code></th>
       ${cell('light')}${cell('dark')}
     </tr>`;
   });
@@ -272,22 +270,22 @@ export function colourPage(ctx) {
     const r = data.ratio(a, b);
     const grade = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'UI' : 'fail';
     return html`<td class="site-matrix__${grade}">
-      <span class="hd-sr-only">${NAMES[a]} on ${NAMES[b]}: </span>${r.toFixed(2)}<span class="hd-sr-only"> ${grade}</span>
+      <span class="esc-sr-only">${NAMES[a]} on ${NAMES[b]}: </span>${r.toFixed(2)}<span class="esc-sr-only"> ${grade}</span>
     </td>`;
   };
   const keys = data.paletteKeys;
   return page(ctx, {
     path: 'colour/',
     title: 'Colour',
-    body: html`${pageHead('Identity', 'Colour', 'Ten colours. Do not use any other shades of black, grey or white. Pure black and white are only a fallback where the defined shades are technically unusable (print, email clients, forced colours).')}
+    body: html`${pageHead('Identity', 'Colour', 'Nine colours. Do not use any other shades of black, grey or white. Pure black and white are only a fallback where the defined shades are technically unusable (print, email clients, forced colours).')}
     ${section('palette', 'Palette', 'Click a swatch to copy its hex value.', html`${group('Core', CORE)}${group('UI, status and call to action', STATUS)}${group('Black, grey and white', NEUTRAL)}`)}
     ${section(
       'roles',
       'Semantic roles',
       'Style with roles, not raw colours. Roles are the contrast-checked pairings and switch with the theme automatically.',
-      html`<div class="hd-table-wrap">
-        <table class="hd-table">
-          <caption class="hd-sr-only">
+      html`<div class="esc-table-wrap">
+        <table class="esc-table">
+          <caption class="esc-sr-only">
             Semantic roles per theme
           </caption>
           <thead>
@@ -307,14 +305,14 @@ export function colourPage(ctx) {
       'contrast',
       'Contrast matrix',
       'WCAG contrast ratios between every pair. Text needs 4.5 (AA) or 7 (AAA); icons and borders need 3. The brand lists which pairs are allowed; the build fails if an allowed pair ever drops below its minimum.',
-      html`<div class="hd-table-wrap">
-          <table class="hd-table site-matrix">
-            <caption class="hd-sr-only">
+      html`<div class="esc-table-wrap">
+          <table class="esc-table site-matrix">
+            <caption class="esc-sr-only">
               Contrast ratios between palette colours
             </caption>
             <thead>
               <tr>
-                <th scope="col"><span class="hd-sr-only">Foreground</span></th>
+                <th scope="col"><span class="esc-sr-only">Foreground</span></th>
                 ${keys.map((k) => html`<th scope="col">${NAMES[k]}</th>`)}
               </tr>
             </thead>
@@ -329,7 +327,7 @@ export function colourPage(ctx) {
             </tbody>
           </table>
         </div>
-        <p class="hd-help">
+        <p class="esc-help">
           AAA 7+ · AA 4.5+ · UI 3+ (large text, icons, borders) · fail under 3. Contrast is symmetric; use is directional, see the rules
           below.
         </p>`,
@@ -338,34 +336,34 @@ export function colourPage(ctx) {
       'rules',
       'Rules that follow from the numbers',
       null,
-      html`<div class="hd-grid">
-          <div class="hd-card">
+      html`<div class="esc-grid">
+          <div class="esc-card">
             <h3>Text on accent fills</h3>
             <p>
-              Use <strong>Obsidian</strong> on cyan, cerulean, crimson, copper and green. White fails there (2.05 to 3.39). Only Deep Blue
-              takes white text.
+              Use <strong>Charcoal</strong> on teal, light blue, crimson, yellow and green. Paper fails there (${data.ratio('paper', 'crimson').toFixed(2)} at best). Only Esconet Blue
+              takes paper text.
             </p>
           </div>
-          <div class="hd-card">
-            <h3>Grey text</h3>
-            <p>Grey on white is ${data.ratio('grey', 'white').toFixed(2)}:1: never. Grey is for text on dark surfaces and for borders.</p>
+          <div class="esc-card">
+            <h3>Light grey text</h3>
+            <p>Light grey on paper is ${data.ratio('lightGrey', 'paper').toFixed(2)}:1: never. Light grey is for text on dark surfaces and for borders.</p>
           </div>
-          <div class="hd-card">
+          <div class="esc-card">
             <h3>Dark surfaces</h3>
             <p>
-              Obsidian and Midnight are ${data.ratio('obsidian', 'midnight').toFixed(2)}:1 apart. Separate them with a grey border, never by
+              Esconet Blue and Charcoal are ${data.ratio('esconetBlue', 'charcoal').toFixed(2)}:1 apart. Separate them with a light grey border, never by
               colour alone.
             </p>
           </div>
-          <div class="hd-card">
+          <div class="esc-card">
             <h3>Status</h3>
-            <p>Use solid fills with Obsidian text for success, warning and error, and say the status in words.</p>
+            <p>Use solid fills with Charcoal text for success, warning and error, and say the status in words.</p>
           </div>
         </div>
         <h3>Forbidden pairs</h3>
-        <div class="hd-table-wrap">
-          <table class="hd-table">
-            <caption class="hd-sr-only">
+        <div class="esc-table-wrap">
+          <table class="esc-table">
+            <caption class="esc-sr-only">
               Forbidden pairs
             </caption>
             <thead>

@@ -3,19 +3,19 @@
     "family": {
       "display": {
         "$type": "fontFamily",
-        "$value": ["Space Grotesk", "Helvetica Neue", "Arial", "system-ui", "sans-serif"],
-        "$description": "Title / Heading / Hero",
+        "$value": ["Manrope", "Helvetica Neue", "Arial", "system-ui", "sans-serif"],
+        "$description": "Titles, headings and key statements",
         "$extensions": {
-          "com.hexadata": {
-            "family": "Space Grotesk",
-            "role": "Title / Heading / Hero"
+          "com.esconet": {
+            "family": "Manrope",
+            "role": "Titles, headings and key statements"
           }
         }
       },
       "body": {
         "$type": "fontFamily",
         "$value": [
-          "Inter Tight",
+          "Inter",
           "system-ui",
           "-apple-system",
           "Segoe UI",
@@ -27,32 +27,22 @@
           "Kohinoor Devanagari",
           "sans-serif"
         ],
-        "$description": "Subtitle / Body / Descriptions",
+        "$description": "Subtitles, paragraphs and body copy",
         "$extensions": {
-          "com.hexadata": {
-            "family": "Inter Tight",
-            "role": "Subtitle / Body / Descriptions"
+          "com.esconet": {
+            "family": "Inter",
+            "role": "Subtitles, paragraphs and body copy"
           }
         }
       },
       "mono": {
         "$type": "fontFamily",
-        "$value": [
-          "JetBrains Mono",
-          "ui-monospace",
-          "SF Mono",
-          "Menlo",
-          "Cascadia Mono",
-          "Liberation Mono",
-          "Consolas",
-          "Courier New",
-          "monospace"
-        ],
-        "$description": "Detailed Descriptions / Paragraphs",
+        "$value": ["ui-monospace", "SF Mono", "Menlo", "Cascadia Mono", "Liberation Mono", "Consolas", "Courier New", "monospace"],
+        "$description": "Code and data (system monospace: the Esconet deck defines no mono typeface)",
         "$extensions": {
-          "com.hexadata": {
-            "family": "JetBrains Mono",
-            "role": "Detailed Descriptions / Paragraphs"
+          "com.esconet": {
+            "family": "ui-monospace",
+            "role": "Code and data (system monospace stack, no shipped font)"
           }
         }
       }
@@ -75,9 +65,9 @@
     "size": {
       "$type": "dimension",
       "$extensions": {
-        "com.hexadata": {
-          "status": "approved",
-          "note": "Not defined by Brand Kit v1.0. Approved by the HexaData Marketing owner on 2026-11-15 (docs/FOUNDATIONS-PROPOSAL.md)."
+        "com.esconet": {
+          "status": "provisional",
+          "note": "Carried over from the HexaData foundations; the Esconet deck gives pt sizes per role only. PROVISIONAL pending Esconet owner approval."
         }
       },
       "xs": {
@@ -144,9 +134,9 @@
     "lineHeight": {
       "$type": "number",
       "$extensions": {
-        "com.hexadata": {
-          "status": "approved",
-          "note": "Not defined by Brand Kit v1.0. Approved by the HexaData Marketing owner on 2026-11-15 (docs/FOUNDATIONS-PROPOSAL.md)."
+        "com.esconet": {
+          "status": "provisional",
+          "note": "Carried over from the HexaData foundations; the Esconet deck gives pt sizes per role only. PROVISIONAL pending Esconet owner approval."
         }
       },
       "tight": {

@@ -3,9 +3,9 @@
   "space": {
     "$type": "dimension",
     "$extensions": {
-      "com.hexadata": {
-        "status": "approved",
-        "note": "Not defined by Brand Kit v1.0. Approved by the HexaData Marketing owner on 2026-11-15 (docs/FOUNDATIONS-PROPOSAL.md)."
+      "com.esconet": {
+        "status": "provisional",
+        "note": "Not defined by Brand Kit v1.0. Approved by the Esconet Marketing owner on 2026-11-15 (docs/FOUNDATIONS-PROPOSAL.md)."
       }
     },
     "0": {

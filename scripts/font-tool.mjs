@@ -17,9 +17,8 @@ if (mode !== 'measure' && mode !== 'check') {
 }
 
 const FAMILIES = [
-  { role: 'display', family: 'Space Grotesk', stem: 'SpaceGrotesk', slug: 'space-grotesk' },
-  { role: 'body', family: 'Inter Tight', stem: 'InterTight', slug: 'inter-tight' },
-  { role: 'mono', family: 'JetBrains Mono', stem: 'JetBrainsMono', slug: 'jetbrains-mono' },
+  { role: 'display', family: 'Manrope', stem: 'Manrope', slug: 'manrope' },
+  { role: 'body', family: 'Inter', stem: 'Inter', slug: 'inter' },
 ];
 const WEIGHTS = { Regular: 400, Medium: 500, SemiBold: 600, Bold: 700 };
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -55,7 +54,7 @@ for (const f of FAMILIES) {
 if (mode === 'measure') {
   writeFileSync(
     jsonPath,
-    `${JSON.stringify({ $description: 'Official HexaData brand fonts (static TTF, upright 400/500/600/700), supplied by the HexaData Marketing owner on 2026-11-15 from Google Fonts. SIL Open Font License 1.1, shipped unmodified.', files }, null, 2)}\n`,
+    `${JSON.stringify({ $description: 'Official Esconet brand fonts (static TTF, upright 400/500/600/700), cut unmodified from the official Google Fonts variable files (Manrope Version 4.505; Inter Version 4.001 at opsz 14), 2026-12-14. Code uses the system monospace stack, no shipped mono font. SIL Open Font License 1.1, shipped unmodified.', files }, null, 2)}\n`,
   );
   console.log(`font-tool: measured ${files.length} files`);
 } else {

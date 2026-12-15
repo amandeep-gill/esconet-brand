@@ -1,19 +1,18 @@
 {
   "palette": {
-    "cyan": "#009BB6",
-    "deepBlue": "#046AA7",
-    "obsidian": "#121E36",
-    "vividCerulean": "#01A3E5",
-    "midnight": "#040F49",
-    "grey": "#A3B1C6",
-    "white": "#F8FAFC",
+    "charcoal": "#111827",
+    "esconetBlue": "#00529F",
+    "lightBlue": "#00AAED",
+    "teal": "#00BFA6",
+    "subtleYellow": "#F9C730",
+    "lightGrey": "#DDDADA",
+    "paper": "#F8F8F8",
     "crimson": "#FF3B30",
-    "copper": "#F59E0B",
     "green": "#10B981"
   },
   "taglines": {
-    "primary": "Supercomputing, On-demand.",
-    "secondary": "Engineered in India. Built for the World."
+    "primary": "Expertise That Speaks Through Technology.",
+    "secondary": "Precise in knowledge. Confident in communication. Credible in every claim."
   },
   "fallbackColors": {
     "black": "#000000",
@@ -21,13 +20,28 @@
   },
   "fonts": {
     "display": {
-      "family": "Space Grotesk",
-      "weights": [400, 500, 600, 700],
-      "stack": ["Helvetica Neue", "Arial", "system-ui", "sans-serif"]
+      "family": "Manrope",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "stack": [
+        "Helvetica Neue",
+        "Arial",
+        "system-ui",
+        "sans-serif"
+      ]
     },
     "body": {
-      "family": "Inter Tight",
-      "weights": [400, 500, 600, 700],
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
       "stack": [
         "system-ui",
         "-apple-system",
@@ -42,49 +56,62 @@
       ]
     },
     "mono": {
-      "family": "JetBrains Mono",
-      "weights": [400, 500, 600, 700],
-      "stack": ["ui-monospace", "SF Mono", "Menlo", "Cascadia Mono", "Liberation Mono", "Consolas", "Courier New", "monospace"]
+      "family": "ui-monospace",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "stack": [
+        "SF Mono",
+        "Menlo",
+        "Cascadia Mono",
+        "Liberation Mono",
+        "Consolas",
+        "Courier New",
+        "monospace"
+      ]
     }
   },
   "semantic": {
     "light": {
-      "bg": "white",
-      "fg": "obsidian",
-      "fgStrong": "midnight",
-      "fgMuted": "obsidian",
-      "bgAlt": "white",
-      "fgOnAlt": "obsidian",
-      "accent": "deepBlue",
-      "borderStrong": "obsidian",
-      "borderSubtle": "grey",
-      "accentFill": "deepBlue",
-      "onAccentFill": "white",
-      "accentFillHover": "midnight",
-      "indicator": "cyan",
+      "bg": "paper",
+      "fg": "charcoal",
+      "fgStrong": "charcoal",
+      "fgMuted": "charcoal",
+      "bgAlt": "paper",
+      "fgOnAlt": "charcoal",
+      "accent": "esconetBlue",
+      "borderStrong": "charcoal",
+      "borderSubtle": "lightGrey",
+      "accentFill": "esconetBlue",
+      "onAccentFill": "paper",
+      "accentFillHover": "charcoal",
+      "indicator": "esconetBlue",
       "danger": "crimson",
-      "warning": "copper",
+      "warning": "subtleYellow",
       "success": "green",
-      "onStatus": "obsidian"
+      "onStatus": "charcoal"
     },
     "dark": {
-      "bg": "obsidian",
-      "fg": "white",
-      "fgStrong": "white",
-      "fgMuted": "grey",
-      "bgAlt": "midnight",
-      "fgOnAlt": "white",
-      "accent": "vividCerulean",
-      "borderStrong": "grey",
-      "borderSubtle": "grey",
-      "accentFill": "vividCerulean",
-      "onAccentFill": "obsidian",
-      "accentFillHover": "cyan",
-      "indicator": "vividCerulean",
+      "bg": "charcoal",
+      "fg": "paper",
+      "fgStrong": "paper",
+      "fgMuted": "lightGrey",
+      "bgAlt": "charcoal",
+      "fgOnAlt": "paper",
+      "accent": "lightBlue",
+      "borderStrong": "lightGrey",
+      "borderSubtle": "lightGrey",
+      "accentFill": "lightBlue",
+      "onAccentFill": "charcoal",
+      "accentFillHover": "teal",
+      "indicator": "lightBlue",
       "danger": "crimson",
-      "warning": "copper",
+      "warning": "subtleYellow",
       "success": "green",
-      "onStatus": "obsidian"
+      "onStatus": "charcoal"
     }
   }
 }

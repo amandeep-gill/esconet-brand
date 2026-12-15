@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, HTMLAttributes, InputHTMLAttributes, ReactElement, ReactNode } from 'react';
 
 /**
- * Thin wrappers over the .hd-* CSS components (import '@hexadata/brand/all.css'). They add class names, sensible
+ * Thin wrappers over the .esc-* CSS components (import '@esconet/brand/all.css'). They add class names, sensible
  * ARIA defaults and nothing else: no styles of their own, no storage, no network. Brand changes never touch them.
  */
 const cx = (...parts: (string | false | null | undefined)[]): string => parts.filter(Boolean).join(' ');
@@ -15,7 +15,7 @@ interface ButtonLook {
   block?: boolean;
 }
 const buttonClass = ({ variant = 'primary', size = 'md', block }: ButtonLook, extra?: string): string =>
-  cx('hd-btn', variant !== 'primary' && `hd-btn--${variant}`, size !== 'md' && `hd-btn--${size}`, block && 'hd-btn--block', extra);
+  cx('esc-btn', variant !== 'primary' && `esc-btn--${variant}`, size !== 'md' && `esc-btn--${size}`, block && 'esc-btn--block', extra);
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, ButtonLook {}
 export function Button({ variant, size, block, className, type = 'button', ...rest }: ButtonProps): ReactElement {
@@ -34,7 +34,7 @@ export interface AlertProps extends HTMLAttributes<HTMLDivElement> {
 }
 export function Alert({ tone = 'neutral', className, role, ...rest }: AlertProps): ReactElement {
   const live = tone === 'danger' || tone === 'warning' ? 'alert' : 'status';
-  return <div role={role ?? live} className={cx('hd-alert', tone !== 'neutral' && `hd-alert--${tone}`, className)} {...rest} />;
+  return <div role={role ?? live} className={cx('esc-alert', tone !== 'neutral' && `esc-alert--${tone}`, className)} {...rest} />;
 }
 
 export type BadgeTone = 'neutral' | 'accent' | 'danger' | 'warning' | 'success';
@@ -42,7 +42,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: BadgeTone;
 }
 export function Badge({ tone = 'neutral', className, ...rest }: BadgeProps): ReactElement {
-  return <span className={cx('hd-badge', tone !== 'neutral' && `hd-badge--${tone}`, className)} {...rest} />;
+  return <span className={cx('esc-badge', tone !== 'neutral' && `esc-badge--${tone}`, className)} {...rest} />;
 }
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
@@ -50,27 +50,27 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   interactive?: boolean;
 }
 export function Card({ alt, interactive, className, ...rest }: CardProps): ReactElement {
-  return <div className={cx('hd-card', alt && 'hd-card--alt', interactive && 'hd-card--interactive', className)} {...rest} />;
+  return <div className={cx('esc-card', alt && 'esc-card--alt', interactive && 'esc-card--interactive', className)} {...rest} />;
 }
 
 export function Container({ className, ...rest }: HTMLAttributes<HTMLDivElement>): ReactElement {
-  return <div className={cx('hd-container', className)} {...rest} />;
+  return <div className={cx('esc-container', className)} {...rest} />;
 }
 export function Stack({ className, ...rest }: HTMLAttributes<HTMLDivElement>): ReactElement {
-  return <div className={cx('hd-stack', className)} {...rest} />;
+  return <div className={cx('esc-stack', className)} {...rest} />;
 }
 export function Cluster({ className, ...rest }: HTMLAttributes<HTMLDivElement>): ReactElement {
-  return <div className={cx('hd-cluster', className)} {...rest} />;
+  return <div className={cx('esc-cluster', className)} {...rest} />;
 }
 export function Grid({ className, ...rest }: HTMLAttributes<HTMLDivElement>): ReactElement {
-  return <div className={cx('hd-grid', className)} {...rest} />;
+  return <div className={cx('esc-grid', className)} {...rest} />;
 }
 
 /** Announces progress to assistive tech; `label` is required so it is never silent. */
 export function Spinner({ label, className, ...rest }: HTMLAttributes<HTMLSpanElement> & { label: string }): ReactElement {
   return (
-    <span role="status" className={cx('hd-spinner', className)} {...rest}>
-      <span className="hd-sr-only">{label}</span>
+    <span role="status" className={cx('esc-spinner', className)} {...rest}>
+      <span className="esc-sr-only">{label}</span>
     </span>
   );
 }
@@ -88,24 +88,24 @@ export function TextField({ label, help, error, id, className, ...rest }: TextFi
   const fieldId = id ?? auto;
   const describedBy = [help ? `${fieldId}-help` : '', error ? `${fieldId}-error` : ''].filter(Boolean).join(' ');
   return (
-    <div className="hd-field">
-      <label className="hd-label" htmlFor={fieldId}>
+    <div className="esc-field">
+      <label className="esc-label" htmlFor={fieldId}>
         {label}
       </label>
       <input
         id={fieldId}
-        className={cx('hd-input', className)}
+        className={cx('esc-input', className)}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
         {...rest}
       />
       {help ? (
-        <p id={`${fieldId}-help`} className="hd-help">
+        <p id={`${fieldId}-help`} className="esc-help">
           {help}
         </p>
       ) : null}
       {error ? (
-        <p id={`${fieldId}-error`} className="hd-error">
+        <p id={`${fieldId}-error`} className="esc-error">
           {error}
         </p>
       ) : null}
@@ -139,7 +139,7 @@ export function ThemeToggle({
     <Button
       variant={icon ? 'ghost' : 'secondary'}
       size={icon ? undefined : 'sm'}
-      className={cx(icon && 'hd-btn--icon', className)}
+      className={cx(icon && 'esc-btn--icon', className)}
       aria-pressed={dark}
       aria-label={icon ? label : undefined}
       onClick={() => {

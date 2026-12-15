@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { HexaProvider, HexaTagline } from '@hexadata/brand/react';
+import { EsconetProvider, EsconetTagline } from '@esconet/brand/react';
 
 declare const __KEY__: string;
 declare global {
@@ -17,8 +17,8 @@ const remote =
     : undefined;
 
 createRoot(document.getElementById('root')!).render(
-  <HexaProvider live={false} {...(remote ? { remote } : {})} onIssue={(i: unknown) => window.__issues.push(i)}>
-    <HexaTagline id="tag" />
-  </HexaProvider>,
+  <EsconetProvider live={false} {...(remote ? { remote } : {})} onIssue={(i: unknown) => window.__issues.push(i)}>
+    <EsconetTagline id="tag" />
+  </EsconetProvider>,
 );
 window.__rendered = true;

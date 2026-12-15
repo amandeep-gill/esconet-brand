@@ -1,17 +1,17 @@
-<!-- hd:begin hero -->
+<!-- esc:begin hero -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/readme/hero-dark.svg">
-    <img src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/readme/hero-light.svg" alt="HexaData servers and workstations. Supercomputing, On-demand. Engineered in India. Built for the World." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://esconet-technologies.github.io/esconet-brand/v2/readme/hero-dark.svg">
+    <img src="https://esconet-technologies.github.io/esconet-brand/v2/readme/hero-light.svg" alt="Esconet enterprise technology solutions. Expertise That Speaks Through Technology. Precise in knowledge. Confident in communication. Credible in every claim." width="100%">
   </picture>
 </p>
-<!-- hd:end hero -->
+<!-- esc:end hero -->
 
 <p align="center">
-  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/"><b>Website</b></a> &nbsp;·&nbsp;
-  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/downloads/">Brand Kit PDF</a> &nbsp;·&nbsp;
-  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/stacks/">Stacks</a> &nbsp;·&nbsp;
-  <a href="https://hexadata-esconet-technologies.github.io/hexadata-brand/components/">Components</a> &nbsp;·&nbsp;
+  <a href="https://esconet-technologies.github.io/esconet-brand/"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="https://esconet-technologies.github.io/esconet-brand/downloads/">Brand Kit PDF</a> &nbsp;·&nbsp;
+  <a href="https://esconet-technologies.github.io/esconet-brand/stacks/">Stacks</a> &nbsp;·&nbsp;
+  <a href="https://esconet-technologies.github.io/esconet-brand/components/">Components</a> &nbsp;·&nbsp;
   <a href="docs/README.md">Docs</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
   <a href="SECURITY.md">Security</a> &nbsp;·&nbsp;
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/HexaData-Esconet-Technologies/hexadata-brand/ci.yml?branch=main&label=CI&labelColor=121E36&color=046AA7&style=flat-square"></a>
-  <a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/HexaData-Esconet-Technologies/hexadata-brand/pages.yml?branch=main&label=Pages&labelColor=121E36&color=046AA7&style=flat-square"></a>
-  <a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HexaData-Esconet-Technologies/hexadata-brand?label=release&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/Esconet-Technologies/esconet-brand/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Esconet-Technologies/esconet-brand/ci.yml?branch=main&label=CI&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/Esconet-Technologies/esconet-brand/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/Esconet-Technologies/esconet-brand/pages.yml?branch=main&label=Pages&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/Esconet-Technologies/esconet-brand/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Esconet-Technologies/esconet-brand?label=release&labelColor=121E36&color=046AA7&style=flat-square"></a>
   <a href="LICENSE"><img alt="Software: Apache-2.0" src="https://img.shields.io/badge/software-Apache--2.0-046AA7?labelColor=121E36&style=flat-square"></a>
   <a href="BRAND-LICENSE.md"><img alt="Brand assets: all rights reserved" src="https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-046AA7?labelColor=121E36&style=flat-square"></a>
   <a href="ACCESSIBILITY.md"><img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG-2.2%20AA-046AA7?labelColor=121E36&style=flat-square"></a>
@@ -29,20 +29,20 @@
   <img alt="Node 20 or newer" src="https://img.shields.io/badge/node-%3E%3D20-046AA7?labelColor=121E36&style=flat-square">
 </p>
 
-<!-- hd:begin palette -->
+<!-- esc:begin palette -->
 <p align="center">
-  <img src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/readme/palette.svg" alt="The HexaData palette: cyan #009BB6, deepBlue #046AA7, obsidian #121E36, vividCerulean #01A3E5, midnight #040F49, grey #A3B1C6, white #F8FAFC, crimson #FF3B30, copper #F59E0B, green #10B981" width="100%">
+  <img src="https://esconet-technologies.github.io/esconet-brand/v2/readme/palette.svg" alt="The Esconet palette: charcoal #111827, esconetBlue #00529F, lightBlue #00AAED, teal #00BFA6, subtleYellow #F9C730, lightGrey #DDDADA, paper #F8F8F8, crimson #FF3B30, green #10B981" width="100%">
 </p>
-<!-- hd:end palette -->
+<!-- esc:end palette -->
 
-<h3 align="center">The official HexaData brand system</h3>
+<h3 align="center">The official Esconet brand system</h3>
 
 <p align="center">
   Logo, colour, type, foundations and components for web, React, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print.<br>
   <b>One source, generated everywhere, updated everywhere.</b>
 </p>
 
-> **Status:** <!-- hd:begin status -->v2.1.9 is released ([release notes](https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/tag/v2.1.9)).<!-- hd:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** <!-- esc:begin status -->v1.0.0 is released ([release notes](https://github.com/Esconet-Technologies/esconet-brand/releases/tag/v1.0.0)).<!-- esc:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -52,9 +52,9 @@
 
 | Output                                                           | For                                                  |
 | ---------------------------------------------------------------- | ---------------------------------------------------- |
-| CSS variables, base styles and 20+ components (`.hd-*`)          | Any website or framework                             |
+| CSS variables, base styles and 20+ components (`.esc-*`)         | Any website or framework                             |
 | Tailwind v3 preset and v4 theme                                  | Tailwind projects (strict: only brand colours exist) |
-| React wrappers, `<hexa-*>` web components                        | React, Next.js, Vue, Svelte, Angular, plain HTML     |
+| React wrappers, `<esconet-*>` web components                     | React, Next.js, Vue, Svelte, Angular, plain HTML     |
 | React Native theme and official static fonts                     | Mobile apps                                          |
 | Flutter, SwiftUI, Android (Compose + XML)                        | Native apps                                          |
 | Python tokens and chart themes                                   | Reports, dashboards, notebooks                       |
@@ -68,19 +68,19 @@
 ## Licence: open software, protected brand
 
 - **The software** (generators, CSS, React, React Native, web components, tests) is **Apache-2.0**. Anyone may use it, including to build a design system for **their own** brand: see [docs/USE-FOR-YOUR-OWN-BRAND.md](docs/USE-FOR-YOUR-OWN-BRAND.md).
-- **The HexaData brand assets** (name, logos, taglines, Brand Kit, the HexaData brand pack) are **trademarks and proprietary material of Esconet Technologies Limited**, not open source. Allowed and forbidden uses are in [BRAND-LICENSE.md](BRAND-LICENSE.md).
-- **The fonts** (Space Grotesk, Inter Tight, JetBrains Mono) are under the SIL Open Font License 1.1.
+- **The Esconet brand assets** (name, logos, taglines, Brand Kit, the Esconet brand pack) are **trademarks and proprietary material of Esconet Technologies Limited**, not open source. Allowed and forbidden uses are in [BRAND-LICENSE.md](BRAND-LICENSE.md).
+- **The fonts** (Manrope and Inter) are under the SIL Open Font License 1.1.
 
 ## Install
 
-<!-- hd:begin install -->
+<!-- esc:begin install -->
 
 ```bash
-npm install @hexadata/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/HexaData-Esconet-Technologies/hexadata-brand/releases/download/v2.1.9/hexadata-brand-2.1.9.tgz   # current release
+npm install @esconet/brand        # only after npm publishing is switched on (not published yet)
+npm install https://github.com/Esconet-Technologies/esconet-brand/releases/download/v1.0.0/esconet-brand-1.0.0.tgz   # current release
 ```
 
-<!-- hd:end install -->
+<!-- esc:end install -->
 
 No package manager? Link the hosted files directly (see [Live brand updates](#live-brand-updates-on-by-default-silent-on-failure)). Other platforms are in the release assets and in [`platforms/`](platforms/README.md).
 
@@ -91,24 +91,24 @@ Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native
 <details>
 <summary><b>Every entry point</b></summary>
 
-| Import                               | What                                                                                    |
-| ------------------------------------ | --------------------------------------------------------------------------------------- |
-| `@hexadata/brand`                    | Tokens, logo and tagline helpers, manifest types (ESM and CommonJS)                     |
-| `@hexadata/brand/react`              | React components and `HexaProvider`                                                     |
-| `@hexadata/brand/native`             | React Native theme and provider                                                         |
-| `@hexadata/brand/elements`           | `<hexa-*>` web components: call `defineHexaElements()` yourself                         |
-| `@hexadata/brand/elements/auto`      | Registers the elements on import and starts the live update unless `data-hd-live="off"` |
-| `@hexadata/brand/tailwind`           | Tailwind v3 preset                                                                      |
-| `@hexadata/brand/tailwind/theme.css` | Tailwind v4 theme                                                                       |
-| `@hexadata/brand/css`                | Colour variables and semantic roles                                                     |
-| `@hexadata/brand/base.css`           | Base element styles                                                                     |
-| `@hexadata/brand/components.css`     | `.hd-*` component styles                                                                |
-| `@hexadata/brand/all.css`            | Variables, base and components together                                                 |
-| `@hexadata/brand/fonts.css`          | Self-hosted web fonts                                                                   |
-| `@hexadata/brand/fonts-fallback.css` | Metric-matched fallback fonts                                                           |
-| `@hexadata/brand/logo/*`             | Logo files                                                                              |
-| `@hexadata/brand/fonts/ttf/*`        | Static TTF files for native apps                                                        |
-| `@hexadata/brand/package.json`       | The package manifest, for tools that read the version                                   |
+| Import                              | What                                                                                     |
+| ----------------------------------- | ---------------------------------------------------------------------------------------- |
+| `@esconet/brand`                    | Tokens, logo and tagline helpers, manifest types (ESM and CommonJS)                      |
+| `@esconet/brand/react`              | React components and `EsconetProvider`                                                   |
+| `@esconet/brand/native`             | React Native theme and provider                                                          |
+| `@esconet/brand/elements`           | `<esconet-*>` web components: call `defineEsconetElements()` yourself                    |
+| `@esconet/brand/elements/auto`      | Registers the elements on import and starts the live update unless `data-esc-live="off"` |
+| `@esconet/brand/tailwind`           | Tailwind v3 preset                                                                       |
+| `@esconet/brand/tailwind/theme.css` | Tailwind v4 theme                                                                        |
+| `@esconet/brand/css`                | Colour variables and semantic roles                                                      |
+| `@esconet/brand/base.css`           | Base element styles                                                                      |
+| `@esconet/brand/components.css`     | `.esc-*` component styles                                                                |
+| `@esconet/brand/all.css`            | Variables, base and components together                                                  |
+| `@esconet/brand/fonts.css`          | Self-hosted web fonts                                                                    |
+| `@esconet/brand/fonts-fallback.css` | Metric-matched fallback fonts                                                            |
+| `@esconet/brand/logo/*`             | Logo files                                                                               |
+| `@esconet/brand/fonts/ttf/*`        | Static TTF files for native apps                                                         |
+| `@esconet/brand/package.json`       | The package manifest, for tools that read the version                                    |
 
 </details>
 
@@ -117,52 +117,52 @@ Peer dependencies are optional: `react` (for `/react`, `/native`), `react-native
 ### CSS (any framework): fonts + variables
 
 ```css
-@import '@hexadata/brand/fonts.css'; /* self-hosted WOFF2, served from YOUR origin */
-@import '@hexadata/brand/fonts-fallback.css'; /* metric-matched fallbacks: near-zero layout shift */
-@import '@hexadata/brand/css'; /* --hd-* palette, semantic roles, light/dark */
+@import '@esconet/brand/fonts.css'; /* self-hosted WOFF2, served from YOUR origin */
+@import '@esconet/brand/fonts-fallback.css'; /* metric-matched fallbacks: near-zero layout shift */
+@import '@esconet/brand/css'; /* --esc-* palette, semantic roles, light/dark */
 ```
 
-Semantic roles (`--hd-bg`, `--hd-fg`, `--hd-bg-alt`, `--hd-fg-muted`, `--hd-accent`, `--hd-border-strong`, …) follow `prefers-color-scheme`
+Semantic roles (`--esc-bg`, `--esc-fg`, `--esc-bg-alt`, `--esc-fg-muted`, `--esc-accent`, `--esc-border-strong`, …) follow `prefers-color-scheme`
 and can be forced with `<html data-theme="light|dark">`. **Style with roles, not raw palette**: the roles are the contrast-checked pairings.
 
 ### Ready-made styles and components (any framework)
 
 ```css
-@import '@hexadata/brand/fonts.css';
-@import '@hexadata/brand/all.css'; /* tokens + base + components in cascade layers hd-base / hd-components / hd-utilities */
+@import '@esconet/brand/fonts.css';
+@import '@esconet/brand/all.css'; /* tokens + base + components in cascade layers esc-base / esc-components / esc-utilities */
 ```
 
 ```html
-<button class="hd-btn">Get started</button>
-<div class="hd-alert hd-alert--success" role="status">Saved.</div>
+<button class="esc-btn">Get started</button>
+<div class="esc-alert esc-alert--success" role="status">Saved.</div>
 ```
 
-Use `base.css` / `components.css` separately if you prefer. Spacing, radius, elevation, motion and the type scale were approved by the brand owner on 2026-11-15 ([docs/FOUNDATIONS-PROPOSAL.md](docs/FOUNDATIONS-PROPOSAL.md)).
+Use `base.css` / `components.css` separately if you prefer. Spacing, radius, elevation, motion and the type scale are provisional foundations that await the brand owner's approval ([docs/FOUNDATIONS-PROPOSAL.md](docs/FOUNDATIONS-PROPOSAL.md)).
 
 ### Logo
 
 ```tsx
-import { HexaLogo } from '@hexadata/brand/react';
-<HexaLogo />                          {/* horizontal, follows light/dark automatically */}
-<HexaLogo form="icon" size="lg" />    {/* also: form="centered", tone="mono", on="dark" */}
+import { EsconetLogo } from '@esconet/brand/react';
+<EsconetLogo />                          {/* horizontal, follows light/dark automatically */}
+<EsconetLogo form="icon" size="lg" />    {/* also: form="centered", tone="mono", on="dark" */}
 ```
 
 ```html
-<script src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/js/hexadata.js"></script>
-<hexa-logo form="horizontal"></hexa-logo>
+<script src="https://esconet-technologies.github.io/esconet-brand/v2/js/esconet.js"></script>
+<esconet-logo form="horizontal"></esconet-logo>
 ```
 
-By default the images come from the **evergreen hosted channel** (`/v2/logo/`), so a logo change reaches every app without a release. To serve them from your own origin (strict `img-src` CSP, offline), copy `node_modules/@hexadata/brand/dist/logo` into your public folder and pass `base="/brand/logo"`. Files are also importable as `@hexadata/brand/logo/<name>.png`. The Brand Kit only supplies **raster** logos (500 px wordmarks, 4096 px icons) and mono artwork for dark surfaces; mono on a light surface falls back to full colour.
+By default the images come from the **evergreen hosted channel** (`/v2/logo/`), so a logo change reaches every app without a release. To serve them from your own origin (strict `img-src` CSP, offline), copy `node_modules/@esconet/brand/dist/logo` into your public folder and pass `base="/brand/logo"`. Files are also importable as `@esconet/brand/logo/<name>.png`. The Brand Kit only supplies **raster** logos (500 px wordmarks, 4096 px icons) and mono artwork for dark surfaces; mono on a light surface falls back to full colour.
 
 ### React / Next.js (App Router safe)
 
 ```tsx
-import { HexaProvider, HexaTagline } from '@hexadata/brand/react';
+import { EsconetProvider, EsconetTagline } from '@esconet/brand/react';
 
 export default function Layout({ children }) {
-  return <HexaProvider>{children}</HexaProvider>; // no network, baked-in brand
+  return <EsconetProvider>{children}</EsconetProvider>; // no network, baked-in brand
 }
-<HexaTagline variant="secondary" className="text-hd-fg" />;
+<EsconetTagline variant="secondary" className="text-esc-fg" />;
 ```
 
 The `react` entry ships with `"use client"` as its first statement (verified in CI).
@@ -173,65 +173,65 @@ The `react` entry ships with `"use client"` as its first statement (verified in 
 
 ```css
 @import 'tailwindcss';
-@import '@hexadata/brand/css';
-@import '@hexadata/brand/tailwind/theme.css'; /* strict: only brand colours exist; bg-hd-cyan/50 works */
+@import '@esconet/brand/css';
+@import '@esconet/brand/tailwind/theme.css'; /* strict: only brand colours exist; bg-esc-teal/50 works */
 ```
 
 **v3** (`tailwind.config.js`):
 
 ```js
-module.exports = { presets: [require('@hexadata/brand/tailwind')] }; // strict (replaces the palette)
-// or: presets: [require('@hexadata/brand/tailwind').createPreset({ extend: true })] // keeps Tailwind defaults
+module.exports = { presets: [require('@esconet/brand/tailwind')] }; // strict (replaces the palette)
+// or: presets: [require('@esconet/brand/tailwind').createPreset({ extend: true })] // keeps Tailwind defaults
 ```
 
-Utilities: `bg-hd-bg text-hd-fg border-hd-border-strong bg-hd-cyan/50 font-display font-body font-mono`.
+Utilities: `bg-esc-bg text-esc-fg border-esc-border-strong bg-esc-teal/50 font-display font-body font-mono`.
 
 ### React Native
 
 ```tsx
-import { HexaNativeProvider, useHexaNativeTheme } from '@hexadata/brand/native';
-const theme = useHexaNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light');
+import { EsconetNativeProvider, useEsconetNativeTheme } from '@esconet/brand/native';
+const theme = useEsconetNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light');
 // theme.colors.bg, theme.colors.fg, theme.fonts.display.bold, theme.taglines.primary
 ```
 
-**Fonts:** the official static TTFs ship in the package at `@hexadata/brand/fonts/ttf/*.ttf` (`SpaceGrotesk-Regular|Medium|SemiBold|Bold`, `InterTight-…`, `JetBrainsMono-…`), already named per `NATIVE_FONTS` (checked by a test against each file's PostScript name). Copy them into your app's font folder (Expo: `expo-font`; bare RN: `react-native.config.js` assets). React Native does not handle variable fonts well, so static files are used. Nothing is downloaded at runtime.
+**Fonts:** the official static TTFs ship in the package at `@esconet/brand/fonts/ttf/*.ttf` (`Manrope-Regular|Medium|SemiBold|Bold`, `Inter-…`), already named per `NATIVE_FONTS` (checked by a test against each file's PostScript name). Copy them into your app's font folder (Expo: `expo-font`; bare RN: `react-native.config.js` assets). React Native does not handle variable fonts well, so static files are used. Nothing is downloaded at runtime.
 
 ## Live brand updates (on by default, silent on failure)
 
 Change the logo, a colour or a tagline in this repository and every app updates **without a release or any developer action**. Two mechanisms, both automatic:
 
 1. **Build-time:** the package is semver. Apps on `^2` get brand updates (new artwork, colours, taglines) as minor/patch releases; enable Renovate or Dependabot in your app to open them for you. Names never change inside a major version, so nothing breaks.
-2. **Runtime, no redeploy:** `HexaProvider` and the `<hexa-*>` elements render the baked-in brand first, then fetch a **signed manifest** from the evergreen hosted channel (`<origin>/v2/manifest.json`) and apply it. Logo URLs carry a content hash, so a new logo shows up immediately despite caches.
+2. **Runtime, no redeploy:** `EsconetProvider` and the `<esconet-*>` elements render the baked-in brand first, then fetch a **signed manifest** from the evergreen hosted channel (`<origin>/v2/manifest.json`) and apply it. Logo URLs carry a content hash, so a new logo shows up immediately despite caches.
 
 ```tsx
-<HexaProvider>…</HexaProvider>                 {/* live: on */}
-<HexaProvider live={false}>…</HexaProvider>    {/* zero network requests: strict CSP / offline / air-gapped */}
+<EsconetProvider>…</EsconetProvider>                 {/* live: on */}
+<EsconetProvider live={false}>…</EsconetProvider>    {/* zero network requests: strict CSP / offline / air-gapped */}
 ```
 
 ```html
-<script src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/js/hexadata.js"></script>
+<script src="https://esconet-technologies.github.io/esconet-brand/v2/js/esconet.js"></script>
 <!-- live: on -->
-<script src="https://hexadata-esconet-technologies.github.io/hexadata-brand/v2/js/hexadata.js" data-hd-live="off"></script>
+<script src="https://esconet-technologies.github.io/esconet-brand/v2/js/esconet.js" data-esc-live="off"></script>
 <!-- live: off -->
 ```
 
 **What protects you** (the manifest data only): Ed25519 signature checked against keys embedded in the package (`brand/keys.json`; unsigned/tampered → rejected) · https only · no cookies/credentials/referrer/custom headers · 16 KB cap · 5 s timeout · anti-rollback (`revision`) · expiry · **contrast guard** (an update that would break any allowed colour pairing is rejected) · nothing written to storage · **any failure keeps the baked-in brand**. With no keys embedded (the state until the brand owner provisions a signing key) no request is made at all.
 
-Your own manifest instead of the brand channel: `<HexaProvider remote={{ url, keys }}>` (always wins over `live`). React Native has no WebCrypto Ed25519: live updates are off there unless you pass `remote` with a `verify` function.
+Your own manifest instead of the brand channel: `<EsconetProvider remote={{ url, keys }}>` (always wins over `live`). React Native has no WebCrypto Ed25519: live updates are off there unless you pass `remote` with a `verify` function.
 
 **What the signature does not cover:** the hosted JavaScript, CSS, fonts and images. Anything loaded from `/v2/` changes whenever `main` changes. For production pages, pin a released version and add the hash from its `integrity.json`:
 
-<!-- hd:begin pinned -->
+<!-- esc:begin pinned -->
 
 ```html
 <script
-  src="https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.9/js/hexadata.js"
-  integrity="sha384-…the value of js/hexadata.js in /2.1.9/integrity.json"
+  src="https://esconet-technologies.github.io/esconet-brand/1.0.0/js/esconet.js"
+  integrity="sha384-…the value of js/esconet.js in /1.0.0/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
 
-<!-- hd:end pinned -->
+<!-- esc:end pinned -->
 
 ### The hosted channel
 
@@ -240,13 +240,13 @@ Built by `npm run build:channel` and deployed to GitHub Pages (your own domain i
 <details>
 <summary><b>Hosted paths</b></summary>
 
-| Path                                                                                                     | What                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `/v2/`                                                                                                   | **Evergreen**: follows `main`; no integrity guarantee. Use it only if updates without a release matter more than pinning |
-| `/<version>/`                                                                                            | **Released** copy, served from that release's channel archive; pin it and use the SRI hashes in `integrity.json`         |
-| `css/{all,hexadata,base,components,fonts,fonts-fallback}.css`, `js/hexadata.js`, `logo/*`, `fonts/ttf/*` | Assets (`css/fonts/*.woff2` are referenced by `css/fonts.css`)                                                           |
-| `LICENSE`, `NOTICE`, `BRAND-LICENSE.md`, `licenses/*`                                                    | The terms that travel with the files                                                                                     |
-| `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                                         | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                                                 |
+| Path                                                                                                   | What                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `/v2/`                                                                                                 | **Evergreen**: follows `main`; no integrity guarantee. Use it only if updates without a release matter more than pinning |
+| `/<version>/`                                                                                          | **Released** copy, served from that release's channel archive; pin it and use the SRI hashes in `integrity.json`         |
+| `css/{all,esconet,base,components,fonts,fonts-fallback}.css`, `js/esconet.js`, `logo/*`, `fonts/ttf/*` | Assets (`css/fonts/*.woff2` are referenced by `css/fonts.css`)                                                           |
+| `LICENSE`, `NOTICE`, `BRAND-LICENSE.md`, `licenses/*`                                                  | The terms that travel with the files                                                                                     |
+| `tokens.json`, `manifest.json`, `integrity.json`, `version.json`                                       | Resolved tokens for tooling, the signed manifest, SRI hashes, build info                                                 |
 
 </details>
 
@@ -258,14 +258,14 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://hexadata-esconet-technologies.github.io; img-src 'self' https://hexadata-esconet-technologies.github.io/hexadata-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- hd:begin csp -->(`https://hexadata-esconet-technologies.github.io/hexadata-brand/2.1.9/`)<!-- hd:end csp -->, never to the whole origin.
+To use the hosted channel add `connect-src https://esconet-technologies.github.io; img-src 'self' https://esconet-technologies.github.io/esconet-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- esc:begin csp -->(`https://esconet-technologies.github.io/esconet-brand/1.0.0/`)<!-- esc:end csp -->, never to the whole origin.
 
 ### Operating keys and manifests
 
 ```bash
 npm run build
 npm run manifest -- keygen <new-kid> ./brand-signing.jwk     # prints {kid, publicKey}; add the public key to brand/keys.json, release
-HEXA_SIGNING_JWK="$(cat brand-signing.jwk)" npm run build:channel -- --require-signed   # sign + assemble the channel
+ESC_SIGNING_JWK="$(cat brand-signing.jwk)" npm run build:channel -- --require-signed   # sign + assemble the channel
 npm run manifest -- verify channel-out/v2/manifest.json 2026-12 <public-key>
 ```
 
@@ -275,8 +275,8 @@ The production key is a protected CI secret (environment `signing`) with an offl
 
 ```bash
 npm run build && npm run build:fonts && npm run build:logos
-npm run build:channel                 # the hosted /v2/ + /<version>/ files (signed when HEXA_SIGNING_JWK is set)
-npm run build:pdf                     # brand/kit/HexaData-Brand-Kit-v2.1.pdf, rendered from the site (commit it)
+npm run build:channel                 # the hosted /v2/ + /<version>/ files (signed when ESC_SIGNING_JWK is set)
+npm run build:pdf                     # brand/kit/Esconet-Brand-Kit-v1.0.pdf, rendered from the site (commit it)
 npm run build:site -- --base /        # site-out/ for local preview
 npm run preview                       # http://127.0.0.1:4173/
 npm run test:site                     # axe (light+dark), links, console, phone width
@@ -335,6 +335,6 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 
 <div align="center">
 
-<sub>HexaData, the HexaData logo and the HexaData taglines are trademarks of Esconet Technologies Limited. Use of the name, logos and taglines is governed by [BRAND-LICENSE.md](BRAND-LICENSE.md). Software licensed under [Apache-2.0](LICENSE). Brand and permission questions: marketing@hexadata.in.</sub>
+<sub>Esconet, the Esconet logo and the Esconet taglines are trademarks of Esconet Technologies Limited. Use of the name, logos and taglines is governed by [BRAND-LICENSE.md](BRAND-LICENSE.md). Software licensed under [Apache-2.0](LICENSE). Brand and permission questions: esconet.marketing12@gmail.com.</sub>
 
 </div>

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Operator tool for signed brand manifests (Ed25519). Requires `npm run build` first.
 //   keygen <kid> <private-key-out.jwk>          create a key pair (prints the public key to embed in apps)
-//   sign   <manifest.json> <private-key.jwk> <kid>   validate + sign -> envelope JSON on stdout (key may come from $HEXA_SIGNING_JWK)
+//   sign   <manifest.json> <private-key.jwk> <kid>   validate + sign -> envelope JSON on stdout (key may come from $ESC_SIGNING_JWK)
 //   verify <envelope.json> <kid> <public-key>        verify an envelope and print the parsed manifest
 //
 // Production keys belong in a KMS/HSM (e.g. AWS KMS / GCP KMS Ed25519 / Cloud HSM). This tool's file-based

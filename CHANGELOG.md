@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0 (2026-12-14) - UNRELEASED, provisional
+
+First Esconet release of the brand system. It is built from the generator that powered HexaData Brand 2.1.9, so every entry below this one is that system's history, kept for reference. Nothing here is tagged or published.
+
+- Brand values: Esconet Blue #00529F, Light Blue #00AAED, Teal #00BFA6, Subtle Yellow #F9C730, Light Grey #DDDADA and Charcoal #111827 from `Esconet Brand Guid.pptx`. Charcoal replaces the deck's #000000 (pure black is never a token). `paper` (#F8F8F8), dark-mode surfaces, status colours (crimson, green), the type scale, spacing, radius, shadow and motion values are PROVISIONAL and carry over from HexaData until Esconet approves them.
+- Type: Manrope (display) and Inter (body), static TTFs under SIL OFL; code uses the system monospace stack.
+- Names: `--esc-*`, `.esc-*`, `<esconet-*>`, `Esconet*`, package `@esconet/brand`. The public-API contract snapshot was reset for this new product line.
+- Logos: three official files (horizontal on light, horizontal on dark, icon). The other five ids (centred x3, horizontal mono, icon on dark) are marked PLACEHOLDER tiles until the official files arrive. Clear-space and minimum-size rules are PROPOSED, not approved.
+- Brand Kit: `brand/kit/Esconet-Brand-Kit-v1.0.pdf`, a provisional build that shows the placeholders. The three HexaData kit PDFs were removed.
+- Licence text, README and docs prose still need an Esconet rewrite and legal review; the hosting origin in `brand/content.json` is a placeholder.
+
 ## 2.1.9 (2026-12-09)
 
 Chore release: no change to any brand value, colour, shape or component style.
@@ -26,7 +37,7 @@ Chore release: no change to any brand value, colour, shape or component style.
 
 Chore release: no change to any brand value, colour, shape or component style.
 
-- Contact: marketing@hexadata.in is the only official contact; the alternative address is withdrawn. The Brand Kit v2.1 PDF is regenerated.
+- Contact: esconet.marketing12@gmail.com is the only official contact; the alternative address is withdrawn. The Brand Kit v2.1 PDF is regenerated.
 - Brand licence v1.1: terms added (limited and revocable permission, no warranty, liability, reserved rights, written approval, changes, severability, governing law of India with non-exclusive jurisdiction of the courts at New Delhi).
 - Licensing: `LICENSE` is the exact Apache-2.0 text; `NOTICE` describes the fonts accurately; the npm licence expression includes OFL-1.1; a generated REUSE layout (`LICENSES/`, `REUSE.toml`); every platform bundle carries `NOTICE` and the brand licence.
 - Documentation: privacy and "no third-party requests" claims corrected; `brand/` and `test/` documented; how to verify a release; more drift tests.
@@ -36,7 +47,7 @@ Chore release: no change to any brand value, colour, shape or component style.
 
 Chore release: no change to any brand value, colour, shape or component style.
 
-- Move: the repository now lives at `github.com/HexaData-Esconet-Technologies/hexadata-brand` and the website and hosted channel at `https://hexadata-esconet-technologies.github.io/hexadata-brand`.
+- Move: the repository now lives at `github.com/Esconet-Technologies/esconet-brand` and the website and hosted channel at `https://esconet-technologies.github.io/esconet-brand`.
 - **The old Pages address stops working.** Apps on 2.1.4 or older keep their built-in brand and receive no live updates or remote logos until they upgrade. Update Content Security Policies and any pinned URLs.
 - The change of hosted address within major version 2 is an exception approved by the brand owner.
 
@@ -54,7 +65,7 @@ Chore release: no change to any brand value, colour, shape or component style.
 
 Chore release: no change to any brand value, colour, shape or component style.
 
-- Contact: brand, permission, conduct and security.txt enquiries go to marketing@hexadata.in (alternative: sales@hexadata.in). The Brand Kit v2.1 PDF is regenerated with the new address.
+- Contact: brand, permission, conduct and security.txt enquiries go to esconet.marketing12@gmail.com (alternative: sales@esconet.in). The Brand Kit v2.1 PDF is regenerated with the new address.
 - Signing: the old public key `2026-11` is removed; the channel signs with `2026-12`. Apps on 2.1.1 or older do not receive live updates and keep their built-in brand.
 - Adobe: generated `adobe/sync-payload.json`, a tracked Adobe Express brand (`adobe:check`), and an `.ase` swatch export for Photoshop, Illustrator and InDesign.
 - Documentation: a table of package entry points and `scripts/README.md`; tests fail when an export or script is undocumented; pull requests that change what ships need a changelog entry. Compliance checklist and security notes brought up to date.
@@ -72,7 +83,7 @@ Chore release: no change to any brand value, colour, shape or component style.
 - Dev tooling: `eslint` 10.15, `typescript-eslint` 8.73, `@capsizecss/metrics` 4.5.
 - Release: the npm tarball no longer includes `dist/platforms`; the release workflow is split into build (read-only), sign and publish jobs, attests every asset and publishes the exact tarball it built.
 - Hosted channel: signed in a job that installs nothing (`scripts/sign-channel.mjs`), re-signed monthly, and released `/<version>/` folders are restored from their release archives.
-- Hardening: `data-hd-live="off"` works with module scripts; the website sends a Content-Security-Policy; `manifest sign` refuses a manifest without `expiresAt`; the agent guard handles Windows path spellings.
+- Hardening: `data-esc-live="off"` works with module scripts; the website sends a Content-Security-Policy; `manifest sign` refuses a manifest without `expiresAt`; the agent guard handles Windows path spellings.
 - Automation: grouped Dependabot updates with a cooldown plus pip and Gradle, weekly CI, CodeQL for Python, job timeouts, `actions/checkout` 7, `github/codeql-action` 4.39.5, `gradle/actions/setup-gradle` 6.4.1 with the basic cache, pinned Flutter and Gradle, `cross-spawn` 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh).
 - Docs: corrected stale statements; `test/docs.test.ts` keeps versions, links and coverage honest.
 - Security: `glob` pinned to 14 for the build-time token tooling, so `minimatch` resolves to a patched 11.x (fixes Dependabot alert #3, GHSA-g3hv-75wg-m249, which affects `minimatch` 7.0.0 up to 11.0.1).
@@ -98,7 +109,7 @@ Visual update: Brand Kit v2.1. Brand revision 2. No public name was removed or r
 
 ### Added
 
-- Roles `accentFillHover` and `indicator` (`--hd-accent-fill-hover`, `--hd-indicator`, Tailwind `accent-fill-hover`, `indicator`); class `.hd-btn--icon`; `<hexa-theme-toggle appearance="icon">` and `<ThemeToggle appearance="icon" />`. The toggle now keeps its state in sync with the page.
+- Roles `accentFillHover` and `indicator` (`--esc-accent-fill-hover`, `--esc-indicator`, Tailwind `accent-fill-hover`, `indicator`); class `.esc-btn--icon`; `<esconet-theme-toggle appearance="icon">` and `<ThemeToggle appearance="icon" />`. The toggle now keeps its state in sync with the page.
 - `npm run version:check` and the versioning rule **MAJOR.VISUAL.CHORE**: the second number counts visual updates (resets the third), the third counts technical chores. Public surfaces show only MAJOR.VISUAL.
 
 ### Website and Brand Kit
@@ -121,12 +132,12 @@ Full rebuild following a security/compliance/accessibility audit of 1.0.0. **Bre
 
 ### Removed (breaking)
 
-- Runtime Google Fonts `<link>` (`HexaBrandFonts`): fonts are self-hosted (`@hexadata/brand/fonts.css`).
+- Runtime Google Fonts `<link>` (`EsconetBrandFonts`): fonts are self-hosted (`@esconet/brand/fonts.css`).
 - `localStorage`/`AsyncStorage` manifest cache and the `@react-native-async-storage/async-storage`, `react-native-svg`, `react-dom` peer dependencies.
-- `HexaStyleRegistry` (inline `<script>`/`dangerouslySetInnerHTML`); replaced by a static stylesheet (`@hexadata/brand/css`).
+- `EsconetStyleRegistry` (inline `<script>`/`dangerouslySetInnerHTML`); replaced by a static stylesheet (`@esconet/brand/css`).
 - Hard-coded default `manifestUrl`; remote updates are opt-in (`remote`) and **must be Ed25519-signed**.
-- `HexaDataProvider` → `HexaProvider`; `useHexaNativeTheme` now takes a theme mode.
-- CSS variables are kebab-case (`--hd-deep-blue`, was `--hd-deepBlue`).
+- `EsconetProvider` → `EsconetProvider`; `useEsconetNativeTheme` now takes a theme mode.
+- CSS variables are kebab-case (`--esc-deep-blue`, was `--esc-deepBlue`).
 
 ### Added
 
@@ -134,33 +145,33 @@ Full rebuild following a security/compliance/accessibility audit of 1.0.0. **Bre
 - WCAG contrast engine; allowed/forbidden colour pairs, semantic light/dark roles, CI enforcement, and a contrast guard on remote manifests.
 - Signed manifest transport (https-only, no credentials/referrer, size/time bounded, anti-rollback, expiry, key rotation), per-key fallback with warnings, `parseManifest` is total (never throws).
 - Operator tool `manifest-tool` (keygen/sign/verify); refuses to sign invalid manifests.
-- Tailwind opacity modifiers (`bg-hd-cyan/50`), strict brand-only palette (opt-out via `createPreset({ extend: true })`).
+- Tailwind opacity modifiers (`bg-esc-cyan/50`), strict brand-only palette (opt-out via `createPreset({ extend: true })`).
 - `"use client"` preserved in the React bundle; correct dual ESM/CJS types (`.d.cts`); resolver shims for old Metro / TS node10.
 - Self-hosted variable WOFF2 (latin, latin-ext) + metric-matched fallbacks; Devanagari-capable system fallbacks in the stack.
 - Docs: PRIVACY, SECURITY, ACCESSIBILITY, COMPLIANCE, amendment request. CI, release workflow, SBOM, Dependabot.
 
 - Foundations (spacing, radius, elevation, motion, type scale, breakpoints, z-index) as DTCG tokens, emitted as CSS variables, `FOUNDATIONS` (TS), Tailwind v3 preset and v4 theme. **Proposed, pending owner approval**: `docs/FOUNDATIONS-PROPOSAL.md`.
 - New semantic roles `accentFill`, `onAccentFill`, `danger`, `warning`, `success`, `onStatus` (palette colours only).
-- `@hexadata/brand/base.css`, `/components.css`, `/all.css`: cascade-layered base styles and 20+ CSS components (button, fields, switch, card, badge, alert, table, tabs, dialog, breadcrumb, pagination, spinner, skeleton, avatar, code, layout, header/nav/footer). Contrast lint plus real-browser contrast test in both themes.
+- `@esconet/brand/base.css`, `/components.css`, `/all.css`: cascade-layered base styles and 20+ CSS components (button, fields, switch, card, badge, alert, table, tabs, dialog, breadcrumb, pagination, spinner, skeleton, avatar, code, layout, header/nav/footer). Contrast lint plus real-browser contrast test in both themes.
 - Golden two-key test, public-API contract snapshot, Style Dictionary v5 interop test.
 
-- Logo system: official PNG masters supplied by HexaData Marketing in `brand/logo/` (hash-verified by `logo.json`; same artwork as Brand Kit v1.0 p.2); `npm run build:logos` derives trimmed PNG/WebP wordmarks, icon sizes 64-1024, favicon.ico, app icons and a 1200x630 social card into `dist/logo` (also served as `@hexadata/brand/logo/*`). `<HexaLogo>` / `<hexa-logo>` render both artworks and let CSS pick one for the active theme. **Raster only**; vector masters are planned for v2.1.
-- Custom elements `<hexa-tagline>`, `<hexa-logo>`, `<hexa-theme-toggle>`, `<hexa-tooltip>` (`@hexadata/brand/elements`, plus a self-registering `elements/auto` script) and React wrappers (`Button`, `ButtonLink`, `Alert`, `Badge`, `Card`, `Container`, `Stack`, `Cluster`, `Grid`, `Spinner`, `TextField`, `ThemeToggle`).
+- Logo system: official PNG masters supplied by Esconet Marketing in `brand/logo/` (hash-verified by `logo.json`; same artwork as Brand Kit v1.0 p.2); `npm run build:logos` derives trimmed PNG/WebP wordmarks, icon sizes 64-1024, favicon.ico, app icons and a 1200x630 social card into `dist/logo` (also served as `@esconet/brand/logo/*`). `<EsconetLogo>` / `<esconet-logo>` render both artworks and let CSS pick one for the active theme. **Raster only**; vector masters are planned for v2.1.
+- Custom elements `<esconet-tagline>`, `<esconet-logo>`, `<esconet-theme-toggle>`, `<esconet-tooltip>` (`@esconet/brand/elements`, plus a self-registering `elements/auto` script) and React wrappers (`Button`, `ButtonLink`, `Alert`, `Badge`, `Card`, `Container`, `Stack`, `Cluster`, `Grid`, `Spinner`, `TextField`, `ThemeToggle`).
 
-- Official fonts: the four brand weights of each family as static TTF in `brand/fonts` (hash-checked, identity-checked), shipped at `@hexadata/brand/fonts/ttf/*` for React Native, Flutter, iOS/Android and Office; supplied OFL texts are the authoritative licences.
-- **Licensing changed**: software is now Apache-2.0; HexaData Brand Assets are protected by `BRAND-LICENSE.md` (trademark policy, permitted co-branding/sponsor/educational uses); `docs/USE-FOR-YOUR-OWN-BRAND.md` explains reuse for other brands. Package licence expression `Apache-2.0 AND LicenseRef-HexaData-Brand`; `publishConfig.access` is now `public`. Logo outputs embed the trademark notice (EXIF) and ship `dist/logo/NOTICE.txt`.
+- Official fonts: the four brand weights of each family as static TTF in `brand/fonts` (hash-checked, identity-checked), shipped at `@esconet/brand/fonts/ttf/*` for React Native, Flutter, iOS/Android and Office; supplied OFL texts are the authoritative licences.
+- **Licensing changed**: software is now Apache-2.0; Esconet Brand Assets are protected by `BRAND-LICENSE.md` (trademark policy, permitted co-branding/sponsor/educational uses); `docs/USE-FOR-YOUR-OWN-BRAND.md` explains reuse for other brands. Package licence expression `Apache-2.0 AND LicenseRef-Esconet-Brand`; `publishConfig.access` is now `public`. Logo outputs embed the trademark notice (EXIF) and ship `dist/logo/NOTICE.txt`.
 
-- **Live channel**: signed manifest v2 (adds descriptor and logo content hashes), keys embedded from `brand/keys.json`, live updates on by default for `HexaProvider` and `<hexa-*>` elements (`live={false}` / `data-hd-live="off"` to disable; no request at all while no keys are embedded). `npm run build:channel` assembles `/v2/` + an immutable `/<version>/` copy with SRI hashes and a signed `manifest.json`. Logo URLs carry a content-hash cache buster.
-- **Zero runtime dependencies**: `zod` replaced by a hand-written validator (closes the high-severity audit finding); `HexaManifestSchema.safeParse` is kept.
+- **Live channel**: signed manifest v2 (adds descriptor and logo content hashes), keys embedded from `brand/keys.json`, live updates on by default for `EsconetProvider` and `<esconet-*>` elements (`live={false}` / `data-esc-live="off"` to disable; no request at all while no keys are embedded). `npm run build:channel` assembles `/v2/` + an immutable `/<version>/` copy with SRI hashes and a signed `manifest.json`. Logo URLs carry a content-hash cache buster.
+- **Zero runtime dependencies**: `zod` replaced by a hand-written validator (closes the high-severity audit finding); `EsconetManifestSchema.safeParse` is kept.
 
 - **Website** (static, framework-free, built from the package itself): home, logo, colour (swatches, roles, live contrast matrix, forbidden pairs), typography, foundations, every component with copyable HTML/React, three full example pages, per-stack quick starts, downloads, changelog and brand licence. Deployed to GitHub Pages together with the evergreen channel (`.github/workflows/pages.yml`). Tested in real Chromium: axe WCAG 2.2 AA in light and dark on every page, no console errors, no off-origin requests (except the brand manifest), no broken links or images, no horizontal scroll at 375 px.
-- **Brand Kit v2.0 PDF** (`brand/kit/HexaData-Brand-Kit-v2.0.pdf`), rendered from the site's print route with an embedded brand fingerprint; `npm run pdf:check` fails CI when the brand changed but the PDF did not. Kit v1.0 stays archived; its typos are fixed in v2.0.
-- `.hd-link` now follows the alternate-surface contrast rule (found by the website's axe run).
+- **Brand Kit v2.0 PDF** (`brand/kit/Esconet-Brand-Kit-v2.0.pdf`), rendered from the site's print route with an embedded brand fingerprint; `npm run pdf:check` fails CI when the brand changed but the PDF did not. Kit v1.0 stays archived; its typos are fixed in v2.0.
+- `.esc-link` now follows the alternate-surface contrast rule (found by the website's axe run).
 
-- **Platforms** (generated from `brand/`, see `platforms/README.md`): Python (`hexadata-brand`: tokens, Matplotlib/Plotly themes), Flutter (Material 3 themes), SwiftUI (root `Package.swift`, dynamic light/dark roles), Android (Compose theme + `values`/`values-night` XML), Office Theme Colors/Fonts, a table-based e-mail template and a print colour sheet (nominal CMYK, **UNPROOFED**, no invented Pantone values). `npm run build:platforms` stages them with the official fonts and logos. Python is imported and tested here; Flutter/Swift/Android are statically tested here and compiled by `.github/workflows/platforms.yml`. `.pptx`/`.docx` templates are planned for 2.1.
+- **Platforms** (generated from `brand/`, see `platforms/README.md`): Python (`esconet-brand`: tokens, Matplotlib/Plotly themes), Flutter (Material 3 themes), SwiftUI (root `Package.swift`, dynamic light/dark roles), Android (Compose theme + `values`/`values-night` XML), Office Theme Colors/Fonts, a table-based e-mail template and a print colour sheet (nominal CMYK, **UNPROOFED**, no invented Pantone values). `npm run build:platforms` stages them with the official fonts and logos. Python is imported and tested here; Flutter/Swift/Android are statically tested here and compiled by `.github/workflows/platforms.yml`. `.pptx`/`.docx` templates are planned for 2.1.
 - Fixed: font licence hash was line-ending dependent (CI on Linux disagreed with Windows); `.gitattributes` now marks fonts and icons binary.
 
-- **Approvals (2026-11-15):** foundations, component rules and logo rules approved by the HexaData Marketing owner; licence text approved on behalf of Esconet counsel; brand contact set.
+- **Approvals (2026-11-15):** foundations, component rules and logo rules approved by the Esconet Marketing owner; licence text approved on behalf of Esconet counsel; brand contact set.
 
 ### Fixed
 

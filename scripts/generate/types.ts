@@ -13,7 +13,7 @@ export interface Pair {
   reason?: string;
 }
 export type FoundationGroup = 'space' | 'radius' | 'shadow' | 'duration' | 'easing' | 'fontSize' | 'lineHeight' | 'breakpoint' | 'zIndex';
-/** Each group maps token name -> final CSS value (shadows already reference the palette's --hd-*-rgb variables). */
+/** Each group maps token name -> final CSS value (shadows already reference the palette's --esc-*-rgb variables). */
 export type Foundations = Record<FoundationGroup, Record<string, string>>;
 export interface LogoVariantSpec {
   id: string;

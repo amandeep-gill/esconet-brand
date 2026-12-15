@@ -1,14 +1,14 @@
 {
-  "$description": "Official HexaData logo masters, supplied as PNG by the HexaData Marketing owner on 2026-11-15 (same artwork as Brand Kit v1.0 p.2, without PDF re-encoding). RASTER ONLY: vector masters will follow in a later visual update; keep the ids and the API stays stable. These files are HexaData trademarks: see BRAND-LICENSE.md.",
-  "notice": "HexaData and the HexaData logo are trademarks of Esconet Technologies Limited. All rights reserved. Use only as permitted by BRAND-LICENSE.md (https://github.com/HexaData-Esconet-Technologies/hexadata-brand).",
+  "$description": "Esconet logo masters. Three files are official Esconet artwork as supplied by the brand owner on 2026-12-14 (identical to the Esconet Brand Guid.pptx deck): horizontal-primary-on-light, horizontal-primary-on-dark and icon-on-light. The other five ids are marked PLACEHOLDER tiles until the official files arrive; replace the file keeping the id and run `npm run logo:measure`. RASTER ONLY (500 px wordmarks, 300 px icon); vector masters will follow. These files are Esconet trademarks: see BRAND-LICENSE.md.",
+  "notice": "Esconet and the Esconet logo are trademarks of Esconet Technologies Limited. All rights reserved. Use only as permitted by BRAND-LICENSE.md (https://github.com/Esconet-Technologies/esconet-brand).",
   "background": {
-    "light": "Use on light surfaces (--hd-bg in light mode).",
-    "dark": "Use on dark surfaces (--hd-bg in dark mode)."
+    "light": "Use on light surfaces (--esc-bg in light mode).",
+    "dark": "Use on dark surfaces (--esc-bg in dark mode)."
   },
   "rules": {
-    "status": "approved",
-    "note": "Brand Kit v1.0 does not define clear space, minimum size or misuse. Approved by the HexaData Marketing owner on 2026-11-15 (docs/FOUNDATIONS-PROPOSAL.md).",
-    "clearSpace": "Keep clear on every side at least the width of the \"H\" letter of the logo (about 0.2 x logo height).",
+    "status": "proposed",
+    "note": "PROPOSED, NOT YET APPROVED by Esconet. The Esconet Brand Guid.pptx deck defines no clear space, minimum size or misuse rules; these values are carried over from the HexaData system as a starting point and need the brand owner's sign-off.",
+    "clearSpace": "Keep clear on every side at least the height of the lowercase \"e\" of the logo (about 0.2 x logo height).",
     "minWidthPx": {
       "icon": 24,
       "horizontal": 120,
@@ -32,15 +32,16 @@
       "width": 500,
       "height": 500,
       "opaque": false,
-      "sha256": "9295fe94b82e9e6fe2e94f88ead90dd3c96f0b7a13f191bd858b6d5e2bf440e8",
-      "kitRef": "Brand Kit v1.0 p.2, Logo / Primary (Preferred) / Centered",
+      "sha256": "fcee63f88f14e185db8298e5b911eedc42eff377950cfd96a5988254dfa826c0",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
       "trim": {
-        "left": 37,
-        "top": 87,
-        "width": 442,
-        "height": 296
+        "left": 90,
+        "top": 90,
+        "width": 320,
+        "height": 320
       },
-      "suppliedAs": "hexadata-logo.png"
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
     },
     {
       "id": "centered-primary-on-dark",
@@ -51,15 +52,16 @@
       "width": 500,
       "height": 500,
       "opaque": false,
-      "sha256": "48db2b750456409c496f1fdedb10cd43713c7b39c288af94aaba31af89f0cda7",
-      "kitRef": "Brand Kit v1.0 p.2, Alternative / Centered",
+      "sha256": "bea7145617295b1c3dc86a53e4c691e99c7a387452792d02280e1884a775ab60",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
       "trim": {
-        "left": 22,
-        "top": 79,
-        "width": 456,
-        "height": 293
+        "left": 90,
+        "top": 90,
+        "width": 320,
+        "height": 320
       },
-      "suppliedAs": "hexadata-logo-white.png"
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
     },
     {
       "id": "centered-mono",
@@ -70,15 +72,16 @@
       "width": 500,
       "height": 500,
       "opaque": false,
-      "sha256": "8e5212c0170ccef8a92729038a376e89cb8906022259381ba5c804d732823acf",
-      "kitRef": "Brand Kit v1.0 p.2, Mono / Centered",
+      "sha256": "688af77923a9be70b6b6fd340aac684aab573adb2b3f0991f8c504690759903c",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
       "trim": {
-        "left": 10,
-        "top": 50,
-        "width": 479,
-        "height": 362
+        "left": 90,
+        "top": 90,
+        "width": 320,
+        "height": 320
       },
-      "suppliedAs": "hexadata-logo-white-mono.png"
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
     },
     {
       "id": "horizontal-primary-on-light",
@@ -89,15 +92,15 @@
       "width": 500,
       "height": 500,
       "opaque": false,
-      "sha256": "735e68dcc4dae14cd9494f3889f854df3bacf75fff9ada376290ae4b1b367f98",
-      "kitRef": "Brand Kit v1.0 p.2, Logo / Primary (Preferred) / Horizontal",
+      "sha256": "d7f3c17e86d9396404a2ed609ae6fd4ef47ac2bf0cb6dd2a6ab29ec8aef9b2e6",
+      "kitRef": "Esconet Brand Guid.pptx p.6, Logo Usage (light background)",
       "trim": {
-        "left": 12,
-        "top": 156,
-        "width": 471,
-        "height": 131
+        "left": 28,
+        "top": 177,
+        "width": 454,
+        "height": 112
       },
-      "suppliedAs": "hexadata-logo-slim.png"
+      "suppliedAs": "chat attachment 2026-12-14"
     },
     {
       "id": "horizontal-primary-on-dark",
@@ -108,15 +111,15 @@
       "width": 500,
       "height": 500,
       "opaque": false,
-      "sha256": "7623570ea35acac284278993737566bdee07e138ee7a9c961dd3e5f08cd12498",
-      "kitRef": "Brand Kit v1.0 p.2, Alternative / Horizontal",
+      "sha256": "d2bc879694d53af7d92daa5a31dbb515dfe6e8f60b17cbe487b958ac6897d684",
+      "kitRef": "Esconet Brand Guid.pptx p.6, Logo Usage (dark background, white wordmark)",
       "trim": {
-        "left": 27,
-        "top": 143,
-        "width": 461,
-        "height": 132
+        "left": 9,
+        "top": 168,
+        "width": 484,
+        "height": 120
       },
-      "suppliedAs": "hexadata-logo-slim-white.png"
+      "suppliedAs": "chat attachment 2026-12-14"
     },
     {
       "id": "horizontal-mono",
@@ -127,15 +130,16 @@
       "width": 500,
       "height": 500,
       "opaque": false,
-      "sha256": "13fbdb43916f1f04037f48e2b7ee0dd7eb08de4e901de1808109589cb344400c",
-      "kitRef": "Brand Kit v1.0 p.2, Mono / Horizontal",
+      "sha256": "9288e9bb52ec6d66ae4db296d86c05d1c549ef4acc4efce007da8842b7035bc1",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
       "trim": {
-        "left": 15,
-        "top": 138,
-        "width": 473,
-        "height": 141
+        "left": 23,
+        "top": 194,
+        "width": 454,
+        "height": 112
       },
-      "suppliedAs": "hexadata-logo-slim-white-mono.png"
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
     },
     {
       "id": "icon-on-light",
@@ -143,18 +147,18 @@
       "tone": "primary",
       "background": "light",
       "file": "source/icon-on-light.png",
-      "width": 4096,
-      "height": 4096,
-      "opaque": true,
-      "sha256": "af0fad8d00fde41619d042d379db04e264e524f8dfb07678a70adf1893cfb725",
-      "kitRef": "Brand Kit v1.0 p.2, Icon (App/Social), white tile",
+      "width": 300,
+      "height": 300,
+      "opaque": false,
+      "sha256": "b60c0b21d776b537ec6fe7dc9dde73798d820cd4a9faf05b0e6387d9d1159bbd",
+      "kitRef": "Esconet Brand Guid.pptx p.6, Logo Usage (icon, transparent, 300 px)",
       "trim": {
-        "left": 0,
-        "top": 0,
-        "width": 4096,
-        "height": 4096
+        "left": 9,
+        "top": 8,
+        "width": 283,
+        "height": 283
       },
-      "suppliedAs": "hexadata-logo-icon-only.png"
+      "suppliedAs": "Esconet Brand Guid.pptx media"
     },
     {
       "id": "icon-on-dark",
@@ -162,18 +166,19 @@
       "tone": "primary",
       "background": "dark",
       "file": "source/icon-on-dark.png",
-      "width": 4096,
-      "height": 4096,
+      "width": 500,
+      "height": 500,
       "opaque": true,
-      "sha256": "37c6df1f49cd6fc77e3af0135fc1e6a9136ddf75d9d587aec1740c5c5439c582",
-      "kitRef": "Brand Kit v1.0 p.2, Icon (App/Social), dark tile",
+      "sha256": "0be8521feaa589a1022b2ed99c3a8ea4aca19393fededff9f7e964bbb97eaf84",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
       "trim": {
         "left": 0,
         "top": 0,
-        "width": 4096,
-        "height": 4096
+        "width": 500,
+        "height": 500
       },
-      "suppliedAs": "hexadata-logo-icon-only-dark.png"
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
     }
   ]
 }

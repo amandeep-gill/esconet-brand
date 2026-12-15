@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(root, 'package.json'));
-const tmp = mkdtempSync(join(tmpdir(), 'hexa-types-'));
-mkdirSync(join(tmp, 'node_modules/@hexadata'), { recursive: true });
-symlinkSync(root, join(tmp, 'node_modules/@hexadata/brand'), 'junction');
+const tmp = mkdtempSync(join(tmpdir(), 'esconet-types-'));
+mkdirSync(join(tmp, 'node_modules/@esconet'), { recursive: true });
+symlinkSync(root, join(tmp, 'node_modules/@esconet/brand'), 'junction');
 let hasReactTypes = false;
 try {
   require.resolve('@types/react/package.json');
@@ -23,17 +23,17 @@ if (hasReactTypes)
   symlinkSync(join(dirname(require.resolve('@types/react/package.json')), '..'), join(tmp, 'node_modules/@types'), 'junction');
 
 const body = (kind) => `
-import { parseManifest, contrastRatio, DEFAULT_PALETTE, type HexaManifest, type PaletteKey } from '@hexadata/brand';
-${hasReactTypes ? "import { HexaProvider, HexaTagline, useHexaBrand } from '@hexadata/brand/react';\nimport { HexaNativeProvider, resolveNativeTheme } from '@hexadata/brand/native';" : ''}
+import { parseManifest, contrastRatio, DEFAULT_PALETTE, type EsconetManifest, type PaletteKey } from '@esconet/brand';
+${hasReactTypes ? "import { EsconetProvider, EsconetTagline, useEsconetBrand } from '@esconet/brand/react';\nimport { EsconetNativeProvider, resolveNativeTheme } from '@esconet/brand/native';" : ''}
 const r = parseManifest({});
-const ratio: number = contrastRatio(DEFAULT_PALETTE.white, DEFAULT_PALETTE.obsidian);
-const k: PaletteKey = 'cyan';
-const m: HexaManifest | undefined = r.ok ? r.manifest : undefined;
+const ratio: number = contrastRatio(DEFAULT_PALETTE.paper, DEFAULT_PALETTE.charcoal);
+const k: PaletteKey = 'teal';
+const m: EsconetManifest | undefined = r.ok ? r.manifest : undefined;
 // @ts-expect-error unknown palette key must be rejected by the types
-const bad: PaletteKey = 'teal';
-${hasReactTypes ? 'void HexaProvider; void HexaTagline; void useHexaBrand; void HexaNativeProvider; void resolveNativeTheme;' : ''}
+const bad: PaletteKey = 'magenta';
+${hasReactTypes ? 'void EsconetProvider; void EsconetTagline; void useEsconetBrand; void EsconetNativeProvider; void resolveNativeTheme;' : ''}
 void ratio; void k; void m; void bad;
-${kind === 'cjs' ? "import preset = require('@hexadata/brand/tailwind');\nconst built: unknown = preset.createPreset({ extend: true }).theme.extend;\nvoid built;" : "import preset from '@hexadata/brand/tailwind';\nconst strict: unknown = preset.theme.colors;\nvoid strict;"}
+${kind === 'cjs' ? "import preset = require('@esconet/brand/tailwind');\nconst built: unknown = preset.createPreset({ extend: true }).theme.extend;\nvoid built;" : "import preset from '@esconet/brand/tailwind';\nconst strict: unknown = preset.theme.colors;\nvoid strict;"}
 export {};
 `;
 writeFileSync(join(tmp, 'esm.mts'), body('esm'));

@@ -1,5 +1,5 @@
 // PreToolUse guard for Claude Code (and anything that honours the same hook contract): blocks edits that would break the brand's safety rules.
-// Exit code 2 = block, with the reason on stderr. Set HEXA_ALLOW_PROTECTED=1 only when the brand owner explicitly asked for the change.
+// Exit code 2 = block, with the reason on stderr. Set ESC_ALLOW_PROTECTED=1 only when the brand owner explicitly asked for the change.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
@@ -12,7 +12,7 @@ try {
   process.exit(0); // not our contract: never block on parse problems
 }
 const target = event?.tool_input?.file_path ?? event?.tool_input?.notebook_path;
-if (typeof target !== 'string' || process.env.HEXA_ALLOW_PROTECTED === '1') process.exit(0);
+if (typeof target !== 'string' || process.env.ESC_ALLOW_PROTECTED === '1') process.exit(0);
 
 // Windows ignores case, trailing dots/spaces and "file:stream" suffixes, and links can point anywhere: judge what would
 // really be written.
@@ -36,12 +36,12 @@ const rel = relative(root, abs).split('\\').join('/');
 const low = rel.toLowerCase();
 const block = (why) => {
   console.error(
-    `BLOCKED by .claude/hooks/guard.mjs: ${rel}\n${why}\nSee AGENTS.md. If the brand owner explicitly asked for this change, set HEXA_ALLOW_PROTECTED=1 for that one edit.`,
+    `BLOCKED by .claude/hooks/guard.mjs: ${rel}\n${why}\nSee AGENTS.md. If the brand owner explicitly asked for this change, set ESC_ALLOW_PROTECTED=1 for that one edit.`,
   );
   process.exit(2);
 };
 
-if (/\.(jwk|pem|key)$/.test(low) || low.includes('.hexadata-brand-secrets'))
+if (/\.(jwk|pem|key)$/.test(low) || low.includes('.esconet-brand-secrets'))
   block('Signing keys and secrets are never read, written or edited by agents.');
 if (['license', 'brand-license.md', 'notice', 'brand/keys.json'].includes(low))
   block("Licensing files and the trusted-key list change only with the brand owner's approval.");

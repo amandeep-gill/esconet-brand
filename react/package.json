@@ -1,5 +1,5 @@
 {
-  "name": "@hexadata/brand/react",
+  "name": "@esconet/brand/react",
   "private": true,
   "main": "../dist/react/index.cjs",
   "module": "../dist/react/index.js",

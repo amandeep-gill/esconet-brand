@@ -11,37 +11,37 @@ export function printKit(ctx, captured) {
   const cover = html`<section class="print-page print-cover">
     <div>${logoMarkup(ctx, { form: 'centered', size: 'xl', on: 'light', eager: true })}</div>
     <div>
-      <p class="hd-eyebrow">Brand Kit v${minor}</p>
-      <h1>HexaData Brand Guidelines</h1>
+      <p class="esc-eyebrow">Brand Kit v${minor}</p>
+      <h1>Esconet Brand Guidelines</h1>
       <p class="site-lede">${data.taglines.primary}</p>
       <p>${data.taglines.secondary}</p>
     </div>
-    <p class="hd-help">
+    <p class="esc-help">
       Issued ${data.issued}<br />The latest version is always at ${data.origin}/downloads/.
     </p>
   </section>`;
   const intro = html`<section class="print-page">
     <h2>About these guidelines</h2>
     <p>
-      HexaData's logo and other branded elements are key to our company's unique identity and differentiation. These assets may not be used
-      in any manner that isn't expressly authorised in writing by HexaData or Esconet Technologies Limited.
+      Esconet's logo and other branded elements are key to our company's unique identity and differentiation. These assets may not be used
+      in any manner that isn't expressly authorised in writing by Esconet or Esconet Technologies Limited.
     </p>
     <p>
-      The HexaData logo is our primary brand identifier and the most often-used element of HexaData's visual identity. It's our signature,
+      The Esconet logo is our primary brand identifier and the most often-used element of Esconet's visual identity. It's our signature,
       so consistent and proper use is important. Usage of our logo also implies a partnership or endorsement, so following the guidance
       below is critical to ensure brand consistency across all touchpoints.
     </p>
     <h3>Examples of approved logo usage</h3>
     <ul>
       <li>For co-branding with partner logos.</li>
-      <li>When HexaData is a sponsor.</li>
+      <li>When Esconet is a sponsor.</li>
       <li>In a group of logos alongside other companies ("logo garden").</li>
-      <li>In educational or research applications that use HexaData technologies and products.</li>
+      <li>In educational or research applications that use Esconet technologies and products.</li>
       <li>Any other forms of officially-approved usage.</li>
     </ul>
     <p><strong>Use the right size, use the right colour, keep it legible.</strong></p>
     <h3>Our taglines</h3>
-    <p class="site-h2 hd-text-display">${data.taglines.primary}</p>
+    <p class="site-h2 esc-text-display">${data.taglines.primary}</p>
     <p class="site-lede">${data.taglines.secondary}</p>
     <h3>How to use this system</h3>
     <p>

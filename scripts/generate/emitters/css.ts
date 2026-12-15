@@ -3,18 +3,18 @@ import type { Ctx, Tokens } from '../types.ts';
 
 export function emit(t: Tokens, { write, HEADER, kebab, cssStack, paletteKeys }: Ctx): void {
   const paletteVars = paletteKeys
-    .map((k) => `  --hd-${kebab(k)}: ${t.palette[k]!.toUpperCase()};\n  --hd-${kebab(k)}-rgb: ${hexToChannels(t.palette[k]!)};`)
+    .map((k) => `  --esc-${kebab(k)}: ${t.palette[k]!.toUpperCase()};\n  --esc-${kebab(k)}-rgb: ${hexToChannels(t.palette[k]!)};`)
     .join('\n');
   const semVars = (mode: 'light' | 'dark', indent: string): string =>
     Object.entries(t.semantic[mode])
       .map(
         ([role, key]) =>
-          `${indent}--hd-${kebab(role)}: var(--hd-${kebab(key)});\n${indent}--hd-${kebab(role)}-rgb: var(--hd-${kebab(key)}-rgb);`,
+          `${indent}--esc-${kebab(role)}: var(--esc-${kebab(key)});\n${indent}--esc-${kebab(role)}-rgb: var(--esc-${kebab(key)}-rgb);`,
       )
       .join('\n');
   const fv = (prefix: string, g: Record<string, string>): string =>
     Object.entries(g)
-      .map(([k, v]) => `  --hd-${prefix}-${k}: ${v};`)
+      .map(([k, v]) => `  --esc-${prefix}-${k}: ${v};`)
       .join('\n');
   const F = t.foundations;
   const foundationVars = [
@@ -28,18 +28,18 @@ export function emit(t: Tokens, { write, HEADER, kebab, cssStack, paletteKeys }:
     fv('z', F.zIndex),
   ].join('\n');
   write(
-    'src/css/hexadata.css',
+    'src/css/esconet.css',
     `/* ${HEADER} */
 :root {
 ${paletteVars}
 
-  --hd-font-display: ${cssStack(t.fonts.display)};
-  --hd-font-body: ${cssStack(t.fonts.body)};
-  --hd-font-mono: ${cssStack(t.fonts.mono)};
-  --hd-font-weight-regular: 400;
-  --hd-font-weight-medium: 500;
-  --hd-font-weight-semibold: 600;
-  --hd-font-weight-bold: 700;
+  --esc-font-display: ${cssStack(t.fonts.display)};
+  --esc-font-body: ${cssStack(t.fonts.body)};
+  --esc-font-mono: ${cssStack(t.fonts.mono)};
+  --esc-font-weight-regular: 400;
+  --esc-font-weight-medium: 500;
+  --esc-font-weight-semibold: 600;
+  --esc-font-weight-bold: 700;
 
   /* Foundations */
 ${foundationVars}
@@ -64,18 +64,18 @@ ${semVars('dark', '  ')}
 /* Users who ask for more contrast get the strong border/text roles everywhere. */
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --hd-duration-fast: 0ms;
-    --hd-duration-base: 0ms;
-    --hd-duration-slow: 0ms;
+    --esc-duration-fast: 0ms;
+    --esc-duration-base: 0ms;
+    --esc-duration-slow: 0ms;
   }
 }
 
 @media (prefers-contrast: more) {
   :root {
-    --hd-border-subtle: var(--hd-border-strong);
-    --hd-border-subtle-rgb: var(--hd-border-strong-rgb);
-    --hd-fg-muted: var(--hd-fg);
-    --hd-fg-muted-rgb: var(--hd-fg-rgb);
+    --esc-border-subtle: var(--esc-border-strong);
+    --esc-border-subtle-rgb: var(--esc-border-strong-rgb);
+    --esc-fg-muted: var(--esc-fg);
+    --esc-fg-muted-rgb: var(--esc-fg-rgb);
   }
 }
 `,

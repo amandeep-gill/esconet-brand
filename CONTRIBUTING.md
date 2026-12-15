@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This repository is the **single source of truth for the HexaData brand**, so a few rules protect it. Please read [AGENTS.md](AGENTS.md) (it applies to people as much as to AI agents) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+Thanks for helping. This repository is the **single source of truth for the Esconet brand**, so a few rules protect it. Please read [AGENTS.md](AGENTS.md) (it applies to people as much as to AI agents) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## What can be contributed
 
@@ -20,8 +20,8 @@ Versions are MAJOR.VISUAL.CHORE: the first number is the major version of the sy
 Node 22 or newer to develop (the published package runs on Node 20+).
 
 ```bash
-git clone https://github.com/HexaData-Esconet-Technologies/hexadata-brand.git
-cd hexadata-brand
+git clone https://github.com/Esconet-Technologies/esconet-brand.git
+cd esconet-brand
 npm ci --ignore-scripts
 npm run generate && npm test
 npm run build && npm run build:fonts && npm run build:logos
@@ -49,7 +49,7 @@ npm run test:dist && npm run test:e2e && npm run test:site && npm run verify:rel
 
 - Small, focused, with a clear title in the imperative (`fix: ...`, `feat: ...`, `docs: ...`). PRs are squash-merged, so the title becomes the commit message.
 - Fill in the template checklist honestly, including anything you could not verify.
-- By contributing you confirm that the work is yours to submit, and you agree that it is licensed under Apache-2.0 (the software). You cannot contribute HexaData trademarks or brand assets; see [BRAND-LICENSE.md](BRAND-LICENSE.md).
+- By contributing you confirm that the work is yours to submit, and you agree that it is licensed under Apache-2.0 (the software). You cannot contribute Esconet trademarks or brand assets; see [BRAND-LICENSE.md](BRAND-LICENSE.md).
 
 ### Review and testing policy
 

@@ -44,15 +44,15 @@ function group(root: Json, key: string, convert: (value: unknown, path: string, 
 
 function shadowValue(value: unknown, path: string, token: Json): string {
   const layers = Array.isArray(value) ? value : fail(`${path} must be a shadow array`);
-  const alphas = (obj(obj(token['$extensions'], `${path}.$extensions`)['com.hexadata'], 'com.hexadata')['alpha'] ?? []) as number[];
+  const alphas = (obj(obj(token['$extensions'], `${path}.$extensions`)['com.esconet'], 'com.esconet')['alpha'] ?? []) as number[];
   return layers
     .map((l, i) => {
       const o = obj(l, `${path}[${i}]`);
       const m = typeof o['color'] === 'string' ? /^\{color\.([A-Za-z0-9]+)\}$/.exec(o['color']) : null;
-      if (!m) fail(`${path}[${i}].color must alias a palette colour like {color.midnight}`);
+      if (!m) fail(`${path}[${i}].color must alias a palette colour like {color.charcoal}`);
       const kebab = m![1]!.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
       const px = (k: string): string => unitValue(o[k], `${path}[${i}].${k}`, ['px']);
-      return `${px('offsetX')} ${px('offsetY')} ${px('blur')} ${px('spread')} rgb(var(--hd-${kebab}-rgb) / ${num(alphas[i], `${path}.alpha[${i}]`)})`;
+      return `${px('offsetX')} ${px('offsetY')} ${px('blur')} ${px('spread')} rgb(var(--esc-${kebab}-rgb) / ${num(alphas[i], `${path}.alpha[${i}]`)})`;
     })
     .join(', ');
 }
@@ -107,7 +107,7 @@ export function loadModel(root: string): Tokens {
   for (const role of ['display', 'body', 'mono'] as const) {
     const tok = obj(families[role], `font.family.${role}`);
     const list = tok['$value'];
-    const ext = obj(obj(tok['$extensions'], `font.family.${role}.$extensions`)['com.hexadata'], 'com.hexadata');
+    const ext = obj(obj(tok['$extensions'], `font.family.${role}.$extensions`)['com.esconet'], 'com.esconet');
     if (!Array.isArray(list) || list.length < 2) fail(`font.family.${role} must be a stack array`);
     const [family, ...system] = list as string[];
     fonts[role] = { family: family!, role: String(ext['role']), weights, system };

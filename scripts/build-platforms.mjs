@@ -23,25 +23,25 @@ const androidFont = (f) =>
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
     .replace('-', '_')
     .toLowerCase();
-const androidLogo = (f) => `hd_logo_${f.replace(/-/g, '_')}`;
+const androidLogo = (f) => `esc_logo_${f.replace(/-/g, '_')}`;
 
 for (const p of ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print']) copy(`platforms/${p}`, p);
 for (const dir of [
-  'python/src/hexadata_brand/assets/fonts',
+  'python/src/esconet_brand/assets/fonts',
   'flutter/assets/fonts',
-  'swift/Sources/HexaDataBrand/Resources',
+  'swift/Sources/EsconetBrand/Resources',
   'office/fonts',
 ]) {
   put(ttf, 'brand/fonts/ttf', dir);
 }
-for (const dir of ['python/src/hexadata_brand/assets/logo', 'flutter/assets/logo', 'swift/Sources/HexaDataBrand/Resources']) {
+for (const dir of ['python/src/esconet_brand/assets/logo', 'flutter/assets/logo', 'swift/Sources/EsconetBrand/Resources']) {
   put(logos, 'dist/logo', dir);
 }
-put(ttf, 'brand/fonts/ttf', 'android/hexadata-brand/src/main/res/font', androidFont);
+put(ttf, 'brand/fonts/ttf', 'android/esconet-brand/src/main/res/font', androidFont);
 put(
   logos.filter((f) => f.endsWith('.png')),
   'dist/logo',
-  'android/hexadata-brand/src/main/res/drawable-nodpi',
+  'android/esconet-brand/src/main/res/drawable-nodpi',
   androidLogo,
 );
 const bundles = ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print', 'adobe'];
@@ -50,15 +50,15 @@ for (const p of bundles) cpSync(join(root, 'BRAND-LICENSE.md'), join(out, p, 'BR
 // The fonts are SIL OFL: every package that carries them carries their licence texts and the NOTICE too.
 for (const p of bundles) cpSync(join(root, 'NOTICE'), join(out, p, 'NOTICE'));
 for (const dir of [
-  'python/src/hexadata_brand/assets/licenses',
+  'python/src/esconet_brand/assets/licenses',
   'flutter/licenses',
-  'swift/Sources/HexaDataBrand/Resources/licenses',
-  'android/hexadata-brand/src/main/assets/licenses',
+  'swift/Sources/EsconetBrand/Resources/licenses',
+  'android/esconet-brand/src/main/assets/licenses',
   'office/fonts/licenses',
 ]) {
   copy('brand/fonts/licenses', dir);
 }
 copy('platforms/adobe', 'adobe');
 const adobe = JSON.parse(readFileSync(join(root, 'adobe/sync-payload.json'), 'utf8'));
-writeFileSync(join(out, 'adobe/HexaData.ase'), toAse('HexaData', adobe.colors));
+writeFileSync(join(out, 'adobe/Esconet.ase'), toAse('Esconet', adobe.colors));
 console.log(`build-platforms: ok -> ${out}`);

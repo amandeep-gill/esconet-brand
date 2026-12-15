@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'tokens.dart';
 
-ColorScheme _scheme(Brightness brightness, HexaRoles r) => ColorScheme(
+ColorScheme _scheme(Brightness brightness, EsconetRoles r) => ColorScheme(
       brightness: brightness,
       primary: r.accentFill,
       onPrimary: r.onAccentFill,
@@ -18,32 +18,32 @@ ColorScheme _scheme(Brightness brightness, HexaRoles r) => ColorScheme(
       outlineVariant: r.borderSubtle,
     );
 
-TextTheme _textTheme(HexaRoles r) {
+TextTheme _textTheme(EsconetRoles r) {
   TextStyle display(double size, FontWeight w) =>
-      TextStyle(fontFamily: HexaFonts.display, fontSize: size, fontWeight: w, color: r.fgStrong, height: 1.2);
+      TextStyle(fontFamily: EsconetFonts.display, fontSize: size, fontWeight: w, color: r.fgStrong, height: 1.2);
   TextStyle body(double size, [FontWeight w = FontWeight.w400]) =>
-      TextStyle(fontFamily: HexaFonts.body, fontSize: size, fontWeight: w, color: r.fg, height: 1.5);
+      TextStyle(fontFamily: EsconetFonts.body, fontSize: size, fontWeight: w, color: r.fg, height: 1.5);
   return TextTheme(
-    displayLarge: display(HexaFontSize.s6xl, FontWeight.w700),
-    displayMedium: display(HexaFontSize.s5xl, FontWeight.w700),
-    displaySmall: display(HexaFontSize.s4xl, FontWeight.w700),
-    headlineLarge: display(HexaFontSize.s3xl, FontWeight.w700),
-    headlineMedium: display(HexaFontSize.s2xl, FontWeight.w600),
-    headlineSmall: display(HexaFontSize.xl, FontWeight.w600),
-    titleLarge: display(HexaFontSize.lg, FontWeight.w600),
-    titleMedium: body(HexaFontSize.base, FontWeight.w600),
-    titleSmall: body(HexaFontSize.sm, FontWeight.w600),
-    bodyLarge: body(HexaFontSize.lg),
-    bodyMedium: body(HexaFontSize.base),
-    bodySmall: body(HexaFontSize.sm),
-    labelLarge: body(HexaFontSize.base, FontWeight.w600),
-    labelMedium: body(HexaFontSize.sm, FontWeight.w500),
-    labelSmall: body(HexaFontSize.xs, FontWeight.w500),
+    displayLarge: display(EsconetFontSize.s6xl, FontWeight.w700),
+    displayMedium: display(EsconetFontSize.s5xl, FontWeight.w700),
+    displaySmall: display(EsconetFontSize.s4xl, FontWeight.w700),
+    headlineLarge: display(EsconetFontSize.s3xl, FontWeight.w700),
+    headlineMedium: display(EsconetFontSize.s2xl, FontWeight.w600),
+    headlineSmall: display(EsconetFontSize.xl, FontWeight.w600),
+    titleLarge: display(EsconetFontSize.lg, FontWeight.w600),
+    titleMedium: body(EsconetFontSize.base, FontWeight.w600),
+    titleSmall: body(EsconetFontSize.sm, FontWeight.w600),
+    bodyLarge: body(EsconetFontSize.lg),
+    bodyMedium: body(EsconetFontSize.base),
+    bodySmall: body(EsconetFontSize.sm),
+    labelLarge: body(EsconetFontSize.base, FontWeight.w600),
+    labelMedium: body(EsconetFontSize.sm, FontWeight.w500),
+    labelSmall: body(EsconetFontSize.xs, FontWeight.w500),
   );
 }
 
-ThemeData _theme(Brightness brightness, HexaRoles r) {
-  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(HexaRadius.md));
+ThemeData _theme(Brightness brightness, EsconetRoles r) {
+  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(EsconetRadius.md));
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
@@ -68,7 +68,7 @@ ThemeData _theme(Brightness brightness, HexaRoles r) {
     ),
     inputDecorationTheme: InputDecorationTheme(
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(HexaRadius.md),
+        borderRadius: BorderRadius.circular(EsconetRadius.md),
         borderSide: BorderSide(color: r.borderStrong, width: 2),
       ),
     ),
@@ -76,7 +76,7 @@ ThemeData _theme(Brightness brightness, HexaRoles r) {
       color: r.bg,
       elevation: 1,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(HexaRadius.lg),
+        borderRadius: BorderRadius.circular(EsconetRadius.lg),
         side: BorderSide(color: r.borderSubtle),
       ),
     ),
@@ -85,7 +85,7 @@ ThemeData _theme(Brightness brightness, HexaRoles r) {
 }
 
 /// Material 3 theme for light mode.
-ThemeData hexaLightTheme() => _theme(Brightness.light, hexaLightRoles);
+ThemeData esconetLightTheme() => _theme(Brightness.light, esconetLightRoles);
 
 /// Material 3 theme for dark mode.
-ThemeData hexaDarkTheme() => _theme(Brightness.dark, hexaDarkRoles);
+ThemeData esconetDarkTheme() => _theme(Brightness.dark, esconetDarkRoles);

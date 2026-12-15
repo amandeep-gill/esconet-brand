@@ -2,9 +2,9 @@
   "radius": {
     "$type": "dimension",
     "$extensions": {
-      "com.hexadata": {
-        "status": "approved",
-        "note": "Approved foundations for HexaData v2. Precision scale: tags 2 px, controls 4 px, containers 8 px."
+      "com.esconet": {
+        "status": "provisional",
+        "note": "Approved foundations for Esconet v2. Precision scale: tags 2 px, controls 4 px, containers 8 px."
       }
     },
     "none": {

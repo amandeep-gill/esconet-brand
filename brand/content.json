@@ -1,17 +1,18 @@
 {
-  "source": "HexaData Brand Kit v1.0",
-  "owner": "HexaData / Esconet Technologies Limited",
-  "revision": 2,
-  "issuedAt": "2026-11-16T00:00:00Z",
+  "source": "Esconet Brand Guidelines (deck, 2026-12)",
+  "owner": "Esconet Technologies Limited",
+  "revision": 1,
+  "issuedAt": "2026-12-14T00:00:00Z",
   "taglines": {
-    "primary": "Supercomputing, On-demand.",
-    "secondary": "Engineered in India. Built for the World."
+    "primary": "Expertise That Speaks Through Technology.",
+    "secondary": "Precise in knowledge. Confident in communication. Credible in every claim."
   },
   "fallbackColors": {
     "black": "#000000",
     "white": "#FFFFFF",
-    "note": "Brand Kit v1.0: pure black/white are acceptable ONLY where the defined shades are technically unusable (print, email clients, forced-colors) or as a fallback. They are never palette or manifest tokens."
+    "note": "The Esconet brand deck: pure black/white are acceptable ONLY where the defined shades are technically unusable (print, email clients, forced-colors) or as a fallback. They are never palette or manifest tokens."
   },
-  "descriptor": "servers and workstations",
-  "origin": "https://hexadata-esconet-technologies.github.io/hexadata-brand"
+  "descriptor": "enterprise technology solutions",
+  "origin": "https://esconet-technologies.github.io/esconet-brand",
+  "originNote": "PLACEHOLDER: hosting is undecided. Replace with the real https origin before any release."
 }

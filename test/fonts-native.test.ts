@@ -18,14 +18,16 @@ test('official TTFs match fonts.json, are static, and are the faces they claim (
 
 test('the shipped static fonts are exactly the PostScript names the React Native theme refers to', () => {
   const shipped = doc.files.map((f) => f.postScriptName).sort();
-  const referenced = Object.values(NATIVE_FONTS)
+  const referenced = Object.entries(NATIVE_FONTS)
+    .filter(([role]) => role !== 'mono') // mono is the generic system face: nothing is shipped
+    .map(([, role]) => role)
     .flatMap((role) => Object.values(role))
     .sort();
   assert.deepEqual(shipped, referenced);
 });
 
 test('families and weights match the Brand Kit typography tokens', () => {
-  for (const role of ['display', 'body', 'mono'] as const) {
+  for (const role of ['display', 'body'] as const) {
     const files = doc.files.filter((f) => f.role === role);
     assert.ok(files.every((f) => f.family === FONTS[role].family));
     assert.deepEqual(files.map((f) => f.weight).sort(), [...FONTS[role].weights].sort());

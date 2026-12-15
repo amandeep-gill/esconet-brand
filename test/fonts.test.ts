@@ -6,7 +6,7 @@ import { FONTS } from '../src/core/index.ts';
 
 test('brand font list agrees with tokens (family names and 400-700 range)', () => {
   const byKey = Object.fromEntries((BRAND_FONTS as { key: string; family: string; weights: string }[]).map((f) => [f.key, f]));
-  for (const k of ['display', 'body', 'mono'] as const) {
+  for (const k of ['display', 'body'] as const) {
     assert.equal(byKey[k]!.family, FONTS[k].family);
     assert.equal(byKey[k]!.weights, '400 700');
   }
@@ -14,13 +14,13 @@ test('brand font list agrees with tokens (family names and 400-700 range)', () =
 
 test('@font-face is same-origin, swap, woff2, and carries a unicode-range', () => {
   const css: string = fontFaceCss({
-    family: 'Space Grotesk',
+    family: 'Manrope',
     weights: '400 700',
-    file: 'space-grotesk-latin-wght-normal.woff2',
+    file: 'manrope-latin-wght-normal.woff2',
     subset: 'latin',
   });
   assert.match(css, /font-display: swap;/);
-  assert.match(css, /src: url\("\.\/fonts\/space-grotesk-latin-wght-normal\.woff2"\) format\("woff2"\);/);
+  assert.match(css, /src: url\("\.\/fonts\/manrope-latin-wght-normal\.woff2"\) format\("woff2"\);/);
   assert.ok(css.includes(`unicode-range: ${SUBSETS.latin};`));
   assert.ok(!/https?:\/\//.test(css));
 });
@@ -47,11 +47,11 @@ test('identical metrics give a no-op adjustment', () => {
 
 test('fallback face uses only local() sources (never a URL) and named "<Family> Fallback"', () => {
   const css: string = fallbackFaceCss({
-    family: 'Inter Tight',
+    family: 'Inter',
     locals: ['Arial', 'Liberation Sans'],
     overrides: { sizeAdjust: 1.0123, ascent: 0.9, descent: 0.2, lineGap: 0 },
   });
-  assert.match(css, /font-family: "Inter Tight Fallback";/);
+  assert.match(css, /font-family: "Inter Fallback";/);
   assert.match(css, /src: local\("Arial"\), local\("Liberation Sans"\);/);
   assert.match(css, /size-adjust: 101\.23%;/);
   assert.ok(!/url\(/.test(css));

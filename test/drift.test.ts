@@ -35,7 +35,7 @@ test('signing key ids used in command examples are trusted ones', () => {
   );
 });
 
-test('marketing@hexadata.in is the only contact address published', () => {
+test('esconet.marketing12@gmail.com is the only contact address published', () => {
   const files = tracked(
     '*.md',
     '*.yml',
@@ -56,7 +56,7 @@ test('marketing@hexadata.in is the only contact address published', () => {
     '*.swift',
     'NOTICE',
   ).filter((f) => f !== 'CHANGELOG.md' && f !== 'package-lock.json');
-  const allowed = /^(marketing@hexadata\.in|you@example\.com|p@brand\.example\.com|[\w.+[\]-]+@users\.noreply\.github\.com)$/;
+  const allowed = /^(esconet\.marketing12@gmail\.com|you@example\.com|p@brand\.example\.com|[\w.+[\]-]+@users\.noreply\.github\.com)$/;
   assert.deepEqual(
     all(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/g, files).filter(([, mail]) => !allowed.test(mail) && !/\.(png|webp|svg)$/.test(mail)),
     [],
@@ -171,7 +171,7 @@ test('every contrast ratio quoted in the documents is one some pair of those col
   const files = ['ACCESSIBILITY.md', 'docs/AMENDMENT-REQUEST.md'];
   const colours = new Set<string>([...Object.values(DEFAULT_PALETTE), ...all(/#[0-9A-Fa-f]{6}\b/g, files).map(([, c]) => c)]);
   const ratios = [...colours].flatMap((a) => [...colours].map((b) => contrastRatio(a, b)));
-  const ceiling = 3.98; // proven in tokens.test.ts: the best any single grey can reach on both grounds
+  const ceiling = 4.08; // proven in tokens.test.ts: the best any single grey can reach on both grounds
   const wrong = all(/(\d+\.\d{2}):1/g, files).filter(
     ([, q]) => Number(q) !== ceiling && !ratios.some((r) => Math.abs(r - Number(q)) <= 0.01),
   );

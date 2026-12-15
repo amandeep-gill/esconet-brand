@@ -4,55 +4,55 @@
     "light": {
       "bg": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.paper}"
       },
       "fg": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       },
       "fgStrong": {
         "$type": "color",
-        "$value": "{color.midnight}"
+        "$value": "{color.charcoal}"
       },
       "fgMuted": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       },
       "bgAlt": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.paper}"
       },
       "fgOnAlt": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.deepBlue}"
+        "$value": "{color.esconetBlue}"
       },
       "borderStrong": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       },
       "borderSubtle": {
         "$type": "color",
-        "$value": "{color.grey}"
+        "$value": "{color.lightGrey}"
       },
       "accentFill": {
         "$type": "color",
-        "$value": "{color.deepBlue}"
+        "$value": "{color.esconetBlue}"
       },
       "onAccentFill": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.paper}"
       },
       "accentFillHover": {
         "$type": "color",
-        "$value": "{color.midnight}"
+        "$value": "{color.charcoal}"
       },
       "indicator": {
         "$type": "color",
-        "$value": "{color.cyan}"
+        "$value": "{color.esconetBlue}"
       },
       "danger": {
         "$type": "color",
@@ -60,7 +60,7 @@
       },
       "warning": {
         "$type": "color",
-        "$value": "{color.copper}"
+        "$value": "{color.subtleYellow}"
       },
       "success": {
         "$type": "color",
@@ -68,61 +68,61 @@
       },
       "onStatus": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       }
     },
     "dark": {
       "bg": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       },
       "fg": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.paper}"
       },
       "fgStrong": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.paper}"
       },
       "fgMuted": {
         "$type": "color",
-        "$value": "{color.grey}"
+        "$value": "{color.lightGrey}"
       },
       "bgAlt": {
         "$type": "color",
-        "$value": "{color.midnight}"
+        "$value": "{color.charcoal}"
       },
       "fgOnAlt": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.paper}"
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.vividCerulean}"
+        "$value": "{color.lightBlue}"
       },
       "borderStrong": {
         "$type": "color",
-        "$value": "{color.grey}"
+        "$value": "{color.lightGrey}"
       },
       "borderSubtle": {
         "$type": "color",
-        "$value": "{color.grey}"
+        "$value": "{color.lightGrey}"
       },
       "accentFill": {
         "$type": "color",
-        "$value": "{color.vividCerulean}"
+        "$value": "{color.lightBlue}"
       },
       "onAccentFill": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       },
       "accentFillHover": {
         "$type": "color",
-        "$value": "{color.cyan}"
+        "$value": "{color.teal}"
       },
       "indicator": {
         "$type": "color",
-        "$value": "{color.vividCerulean}"
+        "$value": "{color.lightBlue}"
       },
       "danger": {
         "$type": "color",
@@ -130,7 +130,7 @@
       },
       "warning": {
         "$type": "color",
-        "$value": "{color.copper}"
+        "$value": "{color.subtleYellow}"
       },
       "success": {
         "$type": "color",
@@ -138,7 +138,7 @@
       },
       "onStatus": {
         "$type": "color",
-        "$value": "{color.obsidian}"
+        "$value": "{color.charcoal}"
       }
     }
   }

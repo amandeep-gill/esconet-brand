@@ -7,10 +7,10 @@ import { join } from 'node:path';
 import ts from 'typescript';
 
 const ENTRIES = [
-  ['@hexadata/brand', 'src/core/index.ts'],
-  ['@hexadata/brand/react', 'src/react/index.ts'],
-  ['@hexadata/brand/native', 'src/native/index.tsx'],
-  ['@hexadata/brand/elements', 'src/elements/index.ts'],
+  ['@esconet/brand', 'src/core/index.ts'],
+  ['@esconet/brand/react', 'src/react/index.ts'],
+  ['@esconet/brand/native', 'src/native/index.tsx'],
+  ['@esconet/brand/elements', 'src/elements/index.ts'],
 ] as const;
 
 const kindOf = (symbol: ts.Symbol): string => {
@@ -56,7 +56,7 @@ export function emitApiDocs(root: string, header: string, write: (rel: string, c
     return `## \`${name}\`\n\n| Export | Kind | Notes |\n| --- | --- | --- |\n${rows.join('\n')}\n`;
   });
 
-  const elements = [...readFileSync(join(root, 'src/elements/index.ts'), 'utf8').matchAll(/\['(hexa-[a-z-]+)', (\w+)\]/g)];
+  const elements = [...readFileSync(join(root, 'src/elements/index.ts'), 'utf8').matchAll(/\['(esconet-[a-z-]+)', (\w+)\]/g)];
   if (!elements.length) throw new Error('api-docs: no custom elements found');
 
   write(
@@ -73,7 +73,7 @@ Every public export, read from the source. Usage is shown in the [README](../REA
 | --- | --- |
 ${elements.map((m) => `| \`<${m[1]}>\` | \`${m[2]}\` |`).join('\n')}
 
-The theme toggle element fires a \`hexa-theme-change\` event when the theme changes.
+The theme toggle element fires a \`esconet-theme-change\` event when the theme changes.
 
 ${sections.join('\n')}`,
   );

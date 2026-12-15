@@ -12,7 +12,7 @@ import { serve } from '../scripts/lib/static-server.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
-const work = mkdtempSync(join(tmpdir(), 'hexa-site-'));
+const work = mkdtempSync(join(tmpdir(), 'esconet-site-'));
 const run = (script, args) =>
   execFileSync(process.execPath, [join(root, script), ...args], { cwd: root, stdio: ['ignore', 'pipe', 'inherit'] });
 run('scripts/build-channel.mjs', ['--out', join(work, 'channel')]);
@@ -21,7 +21,7 @@ run('site/build.mjs', ['--base', '/', '--out', join(work, 'site'), '--channel', 
 const server = await serve(join(work, 'site'), 0);
 const origin = `http://127.0.0.1:${server.port}`;
 const sitemap = readFileSync(join(work, 'site/sitemap.xml'), 'utf8');
-const paths = [...sitemap.matchAll(/<loc>[^<]*?\/hexadata-brand\/([^<]*)<\/loc>/g)].map((m) => `/${m[1]}`);
+const paths = [...sitemap.matchAll(/<loc>[^<]*?\/esconet-brand\/([^<]*)<\/loc>/g)].map((m) => `/${m[1]}`);
 assert.ok(paths.length >= 14, `expected the full page list, got ${paths.length}`);
 
 const browser = await chromium.launch();
@@ -66,11 +66,11 @@ const US_ONLY = new Set([
 ]);
 const isUs = (w) => US_ONLY.has(w.toLowerCase()) || /(iz(e|ed|es|ing|ation|ations))$/i.test(w);
 const INTERNAL =
-  /Brand Kit v1\.0|approved by|pending owner|FOUNDATIONS-PROPOSAL|docs\/|2026-11-|Software: Apache|\bApache\b|this repository|\brepositor(y|ies)\b|\bforks?\b/i;
+  /approved by|pending owner|FOUNDATIONS-PROPOSAL|docs\/|2026-11-|Software: Apache|\bApache\b|this repository|\brepositor(y|ies)\b|\bforks?\b/i;
 const publicText = (page) =>
   page.evaluate(() => {
     const clone = document.body.cloneNode(true);
-    for (const el of clone.querySelectorAll('pre, code, script, style, [hidden], .hd-sr-only')) el.remove();
+    for (const el of clone.querySelectorAll('pre, code, script, style, [hidden], .esc-sr-only')) el.remove();
     return clone.textContent.replace(/\s+/g, ' ');
   });
 const copyProblems = (path, text) => {
@@ -154,7 +154,7 @@ await check('print route (Brand Kit PDF source): en-IN, no internal wording', as
 await check('downloads: exactly one Brand Kit PDF is published (no legacy kit), and it is the current one', async () => {
   const pdfs = readdirSync(join(work, 'site/downloads')).filter((n) => n.endsWith('.pdf'));
   const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  assert.deepEqual(pdfs, [`HexaData-Brand-Kit-v${version.split('.').slice(0, 2).join('.')}.pdf`]);
+  assert.deepEqual(pdfs, [`Esconet-Brand-Kit-v${version.split('.').slice(0, 2).join('.')}.pdf`]);
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.goto(`${origin}/downloads/`);
@@ -165,18 +165,18 @@ await check('downloads: exactly one Brand Kit PDF is published (no legacy kit), 
   await ctx.close();
 });
 
-await check('theme toggle: icon button, correct state, choice survives navigation, only hd-theme is stored (tab-scoped)', async () => {
+await check('theme toggle: icon button, correct state, choice survives navigation, only esc-theme is stored (tab-scoped)', async () => {
   for (const scheme of ['light', 'dark']) {
     const ctx = await browser.newContext({ colorScheme: scheme });
     const page = await ctx.newPage();
     await page.goto(`${origin}/`);
-    const toggle = page.locator('hexa-theme-toggle button');
+    const toggle = page.locator('esconet-theme-toggle button');
     assert.equal(await toggle.getAttribute('aria-label'), 'Dark mode');
     assert.equal(await toggle.textContent(), '', 'icon only: no visible text');
     assert.equal(await toggle.getAttribute('aria-pressed'), String(scheme === 'dark'));
     const shown = () =>
       page.evaluate(() => {
-        const b = document.querySelector('hexa-theme-toggle button');
+        const b = document.querySelector('esconet-theme-toggle button');
         return [...b.querySelectorAll('svg > *')].map((n) => n.getAttribute('display'));
       });
     // moon first, sun second: the icon shows the theme you would switch to
@@ -194,9 +194,9 @@ await check('theme toggle: icon button, correct state, choice survives navigatio
         next,
         `theme lost after opening ${name}`,
       );
-      assert.equal(await page.locator('hexa-theme-toggle button').getAttribute('aria-pressed'), String(next === 'dark'));
+      assert.equal(await page.locator('esconet-theme-toggle button').getAttribute('aria-pressed'), String(next === 'dark'));
     }
-    assert.deepEqual(await page.evaluate(() => Object.keys(sessionStorage)), ['hd-theme']);
+    assert.deepEqual(await page.evaluate(() => Object.keys(sessionStorage)), ['esc-theme']);
     assert.equal(await page.evaluate(() => localStorage.length + document.cookie.length), 0);
     await ctx.close();
   }

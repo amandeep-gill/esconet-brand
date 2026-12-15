@@ -1,11 +1,11 @@
 /*
- * HexaData base styles. Hand-written; consumes ONLY --hd-* custom properties from hexadata.css.
- * Rule: never a raw colour here. Roles (--hd-bg, --hd-fg, ...) are the contrast-checked pairings.
+ * Esconet base styles. Hand-written; consumes ONLY --esc-* custom properties from esconet.css.
+ * Rule: never a raw colour here. Roles (--esc-bg, --esc-fg, ...) are the contrast-checked pairings.
  * Everything lives in a cascade layer so applications can override it without specificity fights.
  */
-@layer hd-base, hd-components, hd-utilities;
+@layer esc-base, esc-components, esc-utilities;
 
-@layer hd-base {
+@layer esc-base {
   *,
   *::before,
   *::after {
@@ -21,11 +21,11 @@
   body {
     margin: 0;
     min-block-size: 100vh;
-    background: var(--hd-bg);
-    color: var(--hd-fg);
-    font-family: var(--hd-font-body);
-    font-size: var(--hd-font-size-base);
-    line-height: var(--hd-line-height-normal);
+    background: var(--esc-bg);
+    color: var(--esc-fg);
+    font-family: var(--esc-font-body);
+    font-size: var(--esc-font-size-base);
+    line-height: var(--esc-line-height-normal);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -36,44 +36,44 @@
   h4,
   h5,
   h6 {
-    margin: 0 0 var(--hd-space-3);
-    color: var(--hd-fg-strong);
-    font-family: var(--hd-font-display);
-    font-weight: var(--hd-font-weight-bold);
-    line-height: var(--hd-line-height-tight);
+    margin: 0 0 var(--esc-space-3);
+    color: var(--esc-fg-strong);
+    font-family: var(--esc-font-display);
+    font-weight: var(--esc-font-weight-bold);
+    line-height: var(--esc-line-height-tight);
     text-wrap: balance;
   }
 
   h1 {
-    font-size: clamp(var(--hd-font-size-3xl), 1rem + 4.5vw, var(--hd-font-size-6xl));
+    font-size: clamp(var(--esc-font-size-3xl), 1rem + 4.5vw, var(--esc-font-size-6xl));
   }
   h2 {
-    font-size: clamp(var(--hd-font-size-2xl), 1.5rem + 1.5vw, var(--hd-font-size-4xl));
+    font-size: clamp(var(--esc-font-size-2xl), 1.5rem + 1.5vw, var(--esc-font-size-4xl));
   }
   h3 {
-    font-size: var(--hd-font-size-2xl);
-    font-weight: var(--hd-font-weight-semibold);
+    font-size: var(--esc-font-size-2xl);
+    font-weight: var(--esc-font-weight-semibold);
   }
   h4 {
-    font-size: var(--hd-font-size-xl);
-    font-weight: var(--hd-font-weight-semibold);
+    font-size: var(--esc-font-size-xl);
+    font-weight: var(--esc-font-weight-semibold);
   }
   h5 {
-    font-size: var(--hd-font-size-lg);
-    font-weight: var(--hd-font-weight-semibold);
+    font-size: var(--esc-font-size-lg);
+    font-weight: var(--esc-font-weight-semibold);
   }
   h6 {
-    font-size: var(--hd-font-size-base);
-    font-weight: var(--hd-font-weight-semibold);
+    font-size: var(--esc-font-size-base);
+    font-weight: var(--esc-font-weight-semibold);
   }
 
   p {
-    margin: 0 0 var(--hd-space-4);
+    margin: 0 0 var(--esc-space-4);
     text-wrap: pretty;
   }
 
   a {
-    color: var(--hd-accent);
+    color: var(--esc-accent);
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.2em;
   }
@@ -81,19 +81,19 @@
     text-decoration-thickness: 0.16em;
   }
 
-  /* Brand Kit: JetBrains Mono is for detailed descriptions / paragraphs and code. */
+  /* Brand Kit: the system monospace stack is for code and data. */
   code,
   kbd,
   samp,
   pre {
-    font-family: var(--hd-font-mono);
+    font-family: var(--esc-font-mono);
     font-size: 0.95em;
   }
 
   hr {
     border: 0;
-    border-block-start: 1px solid var(--hd-border-subtle);
-    margin-block: var(--hd-space-8);
+    border-block-start: 1px solid var(--esc-border-subtle);
+    margin-block: var(--esc-space-8);
   }
 
   img,
@@ -106,26 +106,26 @@
 
   /* One visible, consistent focus indicator (WCAG 2.4.7 / 2.4.13). */
   :focus-visible {
-    outline: 2px solid var(--hd-accent);
+    outline: 2px solid var(--esc-accent);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--hd-accent-fill);
-    color: var(--hd-on-accent-fill);
+    background: var(--esc-accent-fill);
+    color: var(--esc-on-accent-fill);
   }
 
-  /* On the secondary (alt) surface the accent colour is too faint in light mode (deep blue on grey is 2.67:1). */
-  .hd-surface-alt a,
-  .hd-card--alt a,
-  .hd-footer a {
-    color: var(--hd-fg-on-alt);
+  /* On the secondary (alt) surface links use the role made for it (--esc-fg-on-alt), so any alt surface stays contrast-checked. */
+  .esc-surface-alt a,
+  .esc-card--alt a,
+  .esc-footer a {
+    color: var(--esc-fg-on-alt);
     text-decoration: underline;
   }
-  .hd-surface-alt :focus-visible,
-  .hd-card--alt :focus-visible,
-  .hd-footer :focus-visible {
-    outline-color: var(--hd-fg-on-alt);
+  .esc-surface-alt :focus-visible,
+  .esc-card--alt :focus-visible,
+  .esc-footer :focus-visible {
+    outline-color: var(--esc-fg-on-alt);
   }
 
   @media (prefers-reduced-motion: reduce) {

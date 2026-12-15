@@ -22,7 +22,7 @@ export const OLD_KIT_ALLOWED = [
   'CHANGELOG.md', // history
   'AGENTS.md', // owner-canonical maintainer guide
   'BRAND-LICENSE.md', // owner approval needed to edit
-  'LICENSES/LicenseRef-HexaData-Brand.md', // generated copy of BRAND-LICENSE.md
+  'LICENSES/LicenseRef-Esconet-Brand.md', // generated copy of BRAND-LICENSE.md
   'docs/API.md', // generated from brand/content.json (`source`), owner-approved brand file
   'docs/AMENDMENT-REQUEST.md', // a draft amendment, owner decision pending
   'docs/FOUNDATIONS-PROPOSAL.md', // records what the v1.0 kit did not define

@@ -5,4 +5,4 @@ title: ''
 labels: ''
 ---
 
-Describe what you need. This issue is public: do not include confidential information (write to marketing@hexadata.in instead). Report vulnerabilities privately as described in SECURITY.md.
+Describe what you need. This issue is public: do not include confidential information (write to esconet.marketing12@gmail.com instead). Report vulnerabilities privately as described in SECURITY.md.

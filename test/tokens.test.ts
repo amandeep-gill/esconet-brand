@@ -16,31 +16,30 @@ import {
   cssVarName,
 } from '../src/core/index.ts';
 
-// Golden values transcribed from "HexaData Brand Kit v1.0" (PDF). Changing the brand must be a deliberate edit here.
+// Golden values transcribed from "Esconet Brand Kit v1.0" (PDF). Changing the brand must be a deliberate edit here.
 const BRAND_KIT_V1 = {
-  cyan: '#009BB6',
-  deepBlue: '#046AA7',
-  obsidian: '#121E36',
-  vividCerulean: '#01A3E5',
-  midnight: '#040F49',
+  charcoal: '#111827',
+  esconetBlue: '#00529F',
+  lightBlue: '#00AAED',
+  teal: '#00BFA6',
   crimson: '#FF3B30',
-  copper: '#F59E0B',
+  subtleYellow: '#F9C730',
   green: '#10B981',
-  grey: '#A3B1C6',
-  white: '#F8FAFC',
+  lightGrey: '#DDDADA',
+  paper: '#F8F8F8',
 } as const;
 
 test('palette matches Brand Kit v1.0 exactly', () => {
   assert.deepEqual({ ...DEFAULT_PALETTE }, BRAND_KIT_V1);
-  assert.equal(PALETTE_KEYS.length, 10);
+  assert.equal(PALETTE_KEYS.length, 9);
 });
 
 test('taglines and fonts match Brand Kit v1.0', () => {
-  assert.equal(DEFAULT_TAGLINES.primary, 'Supercomputing, On-demand.');
-  assert.equal(DEFAULT_TAGLINES.secondary, 'Engineered in India. Built for the World.');
-  assert.equal(FONTS.display.family, 'Space Grotesk');
-  assert.equal(FONTS.body.family, 'Inter Tight');
-  assert.equal(FONTS.mono.family, 'JetBrains Mono');
+  assert.equal(DEFAULT_TAGLINES.primary, 'Expertise That Speaks Through Technology.');
+  assert.equal(DEFAULT_TAGLINES.secondary, 'Precise in knowledge. Confident in communication. Credible in every claim.');
+  assert.equal(FONTS.display.family, 'Manrope');
+  assert.equal(FONTS.body.family, 'Inter');
+  assert.equal(FONTS.mono.family, 'ui-monospace');
   for (const f of Object.values(FONTS)) assert.deepEqual([...f.weights], [400, 500, 600, 700]);
 });
 
@@ -85,32 +84,31 @@ test('semantic roles hold in both modes', () => {
 
 test('documented neutral matrix values (regression lock)', () => {
   const r = (a: keyof typeof DEFAULT_PALETTE, b: keyof typeof DEFAULT_PALETTE) => contrastRatio(DEFAULT_PALETTE[a], DEFAULT_PALETTE[b]);
-  assert.ok(Math.abs(r('white', 'obsidian') - 15.87) < 0.02);
-  assert.ok(Math.abs(r('white', 'midnight') - 17.16) < 0.02);
-  assert.ok(Math.abs(r('grey', 'obsidian') - 7.64) < 0.02);
-  assert.ok(Math.abs(r('grey', 'midnight') - 8.26) < 0.02);
-  assert.ok(Math.abs(r('grey', 'white') - 2.08) < 0.02);
-  assert.ok(Math.abs(r('obsidian', 'midnight') - 1.08) < 0.02);
+  assert.ok(Math.abs(r('paper', 'charcoal') - 16.7) < 0.02);
+  assert.ok(Math.abs(r('lightGrey', 'charcoal') - 12.77) < 0.02);
+  assert.ok(Math.abs(r('lightGrey', 'paper') - 1.31) < 0.02);
+  assert.ok(Math.abs(r('esconetBlue', 'paper') - 7.3) < 0.02);
+  assert.ok(Math.abs(r('esconetBlue', 'charcoal') - 2.29) < 0.02);
 });
 
-test('grey cannot serve as 4.5:1 text on both white and obsidian (ceiling proof)', () => {
+test('no single grey can serve as 4.5:1 text on both paper and charcoal (ceiling proof)', () => {
   // Maximise the minimum ratio over every grey level: it tops out below 4.5.
   let best = 0;
   for (let v = 0; v <= 255; v++) {
     const g = `#${v.toString(16).padStart(2, '0').repeat(3)}`;
-    best = Math.max(best, Math.min(contrastRatio(g, DEFAULT_PALETTE.white), contrastRatio(g, DEFAULT_PALETTE.obsidian)));
+    best = Math.max(best, Math.min(contrastRatio(g, DEFAULT_PALETTE.paper), contrastRatio(g, DEFAULT_PALETTE.charcoal)));
   }
-  assert.ok(best < 4.5, `best achievable ${best.toFixed(2)}`);
+  assert.ok(best > 4 && best < 4.5, `best achievable ${best.toFixed(2)}`);
 });
 
 test('css variable names are kebab-case', () => {
-  assert.equal(cssVarName('deepBlue'), '--hd-deep-blue');
-  assert.equal(cssVarName('vividCerulean'), '--hd-vivid-cerulean');
-  assert.equal(cssVarName('cyan'), '--hd-cyan');
+  assert.equal(cssVarName('esconetBlue'), '--esc-esconet-blue');
+  assert.equal(cssVarName('lightBlue'), '--esc-light-blue');
+  assert.equal(cssVarName('teal'), '--esc-teal');
 });
 
 test('generated artefacts are in sync with the palette', () => {
-  const css = readFileSync(new URL('../src/css/hexadata.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/css/esconet.css', import.meta.url), 'utf8');
   for (const k of PALETTE_KEYS) assert.ok(css.includes(`${cssVarName(k)}: ${DEFAULT_PALETTE[k]};`), `${k} missing in css`);
   const preset = readFileSync(new URL('../src/tailwind/preset.cjs', import.meta.url), 'utf8');
   assert.ok(preset.includes('<alpha-value>'));

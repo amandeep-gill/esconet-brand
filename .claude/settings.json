@@ -4,7 +4,7 @@
       "Read(**/*.jwk)",
       "Read(**/*.pem)",
       "Read(**/*.key)",
-      "Read(**/.hexadata-brand-secrets/**)",
+      "Read(**/.esconet-brand-secrets/**)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push --tags*)",

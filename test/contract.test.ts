@@ -20,23 +20,23 @@ const read = (rel: string): string => readFileSync(resolve(root, rel), 'utf8');
 const matches = (text: string, re: RegExp): string[] => [...text.matchAll(re)].map((m) => m[1]!);
 
 const preset = createRequire(import.meta.url)(resolve(root, 'src/tailwind/preset.cjs')) as {
-  theme: { colors: { hd: Record<string, string> } };
+  theme: { colors: { esc: Record<string, string> } };
 };
 
 const current: Record<string, string[]> = {
   'export:core': Object.keys(core).sort(),
   'export:react': Object.keys(react).sort(),
   'export:native': Object.keys(native).sort(),
-  'css-variables': [...new Set(matches(read('src/css/hexadata.css'), /(--hd-[a-z0-9-]+)\s*:/g))].sort(),
+  'css-variables': [...new Set(matches(read('src/css/esconet.css'), /(--esc-[a-z0-9-]+)\s*:/g))].sort(),
   'css-classes': [
     ...new Set(
-      [...read('src/css/base.css').matchAll(/\.(hd-[a-z0-9-]+)/g), ...read('src/css/components.css').matchAll(/\.(hd-[a-z0-9-]+)/g)].map(
+      [...read('src/css/base.css').matchAll(/\.(esc-[a-z0-9-]+)/g), ...read('src/css/components.css').matchAll(/\.(esc-[a-z0-9-]+)/g)].map(
         (m) => m[1]!,
       ),
     ),
   ].sort(),
   'tailwind-v4-theme': [...new Set(matches(read('src/tailwind/theme.css'), /(--(?:color|font)-[a-z0-9-*]+)\s*:/g))].sort(),
-  'tailwind-v3-colors': Object.keys(preset.theme.colors.hd).sort(),
+  'tailwind-v3-colors': Object.keys(preset.theme.colors.esc).sort(),
 };
 
 test('public API names are never removed or renamed within a major version', () => {

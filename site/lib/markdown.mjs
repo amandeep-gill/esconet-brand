@@ -44,7 +44,7 @@ export function markdown(src, { baseHeading = 2, repoBase = '' } = {}) {
       const rows = [];
       while (i < lines.length && /^\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
       out.push(
-        `<div class="hd-table-wrap"><table class="hd-table"><thead><tr>${head.map((c) => `<th scope="col">${inline(c, repoBase)}</th>`).join('')}</tr></thead><tbody>${rows
+        `<div class="esc-table-wrap"><table class="esc-table"><thead><tr>${head.map((c) => `<th scope="col">${inline(c, repoBase)}</th>`).join('')}</tr></thead><tbody>${rows
           .map((r) => `<tr>${r.map((c) => `<td>${inline(c, repoBase)}</td>`).join('')}</tr>`)
           .join('')}</tbody></table></div>`,
       );
@@ -72,7 +72,7 @@ export function markdown(src, { baseHeading = 2, repoBase = '' } = {}) {
       i++;
       while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++]);
       i++;
-      out.push(`<pre class="hd-code"><code>${esc(body.join('\n'))}</code></pre>`);
+      out.push(`<pre class="esc-code"><code>${esc(body.join('\n'))}</code></pre>`);
       continue;
     }
     const para = [];

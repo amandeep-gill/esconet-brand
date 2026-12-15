@@ -29,8 +29,8 @@ export function html(strings, ...values) {
   return new Raw(out);
 }
 
-/** A code sample: the text is shown escaped inside the .hd-code block. */
-export const code = (text) => html`<pre class="hd-code"><code>${text.trim()}</code></pre>`;
+/** A code sample: the text is shown escaped inside the .esc-code block. */
+export const code = (text) => html`<pre class="esc-code"><code>${text.trim()}</code></pre>`;
 
 export const slug = (s) =>
   String(s)

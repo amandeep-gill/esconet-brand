@@ -11,7 +11,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const { DEFAULT_MANIFEST } = await import(pathToFileURL(join(root, 'dist/core/index.js')).href);
 
 test('channel build: v2 + immutable copy, hashed assets, unsigned preview without a key, refuses an unlisted key', async () => {
-  const out = mkdtempSync(join(tmpdir(), 'hexa-channel-'));
+  const out = mkdtempSync(join(tmpdir(), 'esconet-channel-'));
   const run = (extra, env = {}) =>
     execFileSync(process.execPath, ['scripts/build-channel.mjs', '--out', out, ...extra], {
       cwd: root,
@@ -24,10 +24,10 @@ test('channel build: v2 + immutable copy, hashed assets, unsigned preview withou
   const expected = [
     'css/all.css',
     'css/fonts.css',
-    'js/hexadata.js',
+    'js/esconet.js',
     'logo/horizontal-primary-on-light.png',
     'logo/favicon.ico',
-    'fonts/ttf/SpaceGrotesk-Bold.ttf',
+    'fonts/ttf/Manrope-Bold.ttf',
     'tokens.json',
     'manifest.unsigned.json',
     'integrity.json',
@@ -53,41 +53,41 @@ test('channel build: v2 + immutable copy, hashed assets, unsigned preview withou
     else for (const hex of Object.values(DEFAULT_MANIFEST.tokens.palette)) assert.ok(svg.includes(hex), `palette ${hex}`);
   }
   const integrity = JSON.parse(readFileSync(join(out, 'v2/integrity.json'), 'utf8'));
-  assert.ok('css/all.css' in integrity.files && 'js/hexadata.js' in integrity.files);
+  assert.ok('css/all.css' in integrity.files && 'js/esconet.js' in integrity.files);
   assert.ok(Object.values(integrity.files).every((v) => v.startsWith('sha384-')));
   assert.equal(JSON.parse(readFileSync(join(out, 'v2/version.json'), 'utf8')).signed, false);
   assert.ok(!readdirSync(join(out, 'v2')).includes('manifest.json'), 'an unsigned build must not publish manifest.json');
   const tokens = JSON.parse(readFileSync(join(out, 'v2/tokens.json'), 'utf8'));
-  assert.equal(tokens.semantic.light.bg.hex, DEFAULT_MANIFEST.tokens.palette.white);
+  assert.equal(tokens.semantic.light.bg.hex, DEFAULT_MANIFEST.tokens.palette.paper);
 
   // --require-signed must fail without a key; a key that is not in brand/keys.json must be refused (apps would reject it).
   assert.throws(() => run(['--require-signed']), /no signing key/);
   const pair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
   const jwk = JSON.stringify(await crypto.subtle.exportKey('jwk', pair.privateKey));
-  assert.throws(() => run([], { HEXA_SIGNING_JWK: jwk }), /not listed in brand\/keys\.json/);
+  assert.throws(() => run([], { ESC_SIGNING_JWK: jwk }), /not listed in brand\/keys\.json/);
 });
 
 test('sign-channel: signs only a manifest that matches the committed brand and expires soon enough', async () => {
-  const out = mkdtempSync(join(tmpdir(), 'hexa-sign-'));
+  const out = mkdtempSync(join(tmpdir(), 'esconet-sign-'));
   const pair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
   const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
-  const keys = join(mkdtempSync(join(tmpdir(), 'hexa-keys-')), 'keys.json'); // build-channel empties its out dir
+  const keys = join(mkdtempSync(join(tmpdir(), 'esconet-keys-')), 'keys.json'); // build-channel empties its out dir
   writeFileSync(keys, JSON.stringify({ keys: [{ kid: 'test', publicKey: jwk.x }] }));
   const node = (argv, env = {}) =>
     execFileSync(process.execPath, argv, {
       cwd: root,
       encoding: 'utf8',
-      env: { ...process.env, HEXA_SIGNING_JWK: '', ...env },
+      env: { ...process.env, ESC_SIGNING_JWK: '', ...env },
       stdio: 'pipe',
     });
   node(['scripts/build-channel.mjs', '--out', out]);
   const file = join(out, 'v2/manifest.unsigned.json');
   const good = readFileSync(file, 'utf8');
   const sign = () =>
-    node(['scripts/sign-channel.mjs', '--dir', out, '--keys', keys, '--require-signed'], { HEXA_SIGNING_JWK: JSON.stringify(jwk) });
+    node(['scripts/sign-channel.mjs', '--dir', out, '--keys', keys, '--require-signed'], { ESC_SIGNING_JWK: JSON.stringify(jwk) });
 
   for (const change of [
-    (m) => (m.tokens.palette.cyan = '#123456'),
+    (m) => (m.tokens.palette.teal = '#123456'),
     (m) => (m.expiresAt = '2099-01-01T00:00:00Z'),
     (m) => delete m.expiresAt,
   ]) {
@@ -126,10 +126,10 @@ test('every platform package that carries the fonts carries their licences and t
   execFileSync(process.execPath, ['scripts/build-platforms.mjs'], { cwd: root, stdio: 'pipe' });
   const licences = readdirSync(join(root, 'brand/fonts/licenses')).sort();
   for (const [pkg, dir] of [
-    ['python', 'src/hexadata_brand/assets/licenses'],
+    ['python', 'src/esconet_brand/assets/licenses'],
     ['flutter', 'licenses'],
-    ['swift', 'Sources/HexaDataBrand/Resources/licenses'],
-    ['android', 'hexadata-brand/src/main/assets/licenses'],
+    ['swift', 'Sources/EsconetBrand/Resources/licenses'],
+    ['android', 'esconet-brand/src/main/assets/licenses'],
     ['office', 'fonts/licenses'],
   ]) {
     assert.deepEqual(readdirSync(join(root, 'dist/platforms', pkg, dir)).sort(), licences, pkg);

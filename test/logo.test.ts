@@ -48,5 +48,5 @@ test('masters are untouched Brand Kit artwork: sizes match what logo.json record
   const doc = JSON.parse(readFileSync(new URL('../brand/logo/logo.json', import.meta.url), 'utf8')) as {
     variants: { id: string; width: number }[];
   };
-  for (const v of doc.variants) assert.ok(v.width === 500 || v.width === 4096, `${v.id} width ${v.width}`);
+  for (const v of doc.variants) assert.ok([300, 500, 4096].includes(v.width), `${v.id} width ${v.width}`);
 });

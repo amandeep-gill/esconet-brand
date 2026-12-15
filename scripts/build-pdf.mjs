@@ -1,5 +1,5 @@
 // Brand Kit PDF, rendered from the website's print route (so the PDF and the site cannot drift).
-//   node scripts/build-pdf.mjs            render brand/kit/HexaData-Brand-Kit-v<major.minor>.pdf (needs build, fonts, logos, channel)
+//   node scripts/build-pdf.mjs            render brand/kit/Esconet-Brand-Kit-v<major.minor>.pdf (needs build, fonts, logos, channel)
 //   node scripts/build-pdf.mjs --check    fail if the committed PDF does not carry the current brand fingerprint (no rendering needed)
 // The PDF embeds `kit:` (major.minor), `revision:` and `tokens:` fingerprints in its Keywords metadata.
 import { execFileSync } from 'node:child_process';
@@ -15,7 +15,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const core = await import(pathToFileURL(join(root, 'dist/core/index.js')).href);
 const minor = pkg.version.split('.').slice(0, 2).join('.'); // the public kit version: major.minor (chore releases never change the PDF)
-const target = join(root, 'brand/kit', `HexaData-Brand-Kit-v${minor}.pdf`);
+const target = join(root, 'brand/kit', `Esconet-Brand-Kit-v${minor}.pdf`);
 const fingerprint = [`kit:${minor}`, `revision:${core.BRAND_REVISION}`, `tokens:${tokenHash(core)}`];
 
 if (process.argv.includes('--check')) {
@@ -37,7 +37,7 @@ if (process.argv.includes('--check')) {
 }
 
 const { chromium } = await import('playwright');
-const tmp = mkdtempSync(join(tmpdir(), 'hexa-pdf-'));
+const tmp = mkdtempSync(join(tmpdir(), 'esconet-pdf-'));
 let server;
 try {
   execFileSync(process.execPath, [join(root, 'site/build.mjs'), '--base', '/', '--out', tmp], { cwd: root, stdio: 'inherit' });
@@ -53,18 +53,18 @@ try {
     printBackground: true,
     displayHeaderFooter: true,
     headerTemplate: '<span></span>',
-    footerTemplate: `<div style="width:100%;padding:0 14mm;font:8px sans-serif;color:#121E36;display:flex;justify-content:space-between"><span>HexaData Brand Kit v${minor} · Esconet Technologies Limited</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+    footerTemplate: `<div style="width:100%;padding:0 14mm;font:8px sans-serif;color:#121E36;display:flex;justify-content:space-between"><span>Esconet Brand Kit v${minor} · Esconet Technologies Limited</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
     margin: { top: '16mm', bottom: '18mm', left: '14mm', right: '14mm' },
   });
   await browser.close();
 
   const doc = await PDFDocument.load(bytes);
-  doc.setTitle(`HexaData Brand Kit v${minor}`);
-  doc.setAuthor('HexaData / Esconet Technologies Limited');
+  doc.setTitle(`Esconet Brand Kit v${minor}`);
+  doc.setAuthor('Esconet / Esconet Technologies Limited');
   doc.setSubject(`${core.DEFAULT_TAGLINES.primary} ${core.DEFAULT_TAGLINES.secondary}`);
   doc.setKeywords(fingerprint);
   doc.setLanguage('en-IN');
-  doc.setCreator('HexaData brand build (site print route)');
+  doc.setCreator('Esconet brand build (site print route)');
   doc.setProducer('Chromium print + pdf-lib');
   const issued = new Date(core.BRAND_ISSUED_AT);
   doc.setCreationDate(issued);

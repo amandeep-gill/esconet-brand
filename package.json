@@ -1,9 +1,9 @@
 {
-  "name": "@hexadata/brand",
-  "version": "2.1.9",
-  "description": "HexaData brand system (colour, type, logos, taglines, foundations, components) for web, React, React Native and Tailwind, generated from one source of truth. No runtime dependencies and no browser storage; live brand updates from the brand origin are on by default and can be turned off.",
-  "license": "Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand",
-  "author": "HexaData (Esconet Technologies Limited)",
+  "name": "@esconet/brand",
+  "version": "1.0.0",
+  "description": "Esconet brand system (colour, type, logos, taglines, foundations, components) for web, React, React Native and Tailwind, generated from one source of truth. No runtime dependencies and no browser storage; live brand updates from the brand origin are on by default and can be turned off.",
+  "license": "Apache-2.0 AND OFL-1.1 AND LicenseRef-Esconet-Brand",
+  "author": "Esconet (Esconet Technologies Limited)",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -96,7 +96,7 @@
       "default": "./dist/tailwind/preset.cjs"
     },
     "./tailwind/theme.css": "./dist/tailwind/theme.css",
-    "./css": "./dist/css/hexadata.css",
+    "./css": "./dist/css/esconet.css",
     "./base.css": "./dist/css/base.css",
     "./components.css": "./dist/css/components.css",
     "./all.css": "./dist/css/all.css",
@@ -128,9 +128,8 @@
     "@capsizecss/metrics": "^4.5.0",
     "@capsizecss/unpack": "^4.0.1",
     "@eslint/js": "^10.0.1",
-    "@fontsource-variable/inter-tight": "^5.0.0",
-    "@fontsource-variable/jetbrains-mono": "^5.0.0",
-    "@fontsource-variable/space-grotesk": "^5.0.0",
+    "@fontsource-variable/inter": "^5.0.0",
+    "@fontsource-variable/manrope": "^5.0.0",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.0.0",
@@ -195,18 +194,18 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HexaData-Esconet-Technologies/hexadata-brand.git"
+    "url": "git+https://github.com/Esconet-Technologies/esconet-brand.git"
   },
   "bugs": {
-    "url": "https://github.com/HexaData-Esconet-Technologies/hexadata-brand/issues"
+    "url": "https://github.com/Esconet-Technologies/esconet-brand/issues"
   },
-  "homepage": "https://hexadata-esconet-technologies.github.io/hexadata-brand/",
+  "homepage": "https://esconet-technologies.github.io/esconet-brand/",
   "keywords": [
     "design-system",
     "design-tokens",
     "brand",
     "branding",
-    "hexadata",
+    "esconet",
     "tailwindcss",
     "react",
     "react-native",

@@ -25,12 +25,12 @@ test('the README names the current release everywhere it names one', () => {
   const found = [
     ...readme.matchAll(/\*\*Status:\*\* v(\d+\.\d+\.\d+)/g),
     ...readme.matchAll(/releases\/(?:tag|download)\/v(\d+\.\d+\.\d+)/g),
-    ...readme.matchAll(/hexadata-brand-(\d+\.\d+\.\d+)\.tgz/g),
-    ...readme.matchAll(/(?:hexadata-brand)?\/(\d+\.\d+\.\d+)\/(?:js\/|integrity\.json|\))/g),
+    ...readme.matchAll(/esconet-brand-(\d+\.\d+\.\d+)\.tgz/g),
+    ...readme.matchAll(/(?:esconet-brand)?\/(\d+\.\d+\.\d+)\/(?:js\/|integrity\.json|\))/g),
   ].map((m) => m[1]);
   assert.ok(found.length >= 4, 'expected the status line, install URL and pinned example');
   for (const v of found) assert.equal(v, pkg.version);
-  for (const m of readme.matchAll(/HexaData-Brand-Kit-v(\d+\.\d+)\.pdf, rendered/g)) assert.equal(m[1], kit);
+  for (const m of readme.matchAll(/Esconet-Brand-Kit-v(\d+\.\d+)\.pdf, rendered/g)) assert.equal(m[1], kit);
 });
 
 test('relative links and anchors in every Markdown file resolve', () => {
@@ -77,7 +77,7 @@ test('every npm script, workflow and platform folder is documented', () => {
 
 test('every package entry point and every script file is documented', () => {
   const readme = read('README.md');
-  const entries = Object.keys(pkg.exports).filter((key) => !readme.includes(`\`@hexadata/brand${key.slice(1)}\``));
+  const entries = Object.keys(pkg.exports).filter((key) => !readme.includes(`\`@esconet/brand${key.slice(1)}\``));
   assert.deepEqual(entries, [], 'exports missing from the README entry point table');
   const listed = read('scripts/README.md');
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'scripts'], { cwd: root, encoding: 'utf8' })
@@ -97,8 +97,8 @@ test('README generated blocks are present and the hero images are hosted on the 
   const readme = read('README.md');
   for (const name of ['hero', 'palette', 'status', 'install', 'pinned', 'csp'])
     assert.ok(
-      readme.indexOf(`<!-- hd:begin ${name} -->`) >= 0 &&
-        readme.indexOf(`<!-- hd:end ${name} -->`) > readme.indexOf(`<!-- hd:begin ${name} -->`),
+      readme.indexOf(`<!-- esc:begin ${name} -->`) >= 0 &&
+        readme.indexOf(`<!-- esc:end ${name} -->`) > readme.indexOf(`<!-- esc:begin ${name} -->`),
       name,
     );
   assert.match(readme, /\/v2\/readme\/hero-dark\.svg/);

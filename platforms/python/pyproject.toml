@@ -4,13 +4,13 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "hexadata-brand"
-version = "2.1.9"
-description = "HexaData brand tokens, chart themes and assets for Python (reports, dashboards, e-mail, Streamlit, Plotly, Matplotlib)."
+name = "esconet-brand"
+version = "1.0.0"
+description = "Esconet brand tokens, chart themes and assets for Python (reports, dashboards, e-mail, Streamlit, Plotly, Matplotlib)."
 readme = "README.md"
 requires-python = ">=3.9"
-license = "Apache-2.0 AND OFL-1.1 AND LicenseRef-HexaData-Brand"
-license-files = ["LICENSE*", "NOTICE", "BRAND-LICENSE*", "src/hexadata_brand/assets/licenses/*"]
+license = "Apache-2.0 AND OFL-1.1 AND LicenseRef-Esconet-Brand"
+license-files = ["LICENSE*", "NOTICE", "BRAND-LICENSE*", "src/esconet_brand/assets/licenses/*"]
 dependencies = []
 classifiers = ["Programming Language :: Python :: 3"]
 
@@ -19,8 +19,8 @@ matplotlib = ["matplotlib>=3.7"]
 plotly = ["plotly>=5.18"]
 
 [project.urls]
-Homepage = "https://hexadata-esconet-technologies.github.io/hexadata-brand"
-Source = "https://github.com/HexaData-Esconet-Technologies/hexadata-brand"
+Homepage = "https://esconet-technologies.github.io/esconet-brand"
+Source = "https://github.com/Esconet-Technologies/esconet-brand"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/hexadata_brand"]
+packages = ["src/esconet_brand"]

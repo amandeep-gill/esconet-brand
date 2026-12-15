@@ -1,27 +1,26 @@
 'use strict';
 /* GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). */
 
-// `rgb(var(--x-rgb) / <alpha-value>)` keeps Tailwind opacity modifiers (bg-hd-cyan/50)
+// `rgb(var(--x-rgb) / <alpha-value>)` keeps Tailwind opacity modifiers (bg-esc-teal/50)
 // working while the values stay overridable through CSS variables.
-const rgb = (name) => `rgb(var(--hd-${name}-rgb) / <alpha-value>)`;
+const rgb = (name) => `rgb(var(--esc-${name}-rgb) / <alpha-value>)`;
 
 const brandColors = {
   transparent: 'transparent',
   current: 'currentColor',
   inherit: 'inherit',
-  black: rgb('obsidian'),
-  white: rgb('white'),
-  gray: { DEFAULT: rgb('grey') },
-  hd: {
-    'cyan': rgb('cyan'),
-    'deep-blue': rgb('deep-blue'),
-    'obsidian': rgb('obsidian'),
-    'vivid-cerulean': rgb('vivid-cerulean'),
-    'midnight': rgb('midnight'),
-    'grey': rgb('grey'),
-    'white': rgb('white'),
+  black: rgb('charcoal'),
+  white: rgb('paper'),
+  gray: { DEFAULT: rgb('light-grey') },
+  esc: {
+    'charcoal': rgb('charcoal'),
+    'esconet-blue': rgb('esconet-blue'),
+    'light-blue': rgb('light-blue'),
+    'teal': rgb('teal'),
+    'subtle-yellow': rgb('subtle-yellow'),
+    'light-grey': rgb('light-grey'),
+    'paper': rgb('paper'),
     'crimson': rgb('crimson'),
-    'copper': rgb('copper'),
     'green': rgb('green'),
     'bg': rgb('bg'),
     'fg': rgb('fg'),
@@ -44,9 +43,9 @@ const brandColors = {
 };
 
 const fontFamily = {
-  display: ["\"Space Grotesk\"","\"Space Grotesk Fallback\"","\"Helvetica Neue\"","\"Arial\"","system-ui","sans-serif"],
-  body: ["\"Inter Tight\"","\"Inter Tight Fallback\"","system-ui","-apple-system","\"Segoe UI\"","\"Roboto\"","\"Helvetica Neue\"","\"Arial\"","\"Noto Sans Devanagari\"","\"Nirmala UI\"","\"Kohinoor Devanagari\"","sans-serif"],
-  mono: ["\"JetBrains Mono\"","\"JetBrains Mono Fallback\"","ui-monospace","\"SF Mono\"","\"Menlo\"","\"Cascadia Mono\"","\"Liberation Mono\"","\"Consolas\"","\"Courier New\"","monospace"],
+  display: ["\"Manrope\"","\"Manrope Fallback\"","\"Helvetica Neue\"","\"Arial\"","system-ui","sans-serif"],
+  body: ["\"Inter\"","\"Inter Fallback\"","system-ui","-apple-system","\"Segoe UI\"","\"Roboto\"","\"Helvetica Neue\"","\"Arial\"","\"Noto Sans Devanagari\"","\"Nirmala UI\"","\"Kohinoor Devanagari\"","sans-serif"],
+  mono: ["ui-monospace","\"ui-monospace Fallback\"","\"SF Mono\"","\"Menlo\"","\"Cascadia Mono\"","\"Liberation Mono\"","\"Consolas\"","\"Courier New\"","monospace"],
 };
 
 /**
@@ -55,12 +54,12 @@ const fontFamily = {
  * `extend: true`: adds brand colours alongside Tailwind's defaults.
  */
 const foundations = {
-  borderRadius: {"none":"var(--hd-radius-none)","sm":"var(--hd-radius-sm)","md":"var(--hd-radius-md)","lg":"var(--hd-radius-lg)","xl":"var(--hd-radius-xl)","full":"var(--hd-radius-full)"},
-  boxShadow: {"sm":"var(--hd-shadow-1)","md":"var(--hd-shadow-2)","lg":"var(--hd-shadow-3)"},
-  fontSize: {"xs":"var(--hd-font-size-xs)","sm":"var(--hd-font-size-sm)","base":"var(--hd-font-size-base)","lg":"var(--hd-font-size-lg)","xl":"var(--hd-font-size-xl)","2xl":"var(--hd-font-size-2xl)","3xl":"var(--hd-font-size-3xl)","4xl":"var(--hd-font-size-4xl)","5xl":"var(--hd-font-size-5xl)","6xl":"var(--hd-font-size-6xl)"},
-  transitionDuration: {"instant":"var(--hd-duration-instant)","fast":"var(--hd-duration-fast)","base":"var(--hd-duration-base)","slow":"var(--hd-duration-slow)"},
-  transitionTimingFunction: {"standard":"var(--hd-ease-standard)","enter":"var(--hd-ease-enter)","exit":"var(--hd-ease-exit)"},
-  zIndex: {"base":"var(--hd-z-base)","dropdown":"var(--hd-z-dropdown)","sticky":"var(--hd-z-sticky)","overlay":"var(--hd-z-overlay)","modal":"var(--hd-z-modal)","toast":"var(--hd-z-toast)","tooltip":"var(--hd-z-tooltip)"},
+  borderRadius: {"none":"var(--esc-radius-none)","sm":"var(--esc-radius-sm)","md":"var(--esc-radius-md)","lg":"var(--esc-radius-lg)","xl":"var(--esc-radius-xl)","full":"var(--esc-radius-full)"},
+  boxShadow: {"sm":"var(--esc-shadow-1)","md":"var(--esc-shadow-2)","lg":"var(--esc-shadow-3)"},
+  fontSize: {"xs":"var(--esc-font-size-xs)","sm":"var(--esc-font-size-sm)","base":"var(--esc-font-size-base)","lg":"var(--esc-font-size-lg)","xl":"var(--esc-font-size-xl)","2xl":"var(--esc-font-size-2xl)","3xl":"var(--esc-font-size-3xl)","4xl":"var(--esc-font-size-4xl)","5xl":"var(--esc-font-size-5xl)","6xl":"var(--esc-font-size-6xl)"},
+  transitionDuration: {"instant":"var(--esc-duration-instant)","fast":"var(--esc-duration-fast)","base":"var(--esc-duration-base)","slow":"var(--esc-duration-slow)"},
+  transitionTimingFunction: {"standard":"var(--esc-ease-standard)","enter":"var(--esc-ease-enter)","exit":"var(--esc-ease-exit)"},
+  zIndex: {"base":"var(--esc-z-base)","dropdown":"var(--esc-z-dropdown)","sticky":"var(--esc-z-sticky)","overlay":"var(--esc-z-overlay)","modal":"var(--esc-z-modal)","toast":"var(--esc-z-toast)","tooltip":"var(--esc-z-tooltip)"},
   // CSS variables cannot be used inside @media, so breakpoints are literal values.
   screens: {"sm":"40rem","md":"48rem","lg":"64rem","xl":"80rem","2xl":"96rem"},
 };

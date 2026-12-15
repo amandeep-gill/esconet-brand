@@ -1,0 +1,215 @@
+/* GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). */
+:root {
+  --esc-charcoal: #111827;
+  --esc-charcoal-rgb: 17 24 39;
+  --esc-esconet-blue: #00529F;
+  --esc-esconet-blue-rgb: 0 82 159;
+  --esc-light-blue: #00AAED;
+  --esc-light-blue-rgb: 0 170 237;
+  --esc-teal: #00BFA6;
+  --esc-teal-rgb: 0 191 166;
+  --esc-subtle-yellow: #F9C730;
+  --esc-subtle-yellow-rgb: 249 199 48;
+  --esc-light-grey: #DDDADA;
+  --esc-light-grey-rgb: 221 218 218;
+  --esc-paper: #F8F8F8;
+  --esc-paper-rgb: 248 248 248;
+  --esc-crimson: #FF3B30;
+  --esc-crimson-rgb: 255 59 48;
+  --esc-green: #10B981;
+  --esc-green-rgb: 16 185 129;
+
+  --esc-font-display: "Manrope", "Manrope Fallback", "Helvetica Neue", "Arial", system-ui, sans-serif;
+  --esc-font-body: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
+  --esc-font-mono: ui-monospace, "ui-monospace Fallback", "SF Mono", "Menlo", "Cascadia Mono", "Liberation Mono", "Consolas", "Courier New", monospace;
+  --esc-font-weight-regular: 400;
+  --esc-font-weight-medium: 500;
+  --esc-font-weight-semibold: 600;
+  --esc-font-weight-bold: 700;
+
+  /* Foundations */
+  --esc-space-0: 0;
+  --esc-space-1: 0.25rem;
+  --esc-space-2: 0.5rem;
+  --esc-space-3: 0.75rem;
+  --esc-space-4: 1rem;
+  --esc-space-5: 1.25rem;
+  --esc-space-6: 1.5rem;
+  --esc-space-8: 2rem;
+  --esc-space-10: 2.5rem;
+  --esc-space-12: 3rem;
+  --esc-space-16: 4rem;
+  --esc-space-20: 5rem;
+  --esc-space-24: 6rem;
+  --esc-space-0-5: 0.125rem;
+  --esc-radius-none: 0;
+  --esc-radius-sm: 0.125rem;
+  --esc-radius-md: 0.25rem;
+  --esc-radius-lg: 0.5rem;
+  --esc-radius-xl: 0.75rem;
+  --esc-radius-full: 9999px;
+  --esc-shadow-1: 0 1px 2px 0 rgb(var(--esc-charcoal-rgb) / 0.12);
+  --esc-shadow-2: 0 2px 6px 0 rgb(var(--esc-charcoal-rgb) / 0.14), 0 1px 2px 0 rgb(var(--esc-charcoal-rgb) / 0.1);
+  --esc-shadow-3: 0 8px 24px 0 rgb(var(--esc-charcoal-rgb) / 0.18), 0 2px 6px 0 rgb(var(--esc-charcoal-rgb) / 0.12);
+  --esc-duration-instant: 0ms;
+  --esc-duration-fast: 120ms;
+  --esc-duration-base: 200ms;
+  --esc-duration-slow: 320ms;
+  --esc-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --esc-ease-enter: cubic-bezier(0, 0, 0, 1);
+  --esc-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --esc-font-size-xs: 0.75rem;
+  --esc-font-size-sm: 0.875rem;
+  --esc-font-size-base: 1rem;
+  --esc-font-size-lg: 1.125rem;
+  --esc-font-size-xl: 1.25rem;
+  --esc-font-size-2xl: 1.5rem;
+  --esc-font-size-3xl: 1.875rem;
+  --esc-font-size-4xl: 2.25rem;
+  --esc-font-size-5xl: 3rem;
+  --esc-font-size-6xl: 3.75rem;
+  --esc-line-height-tight: 1.2;
+  --esc-line-height-snug: 1.35;
+  --esc-line-height-normal: 1.5;
+  --esc-line-height-relaxed: 1.7;
+  --esc-z-base: 0;
+  --esc-z-dropdown: 1000;
+  --esc-z-sticky: 1100;
+  --esc-z-overlay: 1200;
+  --esc-z-modal: 1300;
+  --esc-z-toast: 1400;
+  --esc-z-tooltip: 1500;
+
+  /* Semantic roles: light (default) */
+  --esc-bg: var(--esc-paper);
+  --esc-bg-rgb: var(--esc-paper-rgb);
+  --esc-fg: var(--esc-charcoal);
+  --esc-fg-rgb: var(--esc-charcoal-rgb);
+  --esc-fg-strong: var(--esc-charcoal);
+  --esc-fg-strong-rgb: var(--esc-charcoal-rgb);
+  --esc-fg-muted: var(--esc-charcoal);
+  --esc-fg-muted-rgb: var(--esc-charcoal-rgb);
+  --esc-bg-alt: var(--esc-paper);
+  --esc-bg-alt-rgb: var(--esc-paper-rgb);
+  --esc-fg-on-alt: var(--esc-charcoal);
+  --esc-fg-on-alt-rgb: var(--esc-charcoal-rgb);
+  --esc-accent: var(--esc-esconet-blue);
+  --esc-accent-rgb: var(--esc-esconet-blue-rgb);
+  --esc-border-strong: var(--esc-charcoal);
+  --esc-border-strong-rgb: var(--esc-charcoal-rgb);
+  --esc-border-subtle: var(--esc-light-grey);
+  --esc-border-subtle-rgb: var(--esc-light-grey-rgb);
+  --esc-accent-fill: var(--esc-esconet-blue);
+  --esc-accent-fill-rgb: var(--esc-esconet-blue-rgb);
+  --esc-on-accent-fill: var(--esc-paper);
+  --esc-on-accent-fill-rgb: var(--esc-paper-rgb);
+  --esc-accent-fill-hover: var(--esc-charcoal);
+  --esc-accent-fill-hover-rgb: var(--esc-charcoal-rgb);
+  --esc-indicator: var(--esc-esconet-blue);
+  --esc-indicator-rgb: var(--esc-esconet-blue-rgb);
+  --esc-danger: var(--esc-crimson);
+  --esc-danger-rgb: var(--esc-crimson-rgb);
+  --esc-warning: var(--esc-subtle-yellow);
+  --esc-warning-rgb: var(--esc-subtle-yellow-rgb);
+  --esc-success: var(--esc-green);
+  --esc-success-rgb: var(--esc-green-rgb);
+  --esc-on-status: var(--esc-charcoal);
+  --esc-on-status-rgb: var(--esc-charcoal-rgb);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --esc-bg: var(--esc-charcoal);
+    --esc-bg-rgb: var(--esc-charcoal-rgb);
+    --esc-fg: var(--esc-paper);
+    --esc-fg-rgb: var(--esc-paper-rgb);
+    --esc-fg-strong: var(--esc-paper);
+    --esc-fg-strong-rgb: var(--esc-paper-rgb);
+    --esc-fg-muted: var(--esc-light-grey);
+    --esc-fg-muted-rgb: var(--esc-light-grey-rgb);
+    --esc-bg-alt: var(--esc-charcoal);
+    --esc-bg-alt-rgb: var(--esc-charcoal-rgb);
+    --esc-fg-on-alt: var(--esc-paper);
+    --esc-fg-on-alt-rgb: var(--esc-paper-rgb);
+    --esc-accent: var(--esc-light-blue);
+    --esc-accent-rgb: var(--esc-light-blue-rgb);
+    --esc-border-strong: var(--esc-light-grey);
+    --esc-border-strong-rgb: var(--esc-light-grey-rgb);
+    --esc-border-subtle: var(--esc-light-grey);
+    --esc-border-subtle-rgb: var(--esc-light-grey-rgb);
+    --esc-accent-fill: var(--esc-light-blue);
+    --esc-accent-fill-rgb: var(--esc-light-blue-rgb);
+    --esc-on-accent-fill: var(--esc-charcoal);
+    --esc-on-accent-fill-rgb: var(--esc-charcoal-rgb);
+    --esc-accent-fill-hover: var(--esc-teal);
+    --esc-accent-fill-hover-rgb: var(--esc-teal-rgb);
+    --esc-indicator: var(--esc-light-blue);
+    --esc-indicator-rgb: var(--esc-light-blue-rgb);
+    --esc-danger: var(--esc-crimson);
+    --esc-danger-rgb: var(--esc-crimson-rgb);
+    --esc-warning: var(--esc-subtle-yellow);
+    --esc-warning-rgb: var(--esc-subtle-yellow-rgb);
+    --esc-success: var(--esc-green);
+    --esc-success-rgb: var(--esc-green-rgb);
+    --esc-on-status: var(--esc-charcoal);
+    --esc-on-status-rgb: var(--esc-charcoal-rgb);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --esc-bg: var(--esc-charcoal);
+  --esc-bg-rgb: var(--esc-charcoal-rgb);
+  --esc-fg: var(--esc-paper);
+  --esc-fg-rgb: var(--esc-paper-rgb);
+  --esc-fg-strong: var(--esc-paper);
+  --esc-fg-strong-rgb: var(--esc-paper-rgb);
+  --esc-fg-muted: var(--esc-light-grey);
+  --esc-fg-muted-rgb: var(--esc-light-grey-rgb);
+  --esc-bg-alt: var(--esc-charcoal);
+  --esc-bg-alt-rgb: var(--esc-charcoal-rgb);
+  --esc-fg-on-alt: var(--esc-paper);
+  --esc-fg-on-alt-rgb: var(--esc-paper-rgb);
+  --esc-accent: var(--esc-light-blue);
+  --esc-accent-rgb: var(--esc-light-blue-rgb);
+  --esc-border-strong: var(--esc-light-grey);
+  --esc-border-strong-rgb: var(--esc-light-grey-rgb);
+  --esc-border-subtle: var(--esc-light-grey);
+  --esc-border-subtle-rgb: var(--esc-light-grey-rgb);
+  --esc-accent-fill: var(--esc-light-blue);
+  --esc-accent-fill-rgb: var(--esc-light-blue-rgb);
+  --esc-on-accent-fill: var(--esc-charcoal);
+  --esc-on-accent-fill-rgb: var(--esc-charcoal-rgb);
+  --esc-accent-fill-hover: var(--esc-teal);
+  --esc-accent-fill-hover-rgb: var(--esc-teal-rgb);
+  --esc-indicator: var(--esc-light-blue);
+  --esc-indicator-rgb: var(--esc-light-blue-rgb);
+  --esc-danger: var(--esc-crimson);
+  --esc-danger-rgb: var(--esc-crimson-rgb);
+  --esc-warning: var(--esc-subtle-yellow);
+  --esc-warning-rgb: var(--esc-subtle-yellow-rgb);
+  --esc-success: var(--esc-green);
+  --esc-success-rgb: var(--esc-green-rgb);
+  --esc-on-status: var(--esc-charcoal);
+  --esc-on-status-rgb: var(--esc-charcoal-rgb);
+  color-scheme: dark;
+}
+
+/* Users who ask for more contrast get the strong border/text roles everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --esc-duration-fast: 0ms;
+    --esc-duration-base: 0ms;
+    --esc-duration-slow: 0ms;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --esc-border-subtle: var(--esc-border-strong);
+    --esc-border-subtle-rgb: var(--esc-border-strong-rgb);
+    --esc-fg-muted: var(--esc-fg);
+    --esc-fg-muted-rgb: var(--esc-fg-rgb);
+  }
+}

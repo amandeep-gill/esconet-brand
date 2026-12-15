@@ -1,4 +1,4 @@
-import { parseManifest, type HexaManifest, type ManifestRejection, type ManifestWarning } from './schema.js';
+import { parseManifest, type EsconetManifest, type ManifestRejection, type ManifestWarning } from './schema.js';
 import { BRAND_REVISION } from './tokens.js';
 
 /**
@@ -62,7 +62,7 @@ export type RemoteFailure =
   | ManifestRejection;
 
 export type RemoteResult =
-  | { readonly ok: true; readonly manifest: HexaManifest; readonly warnings: readonly ManifestWarning[] }
+  | { readonly ok: true; readonly manifest: EsconetManifest; readonly warnings: readonly ManifestWarning[] }
   | { readonly ok: false; readonly reason: RemoteFailure; readonly detail?: string };
 
 interface Envelope {

@@ -3,15 +3,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "HexaDataBrand",
+    name: "EsconetBrand",
     platforms: [.iOS(.v15), .macOS(.v12), .tvOS(.v15), .watchOS(.v8)],
-    products: [.library(name: "HexaDataBrand", targets: ["HexaDataBrand"])],
+    products: [.library(name: "EsconetBrand", targets: ["EsconetBrand"])],
     targets: [
         .target(
-            name: "HexaDataBrand",
-            path: "platforms/swift/Sources/HexaDataBrand",
+            name: "EsconetBrand",
+            path: "platforms/swift/Sources/EsconetBrand",
             resources: [.process("Resources")]
         ),
-        .testTarget(name: "HexaDataBrandTests", dependencies: ["HexaDataBrand"], path: "platforms/swift/Tests/HexaDataBrandTests"),
+        .testTarget(name: "EsconetBrandTests", dependencies: ["EsconetBrand"], path: "platforms/swift/Tests/EsconetBrandTests"),
     ]
 )

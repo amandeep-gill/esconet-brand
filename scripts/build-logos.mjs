@@ -27,7 +27,7 @@ for (const v of doc.variants) {
   masters.set(v.id, buf);
 }
 const NOTICE_TEXT = `${doc.notice}`;
-const exif = { IFD0: { Copyright: doc.notice, ImageDescription: 'HexaData logo (trademark of Esconet Technologies Limited)' } };
+const exif = { IFD0: { Copyright: doc.notice, ImageDescription: 'Esconet logo (trademark of Esconet Technologies Limited)' } };
 const save = (name, pipeline) => pipeline.withExif(exif).toFile(join(out, name));
 
 for (const v of doc.variants) {
@@ -74,8 +74,8 @@ const entries = sizes.map((s, i) => {
 });
 writeFileSync(join(out, 'favicon.ico'), Buffer.concat([header, ...entries, ...pngs]));
 
-// Social card: obsidian background (palette) with the on-dark centered lockup at native size.
-const hex = palette.obsidian.$value.hex;
+// Social card: charcoal background (palette) with the on-dark centered lockup at native size.
+const hex = palette.charcoal.$value.hex;
 const lock = doc.variants.find((v) => v.id === 'centered-primary-on-dark');
 const art = await sharp(masters.get(lock.id)).extract(lock.trim).png().toBuffer();
 await save(

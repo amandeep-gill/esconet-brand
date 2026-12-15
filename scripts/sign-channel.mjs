@@ -23,7 +23,7 @@ const refuse = (why) => {
 
 const jwk = loadSigningJwk(opt('--key'));
 if (!jwk) {
-  if (args.includes('--require-signed')) refuse('--require-signed but no signing key ($HEXA_SIGNING_JWK or --key)');
+  if (args.includes('--require-signed')) refuse('--require-signed but no signing key ($ESC_SIGNING_JWK or --key)');
   console.log('::warning::sign-channel: no signing key, the channel stays UNSIGNED (live updates inert)');
   process.exit(0);
 }

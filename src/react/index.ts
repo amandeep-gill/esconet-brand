@@ -1,7 +1,7 @@
-export { HexaProvider, useHexaBrand, type HexaProviderProps, type HexaIssue } from './HexaProvider.js';
-export { HexaLogo, type HexaLogoProps, type LogoSize } from './HexaLogo.js';
-export { HexaTagline, type HexaTaglineProps } from './HexaTagline.js';
-export type { HexaManifest, PaletteKey, RemoteManifestOptions, TrustedKey } from '../core/index.js';
+export { EsconetProvider, useEsconetBrand, type EsconetProviderProps, type EsconetIssue } from './EsconetProvider.js';
+export { EsconetLogo, type EsconetLogoProps, type LogoSize } from './EsconetLogo.js';
+export { EsconetTagline, type EsconetTaglineProps } from './EsconetTagline.js';
+export type { EsconetManifest, PaletteKey, RemoteManifestOptions, TrustedKey } from '../core/index.js';
 export {
   Alert,
   Badge,

@@ -15,7 +15,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["node"],
-    "paths": { "@hexadata/brand/react": ["./src/react/index.ts"] }
+    "paths": { "@esconet/brand/react": ["./src/react/index.ts"] }
   },
   "include": ["src", "test", "scripts/generate.ts", "scripts/generate"]
 }

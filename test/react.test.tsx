@@ -1,29 +1,29 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderToString } from 'react-dom/server';
-import { HexaProvider, HexaTagline, useHexaBrand } from '../src/react/index.ts';
-import { resolveNativeTheme, HexaNativeProvider, useHexaNativeTheme } from '../src/native/index.tsx';
+import { EsconetProvider, EsconetTagline, useEsconetBrand } from '../src/react/index.ts';
+import { resolveNativeTheme, EsconetNativeProvider, useEsconetNativeTheme } from '../src/native/index.tsx';
 import { DEFAULT_MANIFEST, DEFAULT_PALETTE, DEFAULT_TAGLINES } from '../src/core/index.ts';
 
-test('HexaTagline renders the primary tagline by default, secondary on request', () => {
-  assert.equal(renderToString(<HexaTagline />), `<p>${DEFAULT_TAGLINES.primary}</p>`);
-  assert.equal(renderToString(<HexaTagline variant="secondary" />), `<p>${DEFAULT_TAGLINES.secondary}</p>`);
+test('EsconetTagline renders the primary tagline by default, secondary on request', () => {
+  assert.equal(renderToString(<EsconetTagline />), `<p>${DEFAULT_TAGLINES.primary}</p>`);
+  assert.equal(renderToString(<EsconetTagline variant="secondary" />), `<p>${DEFAULT_TAGLINES.secondary}</p>`);
 });
 
-test('HexaTagline works without a provider and passes props through once', () => {
-  const html = renderToString(<HexaTagline className="hero" id="t" />);
+test('EsconetTagline works without a provider and passes props through once', () => {
+  const html = renderToString(<EsconetTagline className="hero" id="t" />);
   assert.equal(html, `<p class="hero" id="t">${DEFAULT_TAGLINES.primary}</p>`);
 });
 
-test('HexaProvider without `remote` renders the baked-in brand and does nothing else (SSR-identical)', () => {
-  const Probe = () => <span>{useHexaBrand().tokens.palette.cyan}</span>;
+test('EsconetProvider without `remote` renders the baked-in brand and does nothing else (SSR-identical)', () => {
+  const Probe = () => <span>{useEsconetBrand().tokens.palette.teal}</span>;
   assert.equal(
     renderToString(
-      <HexaProvider>
+      <EsconetProvider>
         <Probe />
-      </HexaProvider>,
+      </EsconetProvider>,
     ),
-    `<span>${DEFAULT_PALETTE.cyan}</span>`,
+    `<span>${DEFAULT_PALETTE.teal}</span>`,
   );
 });
 
@@ -35,7 +35,12 @@ test('taglines are escaped by React (markup is text)', () => {
 
 test('react entry source never uses dangerouslySetInnerHTML or storage', async () => {
   const { readFileSync } = await import('node:fs');
-  for (const f of ['../src/react/HexaProvider.tsx', '../src/react/HexaTagline.tsx', '../src/native/index.tsx', '../src/core/remote.ts']) {
+  for (const f of [
+    '../src/react/EsconetProvider.tsx',
+    '../src/react/EsconetTagline.tsx',
+    '../src/native/index.tsx',
+    '../src/core/remote.ts',
+  ]) {
     const src = readFileSync(new URL(f, import.meta.url), 'utf8');
     assert.ok(
       !/dangerouslySetInnerHTML|localStorage|sessionStorage|AsyncStorage|document\.cookie|indexedDB|eval\(|new Function/.test(src),
@@ -47,46 +52,46 @@ test('react entry source never uses dangerouslySetInnerHTML or storage', async (
 test('native theme resolution is mode-aware and uses semantic roles', () => {
   const light = resolveNativeTheme(DEFAULT_MANIFEST, 'light');
   const dark = resolveNativeTheme(DEFAULT_MANIFEST, 'dark');
-  assert.equal(light.colors.bg, DEFAULT_PALETTE.white);
-  assert.equal(light.colors.fg, DEFAULT_PALETTE.obsidian);
-  assert.equal(dark.colors.bg, DEFAULT_PALETTE.obsidian);
-  assert.equal(dark.colors.fg, DEFAULT_PALETTE.white);
-  assert.equal(dark.colors.fgMuted, DEFAULT_PALETTE.grey);
+  assert.equal(light.colors.bg, DEFAULT_PALETTE.paper);
+  assert.equal(light.colors.fg, DEFAULT_PALETTE.charcoal);
+  assert.equal(dark.colors.bg, DEFAULT_PALETTE.charcoal);
+  assert.equal(dark.colors.fg, DEFAULT_PALETTE.paper);
+  assert.equal(dark.colors.fgMuted, DEFAULT_PALETTE.lightGrey);
 });
 
 test('native provider + hook render with defaults and no remote', () => {
-  const Probe = () => <>{useHexaNativeTheme('dark').colors.bg}</>;
+  const Probe = () => <>{useEsconetNativeTheme('dark').colors.bg}</>;
   assert.equal(
     renderToString(
-      <HexaNativeProvider>
+      <EsconetNativeProvider>
         <Probe />
-      </HexaNativeProvider>,
+      </EsconetNativeProvider>,
     ),
-    DEFAULT_PALETTE.obsidian,
+    DEFAULT_PALETTE.charcoal,
   );
 });
 
-test('component wrappers emit the .hd-* classes and accessible defaults (SSR)', async () => {
+test('component wrappers emit the .esc-* classes and accessible defaults (SSR)', async () => {
   const { Alert, Badge, Button, ButtonLink, Card, Spinner, TextField } = await import('../src/react/index.ts');
-  assert.equal(renderToString(<Button>Go</Button>), '<button type="button" class="hd-btn">Go</button>');
+  assert.equal(renderToString(<Button>Go</Button>), '<button type="button" class="esc-btn">Go</button>');
   assert.equal(
     renderToString(
       <Button variant="danger" size="sm" block>
         x
       </Button>,
     ),
-    '<button type="button" class="hd-btn hd-btn--danger hd-btn--sm hd-btn--block">x</button>',
+    '<button type="button" class="esc-btn esc-btn--danger esc-btn--sm esc-btn--block">x</button>',
   );
-  assert.match(renderToString(<ButtonLink href="/a">A</ButtonLink>), /^<a class="hd-btn" href="\/a">A<\/a>$/);
-  assert.match(renderToString(<Alert tone="danger">e</Alert>), /role="alert" class="hd-alert hd-alert--danger"/);
+  assert.match(renderToString(<ButtonLink href="/a">A</ButtonLink>), /^<a class="esc-btn" href="\/a">A<\/a>$/);
+  assert.match(renderToString(<Alert tone="danger">e</Alert>), /role="alert" class="esc-alert esc-alert--danger"/);
   assert.match(renderToString(<Alert tone="success">ok</Alert>), /role="status"/);
-  assert.equal(renderToString(<Badge tone="accent">b</Badge>), '<span class="hd-badge hd-badge--accent">b</span>');
-  assert.match(renderToString(<Card alt>c</Card>), /class="hd-card hd-card--alt"/);
-  assert.match(renderToString(<Spinner label="Loading" />), /role="status"[^>]*><span class="hd-sr-only">Loading<\/span>/);
+  assert.equal(renderToString(<Badge tone="accent">b</Badge>), '<span class="esc-badge esc-badge--accent">b</span>');
+  assert.match(renderToString(<Card alt>c</Card>), /class="esc-card esc-card--alt"/);
+  assert.match(renderToString(<Spinner label="Loading" />), /role="status"[^>]*><span class="esc-sr-only">Loading<\/span>/);
   const f = renderToString(<TextField label="Email" help="We never share it" error="Required" />);
   assert.match(f, /aria-invalid="true"/);
   assert.match(f, /aria-describedby="[^"]+-help [^"]+-error"/);
-  assert.match(f, /<label class="hd-label" for=/);
+  assert.match(f, /<label class="esc-label" for=/);
 });
 
 test('native theme exposes foundations in dp', () => {
@@ -95,20 +100,20 @@ test('native theme exposes foundations in dp', () => {
   assert.equal(t.radius['md'], 4);
   assert.equal(t.fontSize['base'], 16);
   assert.equal(t.duration['base'], 200);
-  assert.equal(t.colors.accentFill, DEFAULT_PALETTE.deepBlue);
+  assert.equal(t.colors.accentFill, DEFAULT_PALETTE.esconetBlue);
 });
 
-test('HexaLogo renders both artworks, hosted base by default, overridable base, mono fallback on light', async () => {
-  const { HexaLogo } = await import('../src/react/index.ts');
+test('EsconetLogo renders both artworks, hosted base by default, overridable base, mono fallback on light', async () => {
+  const { EsconetLogo } = await import('../src/react/index.ts');
   const { BRAND_ORIGIN } = await import('../src/core/index.ts');
-  const html = renderToString(<HexaLogo />);
+  const html = renderToString(<EsconetLogo />);
   assert.ok(html.includes(`src="${BRAND_ORIGIN}/v2/logo/horizontal-primary-on-light.png?v=`), 'hosted base + content-hash cache buster');
   assert.match(html, /\?v=[0-9a-f]{12}"/);
-  assert.match(html, /hd-logo__img--on-dark/);
+  assert.match(html, /esc-logo__img--on-dark/);
   assert.match(html, /data-on="auto"/);
-  const self = renderToString(<HexaLogo form="icon" base="/brand/logo" iconSize={512} format="webp" alt="" />);
+  const self = renderToString(<EsconetLogo form="icon" base="/brand/logo" iconSize={512} format="webp" alt="" />);
   assert.ok(self.includes('src="/brand/logo/icon-on-light-512.webp?v='));
-  const mono = renderToString(<HexaLogo tone="mono" />);
+  const mono = renderToString(<EsconetLogo tone="mono" />);
   assert.ok(mono.includes('horizontal-primary-on-light.png')); // no mono artwork for light surfaces
   assert.ok(mono.includes('horizontal-mono.png'));
 });

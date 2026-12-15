@@ -11,15 +11,15 @@ export const NAV = [
   ['downloads/', 'Downloads'],
 ];
 
-/** Same markup as <HexaLogo>: both artworks in the DOM, CSS shows the one for the active theme. */
-export function logoMarkup(ctx, { form = 'horizontal', size = 'md', tone = 'primary', alt = 'HexaData', on = 'auto', eager = false } = {}) {
+/** Same markup as <EsconetLogo>: both artworks in the DOM, CSS shows the one for the active theme. */
+export function logoMarkup(ctx, { form = 'horizontal', size = 'md', tone = 'primary', alt = 'Esconet', on = 'auto', eager = false } = {}) {
   const { resolveLogo, logoUrl } = ctx.data.core;
   const base = `${ctx.base}v2/logo/`;
   const img = (side) => {
     const v = resolveLogo(form, tone, side);
     const src = logoUrl(v, { base, version: ctx.data.core.DEFAULT_MANIFEST.assets.logo[v.id] });
     return html`<img
-      class="hd-logo__img hd-logo__img--on-${side}"
+      class="esc-logo__img esc-logo__img--on-${side}"
       src="${src}"
       width="${v.width}"
       height="${v.height}"
@@ -27,7 +27,7 @@ export function logoMarkup(ctx, { form = 'horizontal', size = 'md', tone = 'prim
       ${eager ? raw('') : raw('loading="lazy" ')}decoding="async"
     />`;
   };
-  return html`<span class="hd-logo hd-logo--${form} hd-logo--${size}" data-on="${on}">${img('light')}${img('dark')}</span>`;
+  return html`<span class="esc-logo esc-logo--${form} esc-logo--${size}" data-on="${on}">${img('light')}${img('dark')}</span>`;
 }
 
 // GitHub Pages cannot send headers, so the policy travels in the page. The brand origin is allowed for the live manifest
@@ -40,10 +40,10 @@ function csp(origin) {
 export function page(ctx, { path, title, description, body, wide = false, print = false }) {
   const { data, base } = ctx;
   ctx.capture?.push({ path, title, body });
-  const fullTitle = path === '' ? `HexaData Brand: ${data.taglines.primary}` : `${title} · HexaData Brand`;
+  const fullTitle = path === '' ? `Esconet Brand: ${data.taglines.primary}` : `${title} · Esconet Brand`;
   const url = `${data.origin}/${path}`;
   const desc =
-    description ?? `${data.taglines.primary} ${data.taglines.secondary} Official HexaData brand system: logo, colour, type, components.`;
+    description ?? `${data.taglines.primary} ${data.taglines.secondary} Official Esconet brand system: logo, colour, type, components.`;
   const link = (rel) => `${base}${rel}`;
   return html`<!doctype html>
 <html lang="en-IN">
@@ -54,8 +54,8 @@ ${print ? '' : html`<meta http-equiv="Content-Security-Policy" content="${csp(da
 <title>${fullTitle}</title>
 <meta name="description" content="${desc}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="${data.palette.white}">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${data.palette.obsidian}">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="${data.palette.paper}">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${data.palette.charcoal}">
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
@@ -72,25 +72,25 @@ ${print ? '' : html`<meta http-equiv="Content-Security-Policy" content="${csp(da
 <link rel="stylesheet" href="${link('v2/css/all.css')}">
 <link rel="stylesheet" href="${link('site.css')}">
 ${print ? '' : html`<script src="${link('theme.js')}"></script>`}
-<script src="${link('v2/js/hexadata.js')}" defer></script>
+<script src="${link('v2/js/esconet.js')}" defer></script>
 <script src="${link('site.js')}" defer></script>
 </head>
 <body${print ? raw(' class="print"') : ''}>
-<a class="hd-skip-link" href="#main">Skip to content</a>
+<a class="esc-skip-link" href="#main">Skip to content</a>
 ${
   print
     ? ''
-    : html`<header class="hd-header site-header">
-        <div class="hd-container site-header__inner">
-          <a href="${link('')}" class="site-brand" aria-label="HexaData Brand home"
-            >${logoMarkup(ctx, { eager: true })}<span class="hd-sr-only">Brand</span></a
+    : html`<header class="esc-header site-header">
+        <div class="esc-container site-header__inner">
+          <a href="${link('')}" class="site-brand" aria-label="Esconet Brand home"
+            >${logoMarkup(ctx, { eager: true })}<span class="esc-sr-only">Brand</span></a
           >
           <nav aria-label="Main">
-            <ul class="hd-nav">
+            <ul class="esc-nav">
               ${NAV.map(([href, label]) => html`<li><a href="${link(href)}" ${path === href ? raw(' aria-current="page"') : ''}>${label}</a></li>`)}
             </ul>
           </nav>
-          <hexa-theme-toggle label="Dark mode" appearance="icon"></hexa-theme-toggle>
+          <esconet-theme-toggle label="Dark mode" appearance="icon"></esconet-theme-toggle>
         </div>
       </header>`
 }
@@ -98,20 +98,20 @@ ${
 ${
   print
     ? ''
-    : html`<footer class="hd-footer">
-        <div class="hd-container site-footer">
+    : html`<footer class="esc-footer">
+        <div class="esc-container site-footer">
           <div>
             ${logoMarkup(ctx, { size: 'sm' })}
-            <p class="hd-muted-on-alt">${data.taglines.secondary}</p>
+            <p class="esc-muted-on-alt">${data.taglines.secondary}</p>
           </div>
           <ul class="site-footer__links">
             <li><a href="${link('downloads/')}">Downloads</a></li>
             <li><a href="${link('changelog/')}">Changelog</a></li>
             <li><a href="${link('legal/')}">Brand licence &amp; trademarks</a></li>
-            <li><a href="https://github.com/HexaData-Esconet-Technologies/hexadata-brand">Source on GitHub</a></li>
+            <li><a href="https://github.com/Esconet-Technologies/esconet-brand">Source on GitHub</a></li>
           </ul>
           <p class="site-footer__legal">
-            HexaData is a trademark of Esconet Technologies Limited. Brand assets: all rights reserved, see the
+            Esconet is a trademark of Esconet Technologies Limited. Brand assets: all rights reserved, see the
             <a href="${link('legal/')}">brand licence</a>. Version ${data.kit}.
           </p>
         </div>
@@ -123,17 +123,17 @@ ${
 }
 
 export const section = (id, heading, intro, body) =>
-  html`<section class="hd-section site-section" aria-labelledby="${id}">
-    <div class="hd-container">
+  html`<section class="esc-section site-section" aria-labelledby="${id}">
+    <div class="esc-container">
       <h2 id="${id}">${heading}</h2>
       ${intro ? html`<p class="site-lede">${intro}</p>` : ''} ${body}
     </div>
   </section>`;
 
 export const pageHead = (eyebrow, title, lede) =>
-  html`<section class="hd-section site-page-head">
-    <div class="hd-container">
-      <p class="hd-eyebrow">${eyebrow}</p>
+  html`<section class="esc-section site-page-head">
+    <div class="esc-container">
+      <p class="esc-eyebrow">${eyebrow}</p>
       <h1>${title}</h1>
       ${lede ? html`<p class="site-lede">${lede}</p>` : ''}
     </div>

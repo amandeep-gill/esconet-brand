@@ -171,324 +171,198 @@
   ],
   "pairs": [
     {
-      "fg": "obsidian",
-      "bg": "white",
+      "fg": "charcoal",
+      "bg": "paper",
       "min": 4.5,
       "use": "Primary text, light mode"
     },
     {
-      "fg": "midnight",
-      "bg": "white",
-      "min": 4.5,
-      "use": "Alternative dark text, light mode"
-    },
-    {
-      "fg": "obsidian",
-      "bg": "grey",
+      "fg": "charcoal",
+      "bg": "lightGrey",
       "min": 4.5,
       "use": "Text on secondary light background"
     },
     {
-      "fg": "midnight",
-      "bg": "grey",
-      "min": 4.5,
-      "use": "Alternative text on secondary light background"
-    },
-    {
-      "fg": "white",
-      "bg": "obsidian",
+      "fg": "paper",
+      "bg": "charcoal",
       "min": 4.5,
       "use": "Primary text, dark mode"
     },
     {
-      "fg": "white",
-      "bg": "midnight",
-      "min": 4.5,
-      "use": "Text on secondary dark background"
-    },
-    {
-      "fg": "grey",
-      "bg": "obsidian",
+      "fg": "lightGrey",
+      "bg": "charcoal",
       "min": 4.5,
       "use": "Alternative light text / muted text, dark mode"
     },
     {
-      "fg": "grey",
-      "bg": "midnight",
+      "fg": "charcoal",
+      "bg": "teal",
       "min": 4.5,
-      "use": "Alternative light text on secondary dark background"
+      "use": "Text on teal fill (CTA)"
     },
     {
-      "fg": "obsidian",
-      "bg": "cyan",
+      "fg": "charcoal",
+      "bg": "lightBlue",
       "min": 4.5,
-      "use": "Text on cyan fill (CTA)"
+      "use": "Text on light-blue fill (CTA)"
     },
     {
-      "fg": "obsidian",
-      "bg": "vividCerulean",
-      "min": 4.5,
-      "use": "Text on cerulean fill (CTA)"
-    },
-    {
-      "fg": "obsidian",
+      "fg": "charcoal",
       "bg": "crimson",
       "min": 4.5,
       "use": "Text on crimson fill (error/destructive)"
     },
     {
-      "fg": "obsidian",
-      "bg": "copper",
+      "fg": "charcoal",
+      "bg": "subtleYellow",
       "min": 4.5,
-      "use": "Text on copper fill (warning)"
+      "use": "Text on subtleYellow fill (warning)"
     },
     {
-      "fg": "obsidian",
+      "fg": "charcoal",
       "bg": "green",
       "min": 4.5,
       "use": "Text on green fill (success)"
     },
     {
-      "fg": "midnight",
-      "bg": "cyan",
+      "fg": "paper",
+      "bg": "esconetBlue",
       "min": 4.5,
-      "use": "Alternative text on cyan fill"
+      "use": "Text on Esconet Blue fill (CTA)"
     },
     {
-      "fg": "midnight",
-      "bg": "vividCerulean",
-      "min": 4.5,
-      "use": "Alternative text on cerulean fill"
-    },
-    {
-      "fg": "midnight",
-      "bg": "crimson",
-      "min": 4.5,
-      "use": "Alternative text on crimson fill"
-    },
-    {
-      "fg": "midnight",
-      "bg": "copper",
-      "min": 4.5,
-      "use": "Alternative text on copper fill"
-    },
-    {
-      "fg": "midnight",
-      "bg": "green",
-      "min": 4.5,
-      "use": "Alternative text on green fill"
-    },
-    {
-      "fg": "white",
-      "bg": "deepBlue",
-      "min": 4.5,
-      "use": "Text on deep-blue fill (CTA)"
-    },
-    {
-      "fg": "deepBlue",
-      "bg": "white",
+      "fg": "esconetBlue",
+      "bg": "paper",
       "min": 4.5,
       "use": "Links / accent text, light mode"
     },
     {
-      "fg": "cyan",
-      "bg": "obsidian",
+      "fg": "teal",
+      "bg": "charcoal",
       "min": 4.5,
       "use": "Accent text, dark mode"
     },
     {
-      "fg": "cyan",
-      "bg": "midnight",
-      "min": 4.5,
-      "use": "Accent text, dark mode (secondary)"
-    },
-    {
-      "fg": "vividCerulean",
-      "bg": "obsidian",
+      "fg": "lightBlue",
+      "bg": "charcoal",
       "min": 4.5,
       "use": "Accent text, dark mode"
-    },
-    {
-      "fg": "vividCerulean",
-      "bg": "midnight",
-      "min": 4.5,
-      "use": "Accent text, dark mode (secondary)"
     },
     {
       "fg": "crimson",
-      "bg": "obsidian",
+      "bg": "charcoal",
       "min": 4.5,
       "use": "Error text, dark mode"
     },
     {
-      "fg": "crimson",
-      "bg": "midnight",
-      "min": 4.5,
-      "use": "Error text, dark mode (secondary)"
-    },
-    {
-      "fg": "copper",
-      "bg": "obsidian",
+      "fg": "subtleYellow",
+      "bg": "charcoal",
       "min": 4.5,
       "use": "Warning text, dark mode"
     },
     {
-      "fg": "copper",
-      "bg": "midnight",
-      "min": 4.5,
-      "use": "Warning text, dark mode (secondary)"
-    },
-    {
       "fg": "green",
-      "bg": "obsidian",
+      "bg": "charcoal",
       "min": 4.5,
       "use": "Success text, dark mode"
     },
     {
-      "fg": "green",
-      "bg": "midnight",
-      "min": 4.5,
-      "use": "Success text, dark mode (secondary)"
-    },
-    {
-      "fg": "cyan",
-      "bg": "white",
-      "min": 3,
-      "use": "Non-text UI (icons, borders), light mode"
-    },
-    {
-      "fg": "deepBlue",
-      "bg": "white",
+      "fg": "esconetBlue",
+      "bg": "paper",
       "min": 3,
       "use": "Non-text UI, light mode"
     },
     {
       "fg": "crimson",
-      "bg": "white",
+      "bg": "paper",
       "min": 3,
       "use": "Non-text UI (error outline), light mode"
     },
     {
-      "fg": "grey",
-      "bg": "obsidian",
+      "fg": "lightGrey",
+      "bg": "charcoal",
       "min": 3,
       "use": "Non-text UI (borders), dark mode"
-    },
-    {
-      "fg": "grey",
-      "bg": "midnight",
-      "min": 3,
-      "use": "Non-text UI (borders), dark mode"
-    },
-    {
-      "fg": "deepBlue",
-      "bg": "midnight",
-      "min": 3,
-      "use": "Non-text UI on secondary dark background"
     }
   ],
   "forbiddenPairs": [
     {
-      "fg": "grey",
-      "bg": "white",
-      "min": 4.5,
-      "reason": "Grey text on white is 2.08:1. No single grey can serve both white and obsidian at 4.5:1 (ceiling 3.98:1)."
-    },
-    {
-      "fg": "white",
-      "bg": "grey",
-      "min": 4.5,
-      "reason": "White text on the grey background is 2.08:1."
-    },
-    {
-      "fg": "obsidian",
-      "bg": "midnight",
+      "fg": "teal",
+      "bg": "paper",
       "min": 3,
-      "reason": "1.08:1. Separate dark surfaces with a grey border, never by colour alone."
+      "reason": "2.20:1, below the 3:1 minimum."
     },
     {
-      "fg": "midnight",
-      "bg": "obsidian",
+      "fg": "esconetBlue",
+      "bg": "charcoal",
       "min": 3,
-      "reason": "1.08:1. Separate dark surfaces with a grey border, never by colour alone."
+      "reason": "2.29:1, below the 3:1 minimum."
     },
     {
-      "fg": "cyan",
-      "bg": "white",
+      "fg": "lightGrey",
+      "bg": "paper",
       "min": 4.5,
-      "reason": "Cyan text on white is 3.15:1 (UI use at 3:1 is allowed)."
+      "reason": "1.31:1, below the 4.5:1 minimum."
     },
     {
-      "fg": "vividCerulean",
-      "bg": "white",
+      "fg": "paper",
+      "bg": "lightGrey",
+      "min": 4.5,
+      "reason": "1.31:1, below the 4.5:1 minimum."
+    },
+    {
+      "fg": "lightBlue",
+      "bg": "paper",
       "min": 3,
-      "reason": "2.72:1: fails even the 3:1 non-text minimum on light backgrounds."
+      "reason": "2.48:1, below the 3:1 minimum."
     },
     {
       "fg": "crimson",
-      "bg": "white",
+      "bg": "paper",
       "min": 4.5,
-      "reason": "Crimson text on white is 3.39:1 (UI use at 3:1 is allowed)."
+      "reason": "3.34:1, below the 4.5:1 minimum."
     },
     {
-      "fg": "copper",
-      "bg": "white",
+      "fg": "subtleYellow",
+      "bg": "paper",
       "min": 3,
-      "reason": "2.05:1: fails the 3:1 non-text minimum on light backgrounds."
+      "reason": "1.49:1, below the 3:1 minimum."
     },
     {
       "fg": "green",
-      "bg": "white",
+      "bg": "paper",
       "min": 3,
-      "reason": "2.42:1: fails the 3:1 non-text minimum on light backgrounds."
+      "reason": "2.39:1, below the 3:1 minimum."
     },
     {
-      "fg": "deepBlue",
-      "bg": "obsidian",
-      "min": 3,
-      "reason": "2.87:1 on obsidian: invisible as text or UI in dark mode."
-    },
-    {
-      "fg": "deepBlue",
-      "bg": "midnight",
+      "fg": "paper",
+      "bg": "teal",
       "min": 4.5,
-      "reason": "3.10:1 on midnight: UI use only, never text."
+      "reason": "2.20:1, below the 4.5:1 minimum."
     },
     {
-      "fg": "deepBlue",
-      "bg": "grey",
-      "min": 3,
-      "reason": "2.67:1 on the grey background."
-    },
-    {
-      "fg": "white",
-      "bg": "cyan",
+      "fg": "paper",
+      "bg": "lightBlue",
       "min": 4.5,
-      "reason": "White text on cyan fill is 3.15:1. Use obsidian."
+      "reason": "2.48:1, below the 4.5:1 minimum."
     },
     {
-      "fg": "white",
-      "bg": "vividCerulean",
-      "min": 4.5,
-      "reason": "White text on cerulean fill is 2.72:1. Use obsidian."
-    },
-    {
-      "fg": "white",
+      "fg": "paper",
       "bg": "crimson",
       "min": 4.5,
-      "reason": "White text on crimson fill is 3.39:1. Use obsidian."
+      "reason": "3.34:1, below the 4.5:1 minimum."
     },
     {
-      "fg": "white",
-      "bg": "copper",
+      "fg": "paper",
+      "bg": "subtleYellow",
       "min": 4.5,
-      "reason": "White text on copper fill is 2.05:1. Use obsidian."
+      "reason": "1.49:1, below the 4.5:1 minimum."
     },
     {
-      "fg": "white",
+      "fg": "paper",
       "bg": "green",
       "min": 4.5,
-      "reason": "White text on green fill is 2.42:1. Use obsidian."
+      "reason": "2.39:1, below the 4.5:1 minimum."
     }
   ]
 }

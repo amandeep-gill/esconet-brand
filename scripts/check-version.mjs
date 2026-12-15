@@ -34,8 +34,8 @@ if (!cur) throw new Error(`package.json version "${pkg.version}" is not MAJOR.VI
 const cff = /^version:\s*(\S+)/m.exec(readFileSync(join(root, 'CITATION.cff'), 'utf8'))?.[1];
 if (cff !== pkg.version) problems.push(`CITATION.cff version ${cff} must equal package.json ${pkg.version}`);
 
-const curPdf = join(root, 'brand/kit', `HexaData-Brand-Kit-v${cur[0]}.${cur[1]}.pdf`);
-if (!existsSync(curPdf)) problems.push(`brand/kit/HexaData-Brand-Kit-v${cur[0]}.${cur[1]}.pdf is missing (run npm run build:pdf)`);
+const curPdf = join(root, 'brand/kit', `Esconet-Brand-Kit-v${cur[0]}.${cur[1]}.pdf`);
+if (!existsSync(curPdf)) problems.push(`brand/kit/Esconet-Brand-Kit-v${cur[0]}.${cur[1]}.pdf is missing (run npm run build:pdf)`);
 
 let tags = [];
 try {
@@ -56,7 +56,7 @@ if (!prevTag) {
   if (prev[0] === cur[0]) {
     let before;
     try {
-      before = await keywords(git('show', `${prevTag}:brand/kit/HexaData-Brand-Kit-v${prev[0]}.${prev[1]}.pdf`));
+      before = await keywords(git('show', `${prevTag}:brand/kit/Esconet-Brand-Kit-v${prev[0]}.${prev[1]}.pdf`));
     } catch (e) {
       problems.push(`cannot read the Brand Kit PDF of ${prevTag}: ${e.message.split('\n')[0]}`);
     }

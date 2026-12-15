@@ -8,14 +8,14 @@ Every public export, read from the source. Usage is shown in the [README](../REA
 
 | Tag | Class |
 | --- | --- |
-| `<hexa-tagline>` | `HexaTaglineElement` |
-| `<hexa-logo>` | `HexaLogoElement` |
-| `<hexa-theme-toggle>` | `HexaThemeToggleElement` |
-| `<hexa-tooltip>` | `HexaTooltipElement` |
+| `<esconet-tagline>` | `EsconetTaglineElement` |
+| `<esconet-logo>` | `EsconetLogoElement` |
+| `<esconet-theme-toggle>` | `EsconetThemeToggleElement` |
+| `<esconet-tooltip>` | `EsconetTooltipElement` |
 
-The theme toggle element fires a `hexa-theme-change` event when the theme changes.
+The theme toggle element fires a `esconet-theme-change` event when the theme changes.
 
-## `@hexadata/brand`
+## `@esconet/brand`
 
 | Export | Kind | Notes |
 | --- | --- | --- |
@@ -31,14 +31,14 @@ The theme toggle element fires a `hexa-theme-change` event when the theme change
 | `DEFAULT_MANIFEST` | constant |  |
 | `DEFAULT_PALETTE` | constant |  |
 | `DEFAULT_TAGLINES` | constant |  |
+| `EsconetManifestSchema` | constant | Strict check of an already-resolved manifest (useful for consumers and tests). |
+| `EsconetManifest` | interface | Resolved, fully-populated manifest: what consumers read. |
 | `FALLBACK_COLORS` | constant | Brand Kit v1.0: pure black/white are acceptable ONLY where the defined shades are technically unusable (print, email, forced-colors) or as a fallback. |
 | `FONTS` | constant |  |
 | `FORBIDDEN_PAIRS` | constant | Palette pairs that must never be used (for the stated purpose). |
-| `FOUNDATIONS` | constant | Foundation scales as final CSS values (approved 2026-11-15; see docs/FOUNDATIONS-PROPOSAL.md). |
+| `FOUNDATIONS` | constant | Foundation scales as final CSS values (provisional; see docs/FOUNDATIONS-PROPOSAL.md). |
 | `FontRole` | type |  |
 | `ForbiddenPair` | interface |  |
-| `HexaManifestSchema` | constant | Strict check of an already-resolved manifest (useful for consumers and tests). |
-| `HexaManifest` | interface | Resolved, fully-populated manifest: what consumers read. |
 | `ICON_SIZES` | constant |  |
 | `IconSize` | type |  |
 | `LOGO_VARIANTS` | constant |  |
@@ -92,7 +92,7 @@ The theme toggle element fires a `hexa-theme-change` event when the theme change
 | `wcagGrade` | function | Grade a ratio for normal text (AAA 7, AA 4.5) or large text / UI (AA 3). |
 | `webCryptoEd25519Verifier` | constant | Default verifier: WebCrypto Ed25519 (Node 20+, Chrome 137+, Safari 17+, Firefox 129+). |
 
-## `@hexadata/brand/react`
+## `@esconet/brand/react`
 
 | Export | Kind | Notes |
 | --- | --- | --- |
@@ -112,15 +112,15 @@ The theme toggle element fires a `hexa-theme-change` event when the theme change
 | `Card` | function |  |
 | `Cluster` | function |  |
 | `Container` | function |  |
+| `EsconetIssue` | type |  |
+| `EsconetLogoProps` | interface |  |
+| `EsconetLogo` | function | Renders the on-light and on-dark artwork and lets CSS pick one (no JavaScript, no hydration mismatch). |
+| `EsconetManifest` | interface | Resolved, fully-populated manifest: what consumers read. |
+| `EsconetProviderProps` | interface |  |
+| `EsconetProvider` | function | Client component. |
+| `EsconetTaglineProps` | interface |  |
+| `EsconetTagline` | function | Renders a brand tagline as plain text (React-escaped). |
 | `Grid` | function |  |
-| `HexaIssue` | type |  |
-| `HexaLogoProps` | interface |  |
-| `HexaLogo` | function | Renders the on-light and on-dark artwork and lets CSS pick one (no JavaScript, no hydration mismatch). |
-| `HexaManifest` | interface | Resolved, fully-populated manifest: what consumers read. |
-| `HexaProviderProps` | interface |  |
-| `HexaProvider` | function | Client component. |
-| `HexaTaglineProps` | interface |  |
-| `HexaTagline` | function | Renders a brand tagline as plain text (React-escaped). |
 | `LogoSize` | type |  |
 | `PaletteKey` | type |  |
 | `RemoteManifestOptions` | interface |  |
@@ -130,32 +130,32 @@ The theme toggle element fires a `hexa-theme-change` event when the theme change
 | `TextField` | function | Label + input + help + error, wired for assistive tech. |
 | `ThemeToggle` | function | Switches &lt;html data-theme> between light and dark. |
 | `TrustedKey` | interface | Optional runtime brand updates. |
-| `useHexaBrand` | function | Returns the active manifest. |
+| `useEsconetBrand` | function | Returns the active manifest. |
 
-## `@hexadata/brand/native`
+## `@esconet/brand/native`
 
 | Export | Kind | Notes |
 | --- | --- | --- |
-| `HexaNativeIssue` | type |  |
-| `HexaNativeProviderProps` | interface |  |
-| `HexaNativeProvider` | function |  |
-| `HexaNativeTheme` | interface |  |
+| `EsconetNativeIssue` | type |  |
+| `EsconetNativeProviderProps` | interface |  |
+| `EsconetNativeProvider` | function |  |
+| `EsconetNativeTheme` | interface |  |
 | `NATIVE_FONTS` | constant | PostScript-style family names. |
 | `resolveNativeTheme` | function | Pure helper (also usable outside React): resolve the theme for a manifest + colour scheme. |
 | `toNumber` | function | '1.5rem' -> 24, '9999px' -> 9999, '120ms' -> 120, '0' -> 0. |
-| `useHexaNativeManifest` | function |  |
-| `useHexaNativeTheme` | function | Hook: `const theme = useHexaNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light')`. |
+| `useEsconetNativeManifest` | function |  |
+| `useEsconetNativeTheme` | function | Hook: `const theme = useEsconetNativeTheme(useColorScheme() === 'dark' ? 'dark' : 'light')`. |
 
-## `@hexadata/brand/elements`
+## `@esconet/brand/elements`
 
 | Export | Kind | Notes |
 | --- | --- | --- |
-| `HexaLiveOptions` | interface |  |
-| `HexaLogoElement` | class | &lt;hexa-logo form="horizontal\|centered\|icon" tone="primary\|mono" on="auto\|light\|dark" size="sm\|md\|lg\|xl" base="..." alt="HexaData"> Same markup as the React &lt;HexaLogo>; the stylesheet shows the artwork for the active theme. |
-| `HexaTaglineElement` | class | &lt;hexa-tagline variant="primary\|secondary"> renders the brand tagline as plain text. |
-| `HexaThemeToggleElement` | class | &lt;hexa-theme-toggle label="Dark mode" appearance="text\|icon"> switches &lt;html data-theme> between light and dark. |
-| `HexaTooltipElement` | class | &lt;hexa-tooltip text="…"> wraps one focusable child. |
-| `defineHexaElements` | function | Idempotent and safe on the server (does nothing without a DOM). |
+| `EsconetLiveOptions` | interface |  |
+| `EsconetLogoElement` | class | &lt;esconet-logo form="horizontal\|centered\|icon" tone="primary\|mono" on="auto\|light\|dark" size="sm\|md\|lg\|xl" base="..." alt="Esconet"> Same markup as the React &lt;EsconetLogo>; the stylesheet shows the artwork for the active theme. |
+| `EsconetTaglineElement` | class | &lt;esconet-tagline variant="primary\|secondary"> renders the brand tagline as plain text. |
+| `EsconetThemeToggleElement` | class | &lt;esconet-theme-toggle label="Dark mode" appearance="text\|icon"> switches &lt;html data-theme> between light and dark. |
+| `EsconetTooltipElement` | class | &lt;esconet-tooltip text="…"> wraps one focusable child. |
+| `defineEsconetElements` | function | Idempotent and safe on the server (does nothing without a DOM). |
 | `getBrand` | constant |  |
 | `onBrandChange` | function |  |
-| `startHexaLive` | function | Fetches the signed brand manifest (if any is configured), applies its colours as CSS variables and refreshes the elements. |
+| `startEsconetLive` | function | Fetches the signed brand manifest (if any is configured), applies its colours as CSS variables and refreshes the elements. |

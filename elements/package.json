@@ -1,5 +1,5 @@
 {
-  "name": "@hexadata/brand/elements",
+  "name": "@esconet/brand/elements",
   "private": true,
   "main": "../dist/elements/index.cjs",
   "module": "../dist/elements/index.js",

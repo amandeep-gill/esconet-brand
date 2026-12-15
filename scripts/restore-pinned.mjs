@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const out = resolve(root, opt('--out', 'site-out'));
-const ARCHIVE = /^hexadata-brand-channel-v(\d+\.\d+\.\d+)\.zip$/;
+const ARCHIVE = /^esconet-brand-channel-v(\d+\.\d+\.\d+)\.zip$/;
 const run = (cmd, argv) => execFileSync(cmd, argv, { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
 
 // Windows has no unzip, but its own tar reads zip files.
@@ -24,11 +24,11 @@ const extract = (zip, dest) =>
 
 let zips = opt('--zips') && resolve(opt('--zips'));
 if (!zips) {
-  zips = mkdtempSync(join(tmpdir(), 'hexa-pinned-'));
+  zips = mkdtempSync(join(tmpdir(), 'esconet-pinned-'));
   const releases = JSON.parse(run('gh', ['release', 'list', '--limit', '200', '--json', 'tagName,isDraft,isPrerelease']));
   for (const { tagName, isDraft, isPrerelease } of releases) {
     if (isDraft || isPrerelease || !/^v\d+\.\d+\.\d+$/.test(tagName)) continue;
-    run('gh', ['release', 'download', tagName, '--pattern', `hexadata-brand-channel-${tagName}.zip`, '--dir', zips]);
+    run('gh', ['release', 'download', tagName, '--pattern', `esconet-brand-channel-${tagName}.zip`, '--dir', zips]);
   }
 }
 

@@ -1,10 +1,10 @@
-# AGENTS.md: HexaData Brand (maintainer guide for humans and AI agents)
+# AGENTS.md: Esconet Brand (maintainer guide for humans and AI agents)
 
 This file is canonical. `CLAUDE.md` imports it. Machine guardrails back every rule here (`.claude/hooks/guard.mjs`, `.claude/settings.json`, tests, CI), but read the rules anyway.
 
 ## What this repo is
 
-The single source of truth for the HexaData brand. Everything visual (colours, type, logos, taglines, foundations) lives in `brand/`; everything else is **generated** from it or hand-written glue that consumes it. Every HexaData app, site, document and platform imports the outputs, so one change in `brand/` reaches all of them.
+The single source of truth for the Esconet brand. Everything visual (colours, type, logos, taglines, foundations) lives in `brand/`; everything else is **generated** from it or hand-written glue that consumes it. Every Esconet app, site, document and platform imports the outputs, so one change in `brand/` reaches all of them.
 
 ## Repo map
 
@@ -27,14 +27,14 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 ## Hard rules (never break)
 
-1. **Never invent, infer or "improve" a brand value** (colour, font, tagline, logo, spacing). Source order: `brand/` > `brand/kit/HexaData-Brand-Kit-v1.0.pdf` > nothing. If a value is not there, stop and ask a human. Foundations, component rules and logo rules were approved by the owner on 2026-11-15; anything new that Brand Kit v1.0 and `docs/FOUNDATIONS-PROPOSAL.md` do not cover is NOT approved: propose it, do not ship it as official.
+1. **Never invent, infer or "improve" a brand value** (colour, font, tagline, logo, spacing). Source order: `brand/` > `brand/kit/Esconet-Brand-Kit-v1.0.pdf` > nothing. If a value is not there, stop and ask a human. Foundations (spacing, radius, shadow, motion, type scale), status colours, dark-mode surfaces, component rules and the logo rules are PROVISIONAL until the Esconet owner approves them (`docs/FOUNDATIONS-PROPOSAL.md`); anything new that Brand Kit v1.0, the Esconet brand deck and that document do not cover is NOT approved: propose it, do not ship it as official.
 2. **Never hand-edit a file whose first lines say `GENERATED FILE`.** Edit `brand/` (or the emitter), then `npm run generate`. The guard hook blocks it.
 3. **Never rename or remove a public name** (CSS variable, class, export, element tag, hosted path, manifest key, logo id) without a major version bump. `test/contract/public-api.json` only grows within a major.
-4. **Never touch signing keys** (`*.jwk`, `*.pem`, `*.key`, `~/.hexadata-brand-secrets`): never read, print, paste, commit or regenerate them. `brand/keys.json` holds PUBLIC keys only and changes only with the brand owner. The channel is signed in CI by the owner's `HEXA_SIGNING_JWK` secret.
+4. **Never touch signing keys** (`*.jwk`, `*.pem`, `*.key`, `~/.esconet-brand-secrets`): never read, print, paste, commit or regenerate them. `brand/keys.json` holds PUBLIC keys only and changes only with the brand owner. The channel is signed in CI by the owner's `ESC_SIGNING_JWK` secret.
 5. **Two-key rule:** a brand value changes only if `brand/` AND `test/golden/brand.golden.json` change together (`UPDATE_GOLDEN=1 npm test`, then review the diff). Same for the contract snapshot (`UPDATE_CONTRACT=1`).
-6. Never add a runtime dependency, network call, browser storage, inline `style=`/`<script>`, `eval`, or third-party URL to shipped code. The package has **zero runtime dependencies**; the only URL allowed is the brand origin. The one documented exception is the website's `site/assets/theme.js`: it keeps the visitor's theme in a single tab-scoped `sessionStorage` key (`hd-theme`), written only after they press the toggle. The package itself never stores anything.
+6. Never add a runtime dependency, network call, browser storage, inline `style=`/`<script>`, `eval`, or third-party URL to shipped code. The package has **zero runtime dependencies**; the only URL allowed is the brand origin. The one documented exception is the website's `site/assets/theme.js`: it keeps the visitor's theme in a single tab-scoped `sessionStorage` key (`esc-theme`), written only after they press the toggle. The package itself never stores anything.
 7. Pure `#000000` / `#FFFFFF` are never tokens (only documented fallbacks).
-8. **Licensing split:** software is Apache-2.0; the HexaData Brand Assets (names, logos, taglines, Brand Kit, brand pack) are NOT open (`BRAND-LICENSE.md`). Never relicense, never place brand assets outside `brand/logo/` and `brand/kit/`, never call them open or free, never edit `LICENSE`, `BRAND-LICENSE.md` or `NOTICE` without the owner.
+8. **Licensing split:** software is Apache-2.0; the Esconet Brand Assets (names, logos, taglines, Brand Kit, brand pack) are NOT open (`BRAND-LICENSE.md`). Never relicense, never place brand assets outside `brand/logo/` and `brand/kit/`, never call them open or free, never edit `LICENSE`, `BRAND-LICENSE.md` or `NOTICE` without the owner.
 9. **Outward-facing actions need the owner's explicit go-ahead in that session:** `git push`, tags, releases, npm/PyPI publish, GitHub settings or secrets, Pages changes, Figma file changes. Never force-push. Never use a personal email in commits: use the GitHub noreply identity already configured.
 10. Contrast is a build gate: never loosen a contrast pair, never add an allowed pair that is below its minimum, never use a forbidden pair.
 
@@ -44,7 +44,7 @@ The single source of truth for the HexaData brand. Everything visual (colours, t
 
 **Claude Design System (artifact).** After ANY change that touches brand values, logos, fonts, components or the site catalogue: `npm run build && npm run build:logos && node scripts/build-claude-ds.mjs`, publish `claude-ds-out/project` to the artifact in `claude-design-system/STATE.json`, `npm run claude-ds:record`, commit. CI runs `claude-ds:check`. Changed logos also need re-upload (see `claude-design-system/README.md`).
 
-**Replace a logo.** Owner supplies the file -> overwrite the file in `brand/logo/source/` keeping the id -> `npm run logo:measure` -> review `logo.json` diff -> `npm run build:logos` -> build:pdf, Figma re-sync -> checks. Vector masters (v2.1) follow the same path; ids never change.
+**Replace a logo.** Owner supplies the file -> overwrite the file in `brand/logo/source/` keeping the id -> `npm run logo:measure` -> review `logo.json` diff -> `npm run build:logos` -> build:pdf, Figma re-sync -> checks. Vector masters (a later visual update) follow the same path; ids never change.
 
 **Replace a font.** Same with `brand/fonts/ttf/` + `npm run font:measure`; check the licence (SIL OFL) and that PostScript names still match `NATIVE_FONTS`.
 
@@ -90,7 +90,7 @@ Check these by hand a few times a year: the Flutter version and commit and the G
 - Generated and tool-written JSON (`test/contract`, `test/golden`, `figma/sync-payload.json`) is Prettier-ignored on purpose.
 - Text files must hash identically on Windows and Linux (CRLF!): hash normalised content only; fonts/icons/PDFs/PNGs are `binary` in `.gitattributes`.
 - A CSP host source with a path must match exactly: use the bare origin in `connect-src`.
-- `HexaProvider`/`<hexa-*>` fetch the signed manifest by default once keys exist: tests that assert "zero requests" must opt out (`live={false}`, `data-hd-live="off"`).
+- `EsconetProvider`/`<esconet-*>` fetch the signed manifest by default once keys exist: tests that assert "zero requests" must opt out (`live={false}`, `data-esc-live="off"`).
 
 ## Definition of done
 

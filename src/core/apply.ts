@@ -1,5 +1,5 @@
 import { hexToChannels } from './contrast.js';
-import type { HexaManifest } from './schema.js';
+import type { EsconetManifest } from './schema.js';
 import { PALETTE_KEYS, cssVarName } from './tokens.js';
 
 /** Minimal structural type so this works with any element-like (and in tests without a DOM). */
@@ -16,7 +16,7 @@ export interface StyleTarget {
  * inline `style=""` attributes and <style>/<script> injection are not used anywhere.
  * Only palette keys already validated as #RRGGBB reach this function.
  */
-export function applyManifestToElement(target: StyleTarget, manifest: HexaManifest): void {
+export function applyManifestToElement(target: StyleTarget, manifest: EsconetManifest): void {
   for (const key of PALETTE_KEYS) {
     const hex = manifest.tokens.palette[key];
     target.style.setProperty(cssVarName(key), hex);

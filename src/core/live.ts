@@ -1,6 +1,6 @@
 import { applyManifestToElement, clearManifestFromElement, type StyleTarget } from './apply.js';
 import { fetchSignedManifest, type RemoteFailure, type RemoteManifestOptions, type RemoteResult } from './remote.js';
-import type { HexaManifest, ManifestWarning } from './schema.js';
+import type { EsconetManifest, ManifestWarning } from './schema.js';
 import { DEFAULT_MANIFEST_URL, TRUSTED_KEYS } from './trust.js';
 
 /**
@@ -31,7 +31,7 @@ export function resolveRemote(
 export interface LiveHooks {
   /** Element that receives the CSS variables (browser only). */
   readonly target?: StyleTarget | undefined;
-  readonly onManifest?: (manifest: HexaManifest) => void;
+  readonly onManifest?: (manifest: EsconetManifest) => void;
   readonly onIssue?: (issue: LiveIssue) => void;
 }
 

@@ -20,42 +20,45 @@ test('core: ESM and CJS builds expose the same API', async () => {
     'contrastRatio',
     'DEFAULT_PALETTE',
     'DEFAULT_MANIFEST',
-    'HexaManifestSchema',
+    'EsconetManifestSchema',
     'applyManifestToElement',
   ])
     assert.ok(k in esm, k);
-  assert.equal(esm.DEFAULT_PALETTE.obsidian, '#121E36');
+  assert.equal(esm.DEFAULT_PALETTE.charcoal, '#111827');
   assert.equal(cjs.parseManifest({}).ok, false);
 });
 
 test('react: "use client" is the first statement in both formats; SSR works from dist', async () => {
   for (const f of ['react/index.js', 'react/index.cjs']) assert.match(readFileSync(dist(f), 'utf8'), /^\s*"use client";/);
-  const { HexaTagline, HexaProvider } = await import(dist('react/index.js'));
+  const { EsconetTagline, EsconetProvider } = await import(dist('react/index.js'));
   const { renderToString } = await import('react-dom/server');
   const { createElement } = await import('react');
-  assert.equal(renderToString(createElement(HexaProvider, null, createElement(HexaTagline))), '<p>Supercomputing, On-demand.</p>');
+  assert.equal(
+    renderToString(createElement(EsconetProvider, null, createElement(EsconetTagline))),
+    '<p>Expertise That Speaks Through Technology.</p>',
+  );
   const cjs = require(distPath('react/index.cjs'));
-  assert.equal(typeof cjs.HexaProvider, 'function');
+  assert.equal(typeof cjs.EsconetProvider, 'function');
 });
 
 test('native: loads in both formats without importing react-native', async () => {
   const esm = await import(dist('native/index.js'));
   const cjs = require(distPath('native/index.cjs'));
   assert.equal(typeof esm.resolveNativeTheme, 'function');
-  assert.equal(typeof cjs.useHexaNativeTheme, 'function');
+  assert.equal(typeof cjs.useEsconetNativeTheme, 'function');
   assert.ok(!/from ["']react-native/.test(readFileSync(dist('native/index.js'), 'utf8')));
 });
 
 test('tailwind preset loads via require and exposes a theme', () => {
   const preset = require(distPath('tailwind/preset.cjs'));
-  assert.ok(preset.theme.colors.hd.cyan.includes('<alpha-value>'));
+  assert.ok(preset.theme.colors.esc.teal.includes('<alpha-value>'));
   assert.equal(typeof preset.createPreset, 'function');
 });
 
 test('CSS artefacts exist and contain no URLs', () => {
-  for (const f of ['css/hexadata.css', 'tailwind/theme.css']) {
+  for (const f of ['css/esconet.css', 'tailwind/theme.css']) {
     const text = readFileSync(dist(f), 'utf8');
-    assert.ok(text.includes('--hd-cyan'));
+    assert.ok(text.includes('--esc-teal'));
     assert.ok(!/https?:\/\//.test(text), f);
   }
 });
@@ -80,7 +83,7 @@ test('manifest-tool: keygen -> sign -> verify round trip; refuses to sign unsafe
   const { mkdtempSync, writeFileSync, statSync: st } = await import('node:fs');
   const { tmpdir } = await import('node:os');
   const tool = fileURLToPath(new URL('../scripts/manifest-tool.mjs', import.meta.url));
-  const dir = mkdtempSync(join(tmpdir(), 'hexa-tool-'));
+  const dir = mkdtempSync(join(tmpdir(), 'esconet-tool-'));
   const keyFile = join(dir, 'k.jwk');
   const kg = spawnSync(process.execPath, [tool, 'keygen', 'k1', keyFile], { encoding: 'utf8' });
   assert.equal(kg.status, 0, kg.stderr);
@@ -93,7 +96,7 @@ test('manifest-tool: keygen -> sign -> verify round trip; refuses to sign unsafe
     revision: 3,
     issuedAt: '2026-11-14T00:00:00Z',
     expiresAt: new Date(Date.now() + 30 * 86_400_000).toISOString().replace(/\.\d+Z$/, 'Z'),
-    tokens: { palette: { cyan: '#009AB4' }, taglines: { primary: 'Signed.' } },
+    tokens: { palette: { teal: '#009AB4' }, taglines: { primary: 'Signed.' } },
   };
   writeFileSync(join(dir, 'm.json'), JSON.stringify(good));
   const envelope = execFileSync(process.execPath, [tool, 'sign', join(dir, 'm.json'), keyFile, 'k1'], { encoding: 'utf8' });
@@ -109,9 +112,9 @@ test('manifest-tool: keygen -> sign -> verify round trip; refuses to sign unsafe
 
   // refuses: contrast regression, and warnings (unknown key / bad colour)
   for (const bad of [
-    { ...good, tokens: { palette: { copper: '#3A2A00' } } },
+    { ...good, tokens: { palette: { subtleYellow: '#3A2A00' } } },
     { ...good, tokens: { palette: { teal: '#112233' } } },
-    { ...good, tokens: { palette: { cyan: '#FFF' } } },
+    { ...good, tokens: { palette: { teal: '#FFF' } } },
     { ...good, expiresAt: undefined },
   ]) {
     writeFileSync(join(dir, 'bad.json'), JSON.stringify(bad));

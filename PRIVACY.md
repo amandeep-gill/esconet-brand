@@ -2,27 +2,27 @@
 
 **Engineering statement, not legal advice.** Have your DPO/counsel review before relying on it externally.
 
-Privacy questions and requests: marketing@hexadata.in.
+Privacy questions and requests: esconet.marketing12@gmail.com.
 
 <!-- legal-verified: 2026-12-06 -->
 
 ## Summary
 
-`@hexadata/brand` is a presentation library. It **collects and stores no personal data itself** and contains no analytics, telemetry, tracking, cookies or fingerprinting. By default it requests the signed brand manifest (and logo images) from the brand origin, which exposes the visitor's IP address to whoever serves it; see below for how to turn that off.
+`@esconet/brand` is a presentation library. It **collects and stores no personal data itself** and contains no analytics, telemetry, tracking, cookies or fingerprinting. By default it requests the signed brand manifest (and logo images) from the brand origin, which exposes the visitor's IP address to whoever serves it; see below for how to turn that off.
 
 ## Data flows
 
-| Surface                     | Default                                                                                                                                                                                                                                   | When enabled                                      |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Network requests at runtime | **One `GET` of the brand's signed manifest** from the brand origin, only when trusted keys are embedded; no manifest request with `live={false}` / `data-hd-live="off"`. Logo images also load from the brand origin unless `base` is set | With `remote`: one `GET` to the URL the app chose |
-| Fonts                       | Self-hosted, served from the app's own origin; **no Google Fonts**                                                                                                                                                                        | n/a                                               |
-| Browser/device storage      | **None** (no localStorage, sessionStorage, IndexedDB, cookies, Cache API, AsyncStorage)                                                                                                                                                   | **None**                                          |
-| Install time                | No lifecycle scripts (`preinstall`/`install`/`postinstall`); **zero runtime dependencies**                                                                                                                                                | n/a                                               |
-| Build/CI                    | No telemetry                                                                                                                                                                                                                              | n/a                                               |
+| Surface                     | Default                                                                                                                                                                                                                                    | When enabled                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Network requests at runtime | **One `GET` of the brand's signed manifest** from the brand origin, only when trusted keys are embedded; no manifest request with `live={false}` / `data-esc-live="off"`. Logo images also load from the brand origin unless `base` is set | With `remote`: one `GET` to the URL the app chose |
+| Fonts                       | Self-hosted, served from the app's own origin; **no Google Fonts**                                                                                                                                                                         | n/a                                               |
+| Browser/device storage      | **None** (no localStorage, sessionStorage, IndexedDB, cookies, Cache API, AsyncStorage)                                                                                                                                                    | **None**                                          |
+| Install time                | No lifecycle scripts (`preinstall`/`install`/`postinstall`); **zero runtime dependencies**                                                                                                                                                 | n/a                                               |
+| Build/CI                    | No telemetry                                                                                                                                                                                                                               | n/a                                               |
 
-The brand **website** (not the package) keeps one key, `hd-theme`, in tab-scoped `sessionStorage`, written only after a visitor presses the theme toggle and cleared when the tab closes. It never leaves the browser and is strictly necessary for the choice the visitor made, so it needs no consent banner (ePrivacy Art. 5(3) exemption).
+The brand **website** (not the package) keeps one key, `esc-theme`, in tab-scoped `sessionStorage`, written only after a visitor presses the theme toggle and cleared when the tab closes. It never leaves the browser and is strictly necessary for the choice the visitor made, so it needs no consent banner (ePrivacy Art. 5(3) exemption).
 
-The website and the hosted channel run on GitHub Pages. GitHub logs visitors' IP addresses for security purposes; HexaData does not receive or control those logs.
+The website and the hosted channel run on GitHub Pages. GitHub logs visitors' IP addresses for security purposes; Esconet does not receive or control those logs.
 
 Each row is enforced by tests/CI (`test/e2e/run.mjs`, `scripts/verify-package.mjs`, ESLint `no-restricted-*`, `test/react.test.tsx`).
 
@@ -35,7 +35,7 @@ To keep exposure to zero third parties:
 1. **Host the manifest on your own domain** (same legal entity as the app). Avoid third-party CDNs unless covered by a DPA and a valid transfer mechanism.
 2. Disable or minimise access logs for the manifest path, or pseudonymise IPs and set a short retention.
 3. Cache aggressively (`Cache-Control: public, max-age=300, stale-while-revalidate=86400`) so visitors rarely hit the origin.
-4. For EU/UK/India audiences where exposure to the brand origin is not acceptable, set `live={false}` (or `data-hd-live="off"`) and self-host the logo files (`base` prop): brand updates then arrive with each package release, with zero runtime requests. The same applies to logo images, which are fetched from the brand origin unless `base` points elsewhere.
+4. For EU/UK/India audiences where exposure to the brand origin is not acceptable, set `live={false}` (or `data-esc-live="off"`) and self-host the logo files (`base` prop): brand updates then arrive with each package release, with zero runtime requests. The same applies to logo images, which are fetched from the brand origin unless `base` points elsewhere.
 
 Legal basis, notice and records of processing for this request are the **app operator's** responsibility (see `docs/COMPLIANCE.md`).
 

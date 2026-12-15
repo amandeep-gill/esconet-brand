@@ -9,9 +9,8 @@ export const SUBSETS = {
 
 /** Brand fonts: family name, fontsource slug, and the weight range the Brand Kit uses (400-700). */
 export const BRAND_FONTS = [
-  { key: 'display', family: 'Space Grotesk', slug: 'space-grotesk', weights: '400 700', fallbackBase: 'arial' },
-  { key: 'body', family: 'Inter Tight', slug: 'inter-tight', weights: '400 700', fallbackBase: 'arial' },
-  { key: 'mono', family: 'JetBrains Mono', slug: 'jetbrains-mono', weights: '400 700', fallbackBase: 'courierNew' },
+  { key: 'display', family: 'Manrope', slug: 'manrope', weights: '400 700', fallbackBase: 'arial' },
+  { key: 'body', family: 'Inter', slug: 'inter', weights: '400 700', fallbackBase: 'arial' },
 ];
 
 /** System faces whose metrics are standardised across OSes (Arial = Liberation Sans = Arimo; Courier New = Liberation Mono = Cousine). */

@@ -1,5 +1,5 @@
 // Builds the static website into site-out/ (deployable to GitHub Pages as-is).
-//   node site/build.mjs [--base /hexadata-brand/] [--out site-out] [--channel channel-out]
+//   node site/build.mjs [--base /esconet-brand/] [--out site-out] [--channel channel-out]
 // Needs: npm run build && build:fonts && build:logos && build:channel. The site links the SAME /v2/ files it publishes,
 // so it dogfoods the evergreen channel. No framework, no third-party requests, no client-side rendering.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -34,7 +34,7 @@ const channel = resolve(root, opt('--channel', 'channel-out'));
 if (!existsSync(join(channel, 'v2'))) throw new Error('site: channel-out/v2 is missing. Run: npm run build:channel');
 
 const kitMinor = data.kit;
-const pdfName = `HexaData-Brand-Kit-v${kitMinor}.pdf`;
+const pdfName = `Esconet-Brand-Kit-v${kitMinor}.pdf`;
 const hasPdf = existsSync(join(root, 'brand/kit', pdfName));
 const ctx = { data, base, pdf: hasPdf };
 
@@ -84,14 +84,14 @@ write('print/index.html', String(printKit(ctx, printCaptured)).replace('<head>',
 // Assets: handwritten CSS + one generated class per token (so no inline styles are ever needed).
 const T = data.foundations;
 const gen = [
-  ...data.paletteKeys.map((k) => `.sw-${k} { background: var(--hd-${data.kebab(k)}); }`),
+  ...data.paletteKeys.map((k) => `.sw-${k} { background: var(--esc-${data.kebab(k)}); }`),
   ...Object.keys(T.space)
     .filter((k) => k !== '0')
-    .map((k) => `.site-bar--${k} { inline-size: var(--hd-space-${k}); }`),
-  ...Object.keys(T.radius).map((k) => `.site-tile--r-${k} { border-radius: var(--hd-radius-${k}); }`),
-  ...Object.keys(T.shadow).map((k) => `.site-tile--s-${k} { box-shadow: var(--hd-shadow-${k}); }`),
-  ...Object.keys(T.fontSize).map((k) => `.site-size--${k} { font-size: var(--hd-font-size-${k}); }`),
-  '.site-swatch__chip--on-dark .site-swatch__hint { background: var(--hd-bg); }',
+    .map((k) => `.site-bar--${k} { inline-size: var(--esc-space-${k}); }`),
+  ...Object.keys(T.radius).map((k) => `.site-tile--r-${k} { border-radius: var(--esc-radius-${k}); }`),
+  ...Object.keys(T.shadow).map((k) => `.site-tile--s-${k} { box-shadow: var(--esc-shadow-${k}); }`),
+  ...Object.keys(T.fontSize).map((k) => `.site-size--${k} { font-size: var(--esc-font-size-${k}); }`),
+  '.site-swatch__chip--on-dark .site-swatch__hint { background: var(--esc-bg); }',
 ].join('\n');
 write(
   'site.css',
@@ -103,13 +103,13 @@ write(
   'site.webmanifest',
   `${JSON.stringify(
     {
-      name: 'HexaData Brand',
+      name: 'Esconet Brand',
       lang: 'en-IN',
-      short_name: 'HexaData',
+      short_name: 'Esconet',
       start_url: base,
       display: 'browser',
-      theme_color: data.palette.obsidian,
-      background_color: data.palette.white,
+      theme_color: data.palette.charcoal,
+      background_color: data.palette.paper,
       icons: [
         { src: `${base}v2/logo/icon-192.png`, sizes: '192x192', type: 'image/png' },
         { src: `${base}v2/logo/icon-512.png`, sizes: '512x512', type: 'image/png' },
@@ -129,12 +129,12 @@ write('.nojekyll', '');
 const expires = new Date(Date.now() + 365 * 86_400_000).toISOString().replace(/\.\d+Z$/, 'Z');
 write(
   '.well-known/security.txt',
-  `Contact: https://github.com/HexaData-Esconet-Technologies/hexadata-brand/security/advisories/new
-Contact: mailto:marketing@hexadata.in
+  `Contact: https://github.com/Esconet-Technologies/esconet-brand/security/advisories/new
+Contact: mailto:esconet.marketing12@gmail.com
 Expires: ${expires}
 Preferred-Languages: en
 Canonical: ${data.origin}/.well-known/security.txt
-Policy: https://github.com/HexaData-Esconet-Technologies/hexadata-brand/blob/main/SECURITY.md
+Policy: https://github.com/Esconet-Technologies/esconet-brand/blob/main/SECURITY.md
 `,
 );
 

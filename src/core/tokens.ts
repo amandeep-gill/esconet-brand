@@ -1,28 +1,27 @@
 /* GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). */
 
-export const BRAND_SOURCE = "HexaData Brand Kit v1.0";
-export const BRAND_REVISION = 2;
-export const BRAND_ISSUED_AT = "2026-11-16T00:00:00Z";
+export const BRAND_SOURCE = "Esconet Brand Guidelines (deck, 2026-12)";
+export const BRAND_REVISION = 1;
+export const BRAND_ISSUED_AT = "2026-12-14T00:00:00Z";
 
-export const PALETTE_KEYS = ['cyan', 'deepBlue', 'obsidian', 'vividCerulean', 'midnight', 'grey', 'white', 'crimson', 'copper', 'green'] as const;
+export const PALETTE_KEYS = ['charcoal', 'esconetBlue', 'lightBlue', 'teal', 'subtleYellow', 'lightGrey', 'paper', 'crimson', 'green'] as const;
 export type PaletteKey = (typeof PALETTE_KEYS)[number];
 
 export const DEFAULT_PALETTE: Readonly<Record<PaletteKey, string>> = Object.freeze({
-  cyan: '#009BB6',
-  deepBlue: '#046AA7',
-  obsidian: '#121E36',
-  vividCerulean: '#01A3E5',
-  midnight: '#040F49',
-  grey: '#A3B1C6',
-  white: '#F8FAFC',
+  charcoal: '#111827',
+  esconetBlue: '#00529F',
+  lightBlue: '#00AAED',
+  teal: '#00BFA6',
+  subtleYellow: '#F9C730',
+  lightGrey: '#DDDADA',
+  paper: '#F8F8F8',
   crimson: '#FF3B30',
-  copper: '#F59E0B',
   green: '#10B981',
 });
 
 export const DEFAULT_TAGLINES = Object.freeze({
-  primary: "Supercomputing, On-demand.",
-  secondary: "Engineered in India. Built for the World.",
+  primary: "Expertise That Speaks Through Technology.",
+  secondary: "Precise in knowledge. Confident in communication. Credible in every claim.",
 });
 export type TaglineKey = keyof typeof DEFAULT_TAGLINES;
 
@@ -35,22 +34,22 @@ export const FALLBACK_COLORS = Object.freeze({ black: "#000000", white: "#FFFFFF
 
 export const FONTS = {
   display: {
-    family: "Space Grotesk",
-    role: "Title / Heading / Hero",
+    family: "Manrope",
+    role: "Titles, headings and key statements",
     weights: [400,500,600,700],
-    stack: ["\"Space Grotesk\"","\"Space Grotesk Fallback\"","\"Helvetica Neue\"","\"Arial\"","system-ui","sans-serif"],
+    stack: ["\"Manrope\"","\"Manrope Fallback\"","\"Helvetica Neue\"","\"Arial\"","system-ui","sans-serif"],
   },
   body: {
-    family: "Inter Tight",
-    role: "Subtitle / Body / Descriptions",
+    family: "Inter",
+    role: "Subtitles, paragraphs and body copy",
     weights: [400,500,600,700],
-    stack: ["\"Inter Tight\"","\"Inter Tight Fallback\"","system-ui","-apple-system","\"Segoe UI\"","\"Roboto\"","\"Helvetica Neue\"","\"Arial\"","\"Noto Sans Devanagari\"","\"Nirmala UI\"","\"Kohinoor Devanagari\"","sans-serif"],
+    stack: ["\"Inter\"","\"Inter Fallback\"","system-ui","-apple-system","\"Segoe UI\"","\"Roboto\"","\"Helvetica Neue\"","\"Arial\"","\"Noto Sans Devanagari\"","\"Nirmala UI\"","\"Kohinoor Devanagari\"","sans-serif"],
   },
   mono: {
-    family: "JetBrains Mono",
-    role: "Detailed Descriptions / Paragraphs",
+    family: "ui-monospace",
+    role: "Code and data (system monospace stack, no shipped font)",
     weights: [400,500,600,700],
-    stack: ["\"JetBrains Mono\"","\"JetBrains Mono Fallback\"","ui-monospace","\"SF Mono\"","\"Menlo\"","\"Cascadia Mono\"","\"Liberation Mono\"","\"Consolas\"","\"Courier New\"","monospace"],
+    stack: ["ui-monospace","\"ui-monospace Fallback\"","\"SF Mono\"","\"Menlo\"","\"Cascadia Mono\"","\"Liberation Mono\"","\"Consolas\"","\"Courier New\"","monospace"],
   },
 } as const;
 export type FontRole = keyof typeof FONTS;
@@ -59,42 +58,42 @@ export type SemanticRole = 'bg' | 'fg' | 'fgStrong' | 'fgMuted' | 'bgAlt' | 'fgO
 export type ThemeMode = 'light' | 'dark';
 export const SEMANTIC: Readonly<Record<ThemeMode, Readonly<Record<SemanticRole, PaletteKey>>>> = {
   light: {
-    bg: 'white',
-    fg: 'obsidian',
-    fgStrong: 'midnight',
-    fgMuted: 'obsidian',
-    bgAlt: 'white',
-    fgOnAlt: 'obsidian',
-    accent: 'deepBlue',
-    borderStrong: 'obsidian',
-    borderSubtle: 'grey',
-    accentFill: 'deepBlue',
-    onAccentFill: 'white',
-    accentFillHover: 'midnight',
-    indicator: 'cyan',
+    bg: 'paper',
+    fg: 'charcoal',
+    fgStrong: 'charcoal',
+    fgMuted: 'charcoal',
+    bgAlt: 'paper',
+    fgOnAlt: 'charcoal',
+    accent: 'esconetBlue',
+    borderStrong: 'charcoal',
+    borderSubtle: 'lightGrey',
+    accentFill: 'esconetBlue',
+    onAccentFill: 'paper',
+    accentFillHover: 'charcoal',
+    indicator: 'esconetBlue',
     danger: 'crimson',
-    warning: 'copper',
+    warning: 'subtleYellow',
     success: 'green',
-    onStatus: 'obsidian',
+    onStatus: 'charcoal',
   },
   dark: {
-    bg: 'obsidian',
-    fg: 'white',
-    fgStrong: 'white',
-    fgMuted: 'grey',
-    bgAlt: 'midnight',
-    fgOnAlt: 'white',
-    accent: 'vividCerulean',
-    borderStrong: 'grey',
-    borderSubtle: 'grey',
-    accentFill: 'vividCerulean',
-    onAccentFill: 'obsidian',
-    accentFillHover: 'cyan',
-    indicator: 'vividCerulean',
+    bg: 'charcoal',
+    fg: 'paper',
+    fgStrong: 'paper',
+    fgMuted: 'lightGrey',
+    bgAlt: 'charcoal',
+    fgOnAlt: 'paper',
+    accent: 'lightBlue',
+    borderStrong: 'lightGrey',
+    borderSubtle: 'lightGrey',
+    accentFill: 'lightBlue',
+    onAccentFill: 'charcoal',
+    accentFillHover: 'teal',
+    indicator: 'lightBlue',
     danger: 'crimson',
-    warning: 'copper',
+    warning: 'subtleYellow',
     success: 'green',
-    onStatus: 'obsidian',
+    onStatus: 'charcoal',
   },
 };
 
@@ -120,63 +119,42 @@ export interface SemanticPair {
 
 /** Palette pairs the brand permits, each with the minimum ratio it must keep. */
 export const ALLOWED_PAIRS: readonly ColorPair[] = [
-  { fg: 'obsidian', bg: 'white', min: 4.5, use: "Primary text, light mode" },
-  { fg: 'midnight', bg: 'white', min: 4.5, use: "Alternative dark text, light mode" },
-  { fg: 'obsidian', bg: 'grey', min: 4.5, use: "Text on secondary light background" },
-  { fg: 'midnight', bg: 'grey', min: 4.5, use: "Alternative text on secondary light background" },
-  { fg: 'white', bg: 'obsidian', min: 4.5, use: "Primary text, dark mode" },
-  { fg: 'white', bg: 'midnight', min: 4.5, use: "Text on secondary dark background" },
-  { fg: 'grey', bg: 'obsidian', min: 4.5, use: "Alternative light text / muted text, dark mode" },
-  { fg: 'grey', bg: 'midnight', min: 4.5, use: "Alternative light text on secondary dark background" },
-  { fg: 'obsidian', bg: 'cyan', min: 4.5, use: "Text on cyan fill (CTA)" },
-  { fg: 'obsidian', bg: 'vividCerulean', min: 4.5, use: "Text on cerulean fill (CTA)" },
-  { fg: 'obsidian', bg: 'crimson', min: 4.5, use: "Text on crimson fill (error/destructive)" },
-  { fg: 'obsidian', bg: 'copper', min: 4.5, use: "Text on copper fill (warning)" },
-  { fg: 'obsidian', bg: 'green', min: 4.5, use: "Text on green fill (success)" },
-  { fg: 'midnight', bg: 'cyan', min: 4.5, use: "Alternative text on cyan fill" },
-  { fg: 'midnight', bg: 'vividCerulean', min: 4.5, use: "Alternative text on cerulean fill" },
-  { fg: 'midnight', bg: 'crimson', min: 4.5, use: "Alternative text on crimson fill" },
-  { fg: 'midnight', bg: 'copper', min: 4.5, use: "Alternative text on copper fill" },
-  { fg: 'midnight', bg: 'green', min: 4.5, use: "Alternative text on green fill" },
-  { fg: 'white', bg: 'deepBlue', min: 4.5, use: "Text on deep-blue fill (CTA)" },
-  { fg: 'deepBlue', bg: 'white', min: 4.5, use: "Links / accent text, light mode" },
-  { fg: 'cyan', bg: 'obsidian', min: 4.5, use: "Accent text, dark mode" },
-  { fg: 'cyan', bg: 'midnight', min: 4.5, use: "Accent text, dark mode (secondary)" },
-  { fg: 'vividCerulean', bg: 'obsidian', min: 4.5, use: "Accent text, dark mode" },
-  { fg: 'vividCerulean', bg: 'midnight', min: 4.5, use: "Accent text, dark mode (secondary)" },
-  { fg: 'crimson', bg: 'obsidian', min: 4.5, use: "Error text, dark mode" },
-  { fg: 'crimson', bg: 'midnight', min: 4.5, use: "Error text, dark mode (secondary)" },
-  { fg: 'copper', bg: 'obsidian', min: 4.5, use: "Warning text, dark mode" },
-  { fg: 'copper', bg: 'midnight', min: 4.5, use: "Warning text, dark mode (secondary)" },
-  { fg: 'green', bg: 'obsidian', min: 4.5, use: "Success text, dark mode" },
-  { fg: 'green', bg: 'midnight', min: 4.5, use: "Success text, dark mode (secondary)" },
-  { fg: 'cyan', bg: 'white', min: 3, use: "Non-text UI (icons, borders), light mode" },
-  { fg: 'deepBlue', bg: 'white', min: 3, use: "Non-text UI, light mode" },
-  { fg: 'crimson', bg: 'white', min: 3, use: "Non-text UI (error outline), light mode" },
-  { fg: 'grey', bg: 'obsidian', min: 3, use: "Non-text UI (borders), dark mode" },
-  { fg: 'grey', bg: 'midnight', min: 3, use: "Non-text UI (borders), dark mode" },
-  { fg: 'deepBlue', bg: 'midnight', min: 3, use: "Non-text UI on secondary dark background" },
+  { fg: 'charcoal', bg: 'paper', min: 4.5, use: "Primary text, light mode" },
+  { fg: 'charcoal', bg: 'lightGrey', min: 4.5, use: "Text on secondary light background" },
+  { fg: 'paper', bg: 'charcoal', min: 4.5, use: "Primary text, dark mode" },
+  { fg: 'lightGrey', bg: 'charcoal', min: 4.5, use: "Alternative light text / muted text, dark mode" },
+  { fg: 'charcoal', bg: 'teal', min: 4.5, use: "Text on teal fill (CTA)" },
+  { fg: 'charcoal', bg: 'lightBlue', min: 4.5, use: "Text on light-blue fill (CTA)" },
+  { fg: 'charcoal', bg: 'crimson', min: 4.5, use: "Text on crimson fill (error/destructive)" },
+  { fg: 'charcoal', bg: 'subtleYellow', min: 4.5, use: "Text on subtleYellow fill (warning)" },
+  { fg: 'charcoal', bg: 'green', min: 4.5, use: "Text on green fill (success)" },
+  { fg: 'paper', bg: 'esconetBlue', min: 4.5, use: "Text on Esconet Blue fill (CTA)" },
+  { fg: 'esconetBlue', bg: 'paper', min: 4.5, use: "Links / accent text, light mode" },
+  { fg: 'teal', bg: 'charcoal', min: 4.5, use: "Accent text, dark mode" },
+  { fg: 'lightBlue', bg: 'charcoal', min: 4.5, use: "Accent text, dark mode" },
+  { fg: 'crimson', bg: 'charcoal', min: 4.5, use: "Error text, dark mode" },
+  { fg: 'subtleYellow', bg: 'charcoal', min: 4.5, use: "Warning text, dark mode" },
+  { fg: 'green', bg: 'charcoal', min: 4.5, use: "Success text, dark mode" },
+  { fg: 'esconetBlue', bg: 'paper', min: 3, use: "Non-text UI, light mode" },
+  { fg: 'crimson', bg: 'paper', min: 3, use: "Non-text UI (error outline), light mode" },
+  { fg: 'lightGrey', bg: 'charcoal', min: 3, use: "Non-text UI (borders), dark mode" },
 ];
 
 /** Palette pairs that must never be used (for the stated purpose). */
 export const FORBIDDEN_PAIRS: readonly ForbiddenPair[] = [
-  { fg: 'grey', bg: 'white', min: 4.5, reason: "Grey text on white is 2.08:1. No single grey can serve both white and obsidian at 4.5:1 (ceiling 3.98:1)." },
-  { fg: 'white', bg: 'grey', min: 4.5, reason: "White text on the grey background is 2.08:1." },
-  { fg: 'obsidian', bg: 'midnight', min: 3, reason: "1.08:1. Separate dark surfaces with a grey border, never by colour alone." },
-  { fg: 'midnight', bg: 'obsidian', min: 3, reason: "1.08:1. Separate dark surfaces with a grey border, never by colour alone." },
-  { fg: 'cyan', bg: 'white', min: 4.5, reason: "Cyan text on white is 3.15:1 (UI use at 3:1 is allowed)." },
-  { fg: 'vividCerulean', bg: 'white', min: 3, reason: "2.72:1: fails even the 3:1 non-text minimum on light backgrounds." },
-  { fg: 'crimson', bg: 'white', min: 4.5, reason: "Crimson text on white is 3.39:1 (UI use at 3:1 is allowed)." },
-  { fg: 'copper', bg: 'white', min: 3, reason: "2.05:1: fails the 3:1 non-text minimum on light backgrounds." },
-  { fg: 'green', bg: 'white', min: 3, reason: "2.42:1: fails the 3:1 non-text minimum on light backgrounds." },
-  { fg: 'deepBlue', bg: 'obsidian', min: 3, reason: "2.87:1 on obsidian: invisible as text or UI in dark mode." },
-  { fg: 'deepBlue', bg: 'midnight', min: 4.5, reason: "3.10:1 on midnight: UI use only, never text." },
-  { fg: 'deepBlue', bg: 'grey', min: 3, reason: "2.67:1 on the grey background." },
-  { fg: 'white', bg: 'cyan', min: 4.5, reason: "White text on cyan fill is 3.15:1. Use obsidian." },
-  { fg: 'white', bg: 'vividCerulean', min: 4.5, reason: "White text on cerulean fill is 2.72:1. Use obsidian." },
-  { fg: 'white', bg: 'crimson', min: 4.5, reason: "White text on crimson fill is 3.39:1. Use obsidian." },
-  { fg: 'white', bg: 'copper', min: 4.5, reason: "White text on copper fill is 2.05:1. Use obsidian." },
-  { fg: 'white', bg: 'green', min: 4.5, reason: "White text on green fill is 2.42:1. Use obsidian." },
+  { fg: 'teal', bg: 'paper', min: 3, reason: "2.20:1, below the 3:1 minimum." },
+  { fg: 'esconetBlue', bg: 'charcoal', min: 3, reason: "2.29:1, below the 3:1 minimum." },
+  { fg: 'lightGrey', bg: 'paper', min: 4.5, reason: "1.31:1, below the 4.5:1 minimum." },
+  { fg: 'paper', bg: 'lightGrey', min: 4.5, reason: "1.31:1, below the 4.5:1 minimum." },
+  { fg: 'lightBlue', bg: 'paper', min: 3, reason: "2.48:1, below the 3:1 minimum." },
+  { fg: 'crimson', bg: 'paper', min: 4.5, reason: "3.34:1, below the 4.5:1 minimum." },
+  { fg: 'subtleYellow', bg: 'paper', min: 3, reason: "1.49:1, below the 3:1 minimum." },
+  { fg: 'green', bg: 'paper', min: 3, reason: "2.39:1, below the 3:1 minimum." },
+  { fg: 'paper', bg: 'teal', min: 4.5, reason: "2.20:1, below the 4.5:1 minimum." },
+  { fg: 'paper', bg: 'lightBlue', min: 4.5, reason: "2.48:1, below the 4.5:1 minimum." },
+  { fg: 'paper', bg: 'crimson', min: 4.5, reason: "3.34:1, below the 4.5:1 minimum." },
+  { fg: 'paper', bg: 'subtleYellow', min: 4.5, reason: "1.49:1, below the 4.5:1 minimum." },
+  { fg: 'paper', bg: 'green', min: 4.5, reason: "2.39:1, below the 4.5:1 minimum." },
 ];
 
 /** Semantic role pairs that must hold in each theme mode. */
@@ -211,7 +189,7 @@ export const SEMANTIC_PAIRS: readonly SemanticPair[] = [
   { mode: 'dark', fg: 'indicator', bg: 'bg', min: 3 },
 ];
 
-/** Foundation scales as final CSS values (approved 2026-11-15; see docs/FOUNDATIONS-PROPOSAL.md). Shadows reference palette variables. */
+/** Foundation scales as final CSS values (provisional; see docs/FOUNDATIONS-PROPOSAL.md). Shadows reference palette variables. */
 export const FOUNDATIONS = {
   "space": {
     "0": "0",
@@ -238,9 +216,9 @@ export const FOUNDATIONS = {
     "full": "9999px"
   },
   "shadow": {
-    "1": "0 1px 2px 0 rgb(var(--hd-midnight-rgb) / 0.12)",
-    "2": "0 2px 6px 0 rgb(var(--hd-midnight-rgb) / 0.14), 0 1px 2px 0 rgb(var(--hd-midnight-rgb) / 0.1)",
-    "3": "0 8px 24px 0 rgb(var(--hd-midnight-rgb) / 0.18), 0 2px 6px 0 rgb(var(--hd-midnight-rgb) / 0.12)"
+    "1": "0 1px 2px 0 rgb(var(--esc-charcoal-rgb) / 0.12)",
+    "2": "0 2px 6px 0 rgb(var(--esc-charcoal-rgb) / 0.14), 0 1px 2px 0 rgb(var(--esc-charcoal-rgb) / 0.1)",
+    "3": "0 8px 24px 0 rgb(var(--esc-charcoal-rgb) / 0.18), 0 2px 6px 0 rgb(var(--esc-charcoal-rgb) / 0.12)"
   },
   "duration": {
     "instant": "0ms",
@@ -289,4 +267,4 @@ export const FOUNDATIONS = {
   }
 } as const;
 
-export const cssVarName = (key: string): string => `--hd-${key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`;
+export const cssVarName = (key: string): string => `--esc-${key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()}`;

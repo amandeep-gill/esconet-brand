@@ -2,10 +2,10 @@ import type { Ctx, Tokens } from '../types.ts';
 
 export function emit(t: Tokens, { write, HEADER, kebab, jsStack, paletteKeys }: Ctx): void {
   const roles = Object.keys(t.semantic.light);
-  const hdColors = [...paletteKeys, ...roles].map((n) => `    '${kebab(n)}': rgb('${kebab(n)}'),`).join('\n');
+  const escColors = [...paletteKeys, ...roles].map((n) => `    '${kebab(n)}': rgb('${kebab(n)}'),`).join('\n');
   const F = t.foundations;
   const vars = (prefix: string, g: Record<string, string>, rename: Record<string, string> = {}): string =>
-    JSON.stringify(Object.fromEntries(Object.keys(g).map((k) => [rename[k] ?? k, `var(--hd-${prefix}-${k})`])));
+    JSON.stringify(Object.fromEntries(Object.keys(g).map((k) => [rename[k] ?? k, `var(--esc-${prefix}-${k})`])));
   const foundationTheme = `{
   borderRadius: ${vars('radius', F.radius)},
   boxShadow: ${vars('shadow', F.shadow, { '1': 'sm', '2': 'md', '3': 'lg' })},
@@ -21,19 +21,19 @@ export function emit(t: Tokens, { write, HEADER, kebab, jsStack, paletteKeys }: 
     `'use strict';
 /* ${HEADER} */
 
-// \`rgb(var(--x-rgb) / <alpha-value>)\` keeps Tailwind opacity modifiers (bg-hd-cyan/50)
+// \`rgb(var(--x-rgb) / <alpha-value>)\` keeps Tailwind opacity modifiers (bg-esc-teal/50)
 // working while the values stay overridable through CSS variables.
-const rgb = (name) => \`rgb(var(--hd-\${name}-rgb) / <alpha-value>)\`;
+const rgb = (name) => \`rgb(var(--esc-\${name}-rgb) / <alpha-value>)\`;
 
 const brandColors = {
   transparent: 'transparent',
   current: 'currentColor',
   inherit: 'inherit',
-  black: rgb('obsidian'),
-  white: rgb('white'),
-  gray: { DEFAULT: rgb('grey') },
-  hd: {
-${hdColors}
+  black: rgb('charcoal'),
+  white: rgb('paper'),
+  gray: { DEFAULT: rgb('light-grey') },
+  esc: {
+${escColors}
   },
 };
 

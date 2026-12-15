@@ -5,7 +5,7 @@
       "$type": "shadow",
       "$value": [
         {
-          "color": "{color.midnight}",
+          "color": "{color.charcoal}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -25,8 +25,8 @@
         }
       ],
       "$extensions": {
-        "com.hexadata": {
-          "status": "approved",
+        "com.esconet": {
+          "status": "provisional",
           "alpha": [0.12]
         }
       }
@@ -35,7 +35,7 @@
       "$type": "shadow",
       "$value": [
         {
-          "color": "{color.midnight}",
+          "color": "{color.charcoal}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -54,7 +54,7 @@
           }
         },
         {
-          "color": "{color.midnight}",
+          "color": "{color.charcoal}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -74,8 +74,8 @@
         }
       ],
       "$extensions": {
-        "com.hexadata": {
-          "status": "approved",
+        "com.esconet": {
+          "status": "provisional",
           "alpha": [0.14, 0.1]
         }
       }
@@ -84,7 +84,7 @@
       "$type": "shadow",
       "$value": [
         {
-          "color": "{color.midnight}",
+          "color": "{color.charcoal}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -103,7 +103,7 @@
           }
         },
         {
-          "color": "{color.midnight}",
+          "color": "{color.charcoal}",
           "offsetX": {
             "value": 0,
             "unit": "px"
@@ -123,8 +123,8 @@
         }
       ],
       "$extensions": {
-        "com.hexadata": {
-          "status": "approved",
+        "com.esconet": {
+          "status": "provisional",
           "alpha": [0.18, 0.12]
         }
       }

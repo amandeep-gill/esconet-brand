@@ -42,7 +42,7 @@ for (const [name, entry] of Object.entries(entries)) {
   }
 }
 
-// Self-registering browser bundle for plain HTML (<script src="auto.js"></script>); no dependencies. Starts the signed live update unless data-hd-live="off".
+// Self-registering browser bundle for plain HTML (<script src="auto.js"></script>); no dependencies. Starts the signed live update unless data-esc-live="off".
 await build({
   entryPoints: [join(root, 'src/elements/auto.ts')],
   outfile: join(dist, 'elements/auto.js'),
@@ -76,13 +76,13 @@ copyCts(join(dist, 'types'), join(dist, 'types-cjs'));
 // Static assets.
 mkdirSync(join(dist, 'css'), { recursive: true });
 mkdirSync(join(dist, 'tailwind'), { recursive: true });
-cpSync(join(root, 'src/css/hexadata.css'), join(dist, 'css/hexadata.css'));
+cpSync(join(root, 'src/css/esconet.css'), join(dist, 'css/esconet.css'));
 cpSync(join(root, 'src/css/base.css'), join(dist, 'css/base.css'));
 cpSync(join(root, 'src/css/components.css'), join(dist, 'css/components.css'));
 // all.css: tokens + base + components in one file (no @import, so it works from any host without extra requests).
 writeFileSync(
   join(dist, 'css/all.css'),
-  ['hexadata.css', 'base.css', 'components.css'].map((f) => readFileSync(join(root, 'src/css', f), 'utf8')).join('\n'),
+  ['esconet.css', 'base.css', 'components.css'].map((f) => readFileSync(join(root, 'src/css', f), 'utf8')).join('\n'),
 );
 cpSync(join(root, 'src/tailwind/preset.cjs'), join(dist, 'tailwind/preset.cjs'));
 cpSync(join(root, 'src/tailwind/preset.d.cts'), join(dist, 'tailwind/preset.d.cts'));
@@ -92,7 +92,7 @@ cpSync(join(root, 'src/tailwind/theme.css'), join(dist, 'tailwind/theme.css'));
 const shim = (dir, main, module, types) =>
   writeFileSync(
     join(root, dir, 'package.json'),
-    JSON.stringify({ name: `@hexadata/brand/${dir}`, private: true, main, ...(module ? { module } : {}), types }, null, 2) + '\n',
+    JSON.stringify({ name: `@esconet/brand/${dir}`, private: true, main, ...(module ? { module } : {}), types }, null, 2) + '\n',
   );
 shim('react', '../dist/react/index.cjs', '../dist/react/index.js', '../dist/types/react/index.d.ts');
 shim('native', '../dist/native/index.cjs', '../dist/native/index.js', '../dist/types/native/index.d.ts');

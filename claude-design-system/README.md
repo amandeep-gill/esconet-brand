@@ -1,6 +1,6 @@
-# Claude Design System for HexaData
+# Claude Design System for Esconet
 
-The artifact <https://claude.ai/artifact/5WqsTjQNdX7cu2m1qZGpNA> ("HexaData Design System") lets Claude build anything on-brand: tokens (colour roles in light and dark, type, spacing, radius, shadow), the brand book (voice, rules, legal), the official logos and fonts, and live previews of every component.
+The artifact ("Esconet Design System", **not published yet**: the owner publishes it and records the link in `STATE.json`) lets Claude build anything on-brand: tokens (colour roles in light and dark, type, spacing, radius, shadow), the brand book (voice, rules, legal), the official logos and fonts, and live previews of every component.
 
 It is **generated from this repository** (`scripts/build-claude-ds.mjs` reads the built package) and never edited by hand.
 
