@@ -266,7 +266,7 @@ To use the hosted channel add `connect-src https://esconet-technologies.github.i
 npm run build
 npm run manifest -- keygen <new-kid> ./brand-signing.jwk     # prints {kid, publicKey}; add the public key to brand/keys.json, release
 ESC_SIGNING_JWK="$(cat brand-signing.jwk)" npm run build:channel -- --require-signed   # sign + assemble the channel
-npm run manifest -- verify channel-out/v2/manifest.json 2026-12 <public-key>
+npm run manifest -- verify channel-out/v2/manifest.json esc-2026-12 <public-key>
 ```
 
 The production key is a protected CI secret (environment `signing`) with an offline backup; never commit it. Rotation and compromise response: [SECURITY.md](SECURITY.md).

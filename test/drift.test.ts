@@ -26,7 +26,7 @@ const all = (re: RegExp, files: string[]): [string, string][] =>
   files.flatMap((f) => [...read(f).matchAll(re)].map((m): [string, string] => [f, m[1] ?? m[0]]));
 
 test('signing key ids used in command examples are trusted ones', () => {
-  const ids = all(/npm run manifest -- (?:keygen|verify \S+) (\d{4}-\d{2})\b/g, docs);
+  const ids = all(/npm run manifest -- (?:keygen|verify \S+) ((?:esc-)?\d{4}-\d{2})\b/g, docs);
   assert.ok(ids.length > 0);
   const trusted = new Set(TRUSTED_KEYS.map((k) => k.kid));
   assert.deepEqual(

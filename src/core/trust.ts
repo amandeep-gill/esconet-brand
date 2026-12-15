@@ -4,7 +4,7 @@ import type { TrustedKey } from './remote.js';
 
 /** Public keys the signed live-update manifest must verify against (brand/keys.json). Empty = live updates are off. */
 export const TRUSTED_KEYS: readonly TrustedKey[] = [
-  { kid: "2026-12", publicKey: "7btl8jETUr7UXuAfKFbM_h3wB1YL55JgCrsjCQk1-eo" },
+  { kid: "esc-2026-12", publicKey: "XqUvcMX3dhGPSlhl046jyeVKsOq-lm1oQV0t0UXPCNs" },
 ];
 
 /** The signed manifest published by the evergreen hosted channel. */
