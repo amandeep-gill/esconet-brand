@@ -129,12 +129,12 @@ write('.nojekyll', '');
 const expires = new Date(Date.now() + 365 * 86_400_000).toISOString().replace(/\.\d+Z$/, 'Z');
 write(
   '.well-known/security.txt',
-  `Contact: https://github.com/Esconet-Technologies/esconet-brand/security/advisories/new
+  `Contact: https://github.com/amandeep-gill/esconet-brand/security/advisories/new
 Contact: mailto:esconet.marketing12@gmail.com
 Expires: ${expires}
 Preferred-Languages: en
 Canonical: ${data.origin}/.well-known/security.txt
-Policy: https://github.com/Esconet-Technologies/esconet-brand/blob/main/SECURITY.md
+Policy: https://github.com/amandeep-gill/esconet-brand/blob/main/SECURITY.md
 `,
 );
 

@@ -19,8 +19,8 @@ matplotlib = ["matplotlib>=3.7"]
 plotly = ["plotly>=5.18"]
 
 [project.urls]
-Homepage = "https://esconet-technologies.github.io/esconet-brand"
-Source = "https://github.com/Esconet-Technologies/esconet-brand"
+Homepage = "https://amandeep-gill.github.io/esconet-brand"
+Source = "https://github.com/amandeep-gill/esconet-brand"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/esconet_brand"]

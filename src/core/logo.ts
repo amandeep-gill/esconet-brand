@@ -1,7 +1,7 @@
 /* GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). */
 
 /** Where the evergreen hosted channel lives. Apps may self-host instead and pass their own base. */
-export const BRAND_ORIGIN = "https://esconet-technologies.github.io/esconet-brand";
+export const BRAND_ORIGIN = "https://amandeep-gill.github.io/esconet-brand";
 export const BRAND_DESCRIPTOR = "enterprise technology solutions";
 export const DEFAULT_LOGO_BASE = `${BRAND_ORIGIN}/v2/logo/`;
 

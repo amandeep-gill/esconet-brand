@@ -163,7 +163,7 @@ put('tokens.json', JSON.stringify(tokens, null, 2));
 const logoRows = logoDoc.variants.map((v) => `| \`${v.id}\` | ${v.form} | ${v.tone} | ${v.background} |`).join('\n');
 put(
   'README.md',
-  `Use this system for ANYTHING that carries the Esconet brand: web pages, apps, slides, documents, e-mails, charts, social posts. It is generated from the official repository (https://github.com/Esconet-Technologies/esconet-brand, Brand Kit v${pkg.version.split('.').slice(0, 2).join('.')}, brand revision ${core.BRAND_REVISION}, package \`@esconet/brand\` ${pkg.version.split('.').slice(0, 2).join('.')}.x); the repository is the source of truth and always wins.
+  `Use this system for ANYTHING that carries the Esconet brand: web pages, apps, slides, documents, e-mails, charts, social posts. It is generated from the official repository (https://github.com/amandeep-gill/esconet-brand, Brand Kit v${pkg.version.split('.').slice(0, 2).join('.')}, brand revision ${core.BRAND_REVISION}, package \`@esconet/brand\` ${pkg.version.split('.').slice(0, 2).join('.')}.x); the repository is the source of truth and always wins.
 
 ## Content fundamentals
 
@@ -195,9 +195,9 @@ The brand defines no icon set. Use plain text labels, native browser controls an
 
 ## Using the brand in code
 
-- Web: \`npm install @esconet/brand\`, then \`@import '@esconet/brand/all.css'\` and \`@import '@esconet/brand/fonts.css'\`; components are \`.esc-*\` classes (\`esc-btn\`, \`esc-card\`, \`esc-alert\`...), React wrappers in \`@esconet/brand/react\`, web components \`<esconet-logo>\`, \`<esconet-tagline>\`. No build step: https://esconet-technologies.github.io/esconet-brand/v2/css/all.css and /v2/js/esconet.js.
-- Variables are \`--esc-<name>\` in the package (this system's compiled \`tokens.css\` uses the bare names). Tailwind v3/v4, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print outputs exist; see the website https://esconet-technologies.github.io/esconet-brand/stacks/.
-- Full reference website: https://esconet-technologies.github.io/esconet-brand/ and the Brand Kit PDF https://esconet-technologies.github.io/esconet-brand/downloads/.
+- Web: \`npm install @esconet/brand\`, then \`@import '@esconet/brand/all.css'\` and \`@import '@esconet/brand/fonts.css'\`; components are \`.esc-*\` classes (\`esc-btn\`, \`esc-card\`, \`esc-alert\`...), React wrappers in \`@esconet/brand/react\`, web components \`<esconet-logo>\`, \`<esconet-tagline>\`. No build step: https://amandeep-gill.github.io/esconet-brand/v2/css/all.css and /v2/js/esconet.js.
+- Variables are \`--esc-<name>\` in the package (this system's compiled \`tokens.css\` uses the bare names). Tailwind v3/v4, React Native, Flutter, SwiftUI, Android, Python, Office, e-mail and print outputs exist; see the website https://amandeep-gill.github.io/esconet-brand/stacks/.
+- Full reference website: https://amandeep-gill.github.io/esconet-brand/ and the Brand Kit PDF https://amandeep-gill.github.io/esconet-brand/downloads/.
 
 ## Legal: do not misuse the brand
 

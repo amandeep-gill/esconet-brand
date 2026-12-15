@@ -95,7 +95,7 @@ plotly = ["plotly>=5.18"]
 
 [project.urls]
 Homepage = ${JSON.stringify(t.origin)}
-Source = "https://github.com/Esconet-Technologies/esconet-brand"
+Source = "https://github.com/amandeep-gill/esconet-brand"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/esconet_brand"]
@@ -164,7 +164,7 @@ name: esconet_brand
 description: Esconet brand colours, typography and Material 3 themes for Flutter.
 version: ${t.version}
 homepage: ${t.origin}
-repository: https://github.com/Esconet-Technologies/esconet-brand
+repository: https://github.com/amandeep-gill/esconet-brand
 publish_to: none # flip once the pub.dev publisher is set up
 
 environment:

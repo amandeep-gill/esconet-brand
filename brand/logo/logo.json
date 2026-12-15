@@ -1,6 +1,6 @@
 {
   "$description": "Esconet logo masters. Three files are official Esconet artwork as supplied by the brand owner on 2026-12-14 (identical to the Esconet Brand Guid.pptx deck): horizontal-primary-on-light, horizontal-primary-on-dark and icon-on-light. The other five ids are marked PLACEHOLDER tiles until the official files arrive; replace the file keeping the id and run `npm run logo:measure`. RASTER ONLY (500 px wordmarks, 300 px icon); vector masters will follow. These files are Esconet trademarks: see BRAND-LICENSE.md.",
-  "notice": "Esconet and the Esconet logo are trademarks of Esconet Technologies Limited. All rights reserved. Use only as permitted by BRAND-LICENSE.md (https://github.com/Esconet-Technologies/esconet-brand).",
+  "notice": "Esconet and the Esconet logo are trademarks of Esconet Technologies Limited. All rights reserved. Use only as permitted by BRAND-LICENSE.md (https://github.com/amandeep-gill/esconet-brand).",
   "background": {
     "light": "Use on light surfaces (--esc-bg in light mode).",
     "dark": "Use on dark surfaces (--esc-bg in dark mode)."

@@ -194,12 +194,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Esconet-Technologies/esconet-brand.git"
+    "url": "git+https://github.com/amandeep-gill/esconet-brand.git"
   },
   "bugs": {
-    "url": "https://github.com/Esconet-Technologies/esconet-brand/issues"
+    "url": "https://github.com/amandeep-gill/esconet-brand/issues"
   },
-  "homepage": "https://esconet-technologies.github.io/esconet-brand/",
+  "homepage": "https://amandeep-gill.github.io/esconet-brand/",
   "keywords": [
     "design-system",
     "design-tokens",

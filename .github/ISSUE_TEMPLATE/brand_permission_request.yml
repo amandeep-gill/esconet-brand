@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The Esconet name, logos and taglines are trademarks of Esconet Technologies Limited. Read [BRAND-LICENSE.md](https://github.com/Esconet-Technologies/esconet-brand/blob/main/BRAND-LICENSE.md) first: co-branding, sponsor acknowledgements, logo gardens, educational or research use and plain-text references need **no** permission when done as described. This form is public: do not include confidential information (write to esconet.marketing12@gmail.com instead).
+        The Esconet name, logos and taglines are trademarks of Esconet Technologies Limited. Read [BRAND-LICENSE.md](https://github.com/amandeep-gill/esconet-brand/blob/main/BRAND-LICENSE.md) first: co-branding, sponsor acknowledgements, logo gardens, educational or research use and plain-text references need **no** permission when done as described. This form is public: do not include confidential information (write to esconet.marketing12@gmail.com instead).
   - type: input
     id: org
     attributes:

@@ -2,8 +2,8 @@
 name: esconet_brand
 description: Esconet brand colours, typography and Material 3 themes for Flutter.
 version: 1.0.0
-homepage: https://esconet-technologies.github.io/esconet-brand
-repository: https://github.com/Esconet-Technologies/esconet-brand
+homepage: https://amandeep-gill.github.io/esconet-brand
+repository: https://github.com/amandeep-gill/esconet-brand
 publish_to: none # flip once the pub.dev publisher is set up
 
 environment:

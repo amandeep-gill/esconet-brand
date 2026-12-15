@@ -1,17 +1,17 @@
 <!-- esc:begin hero -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://esconet-technologies.github.io/esconet-brand/v2/readme/hero-dark.svg">
-    <img src="https://esconet-technologies.github.io/esconet-brand/v2/readme/hero-light.svg" alt="Esconet enterprise technology solutions. Expertise That Speaks Through Technology. Precise in knowledge. Confident in communication. Credible in every claim." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://amandeep-gill.github.io/esconet-brand/v2/readme/hero-dark.svg">
+    <img src="https://amandeep-gill.github.io/esconet-brand/v2/readme/hero-light.svg" alt="Esconet enterprise technology solutions. Expertise That Speaks Through Technology. Precise in knowledge. Confident in communication. Credible in every claim." width="100%">
   </picture>
 </p>
 <!-- esc:end hero -->
 
 <p align="center">
-  <a href="https://esconet-technologies.github.io/esconet-brand/"><b>Website</b></a> &nbsp;·&nbsp;
-  <a href="https://esconet-technologies.github.io/esconet-brand/downloads/">Brand Kit PDF</a> &nbsp;·&nbsp;
-  <a href="https://esconet-technologies.github.io/esconet-brand/stacks/">Stacks</a> &nbsp;·&nbsp;
-  <a href="https://esconet-technologies.github.io/esconet-brand/components/">Components</a> &nbsp;·&nbsp;
+  <a href="https://amandeep-gill.github.io/esconet-brand/"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="https://amandeep-gill.github.io/esconet-brand/downloads/">Brand Kit PDF</a> &nbsp;·&nbsp;
+  <a href="https://amandeep-gill.github.io/esconet-brand/stacks/">Stacks</a> &nbsp;·&nbsp;
+  <a href="https://amandeep-gill.github.io/esconet-brand/components/">Components</a> &nbsp;·&nbsp;
   <a href="docs/README.md">Docs</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
   <a href="SECURITY.md">Security</a> &nbsp;·&nbsp;
@@ -19,9 +19,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Esconet-Technologies/esconet-brand/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Esconet-Technologies/esconet-brand/ci.yml?branch=main&label=CI&labelColor=121E36&color=046AA7&style=flat-square"></a>
-  <a href="https://github.com/Esconet-Technologies/esconet-brand/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/Esconet-Technologies/esconet-brand/pages.yml?branch=main&label=Pages&labelColor=121E36&color=046AA7&style=flat-square"></a>
-  <a href="https://github.com/Esconet-Technologies/esconet-brand/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Esconet-Technologies/esconet-brand?label=release&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/amandeep-gill/esconet-brand/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/amandeep-gill/esconet-brand/ci.yml?branch=main&label=CI&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/amandeep-gill/esconet-brand/actions/workflows/pages.yml"><img alt="Pages" src="https://img.shields.io/github/actions/workflow/status/amandeep-gill/esconet-brand/pages.yml?branch=main&label=Pages&labelColor=121E36&color=046AA7&style=flat-square"></a>
+  <a href="https://github.com/amandeep-gill/esconet-brand/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/amandeep-gill/esconet-brand?label=release&labelColor=121E36&color=046AA7&style=flat-square"></a>
   <a href="LICENSE"><img alt="Software: Apache-2.0" src="https://img.shields.io/badge/software-Apache--2.0-046AA7?labelColor=121E36&style=flat-square"></a>
   <a href="BRAND-LICENSE.md"><img alt="Brand assets: all rights reserved" src="https://img.shields.io/badge/brand%20assets-all%20rights%20reserved-046AA7?labelColor=121E36&style=flat-square"></a>
   <a href="ACCESSIBILITY.md"><img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG-2.2%20AA-046AA7?labelColor=121E36&style=flat-square"></a>
@@ -31,7 +31,7 @@
 
 <!-- esc:begin palette -->
 <p align="center">
-  <img src="https://esconet-technologies.github.io/esconet-brand/v2/readme/palette.svg" alt="The Esconet palette: charcoal #111827, esconetBlue #00529F, lightBlue #00AAED, teal #00BFA6, subtleYellow #F9C730, lightGrey #DDDADA, paper #F8F8F8, crimson #FF3B30, green #10B981" width="100%">
+  <img src="https://amandeep-gill.github.io/esconet-brand/v2/readme/palette.svg" alt="The Esconet palette: charcoal #111827, esconetBlue #00529F, lightBlue #00AAED, teal #00BFA6, subtleYellow #F9C730, lightGrey #DDDADA, paper #F8F8F8, crimson #FF3B30, green #10B981" width="100%">
 </p>
 <!-- esc:end palette -->
 
@@ -42,7 +42,7 @@
   <b>One source, generated everywhere, updated everywhere.</b>
 </p>
 
-> **Status:** <!-- esc:begin status -->v1.0.0 is released ([release notes](https://github.com/Esconet-Technologies/esconet-brand/releases/tag/v1.0.0)).<!-- esc:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** <!-- esc:begin status -->v1.0.0 is released ([release notes](https://github.com/amandeep-gill/esconet-brand/releases/tag/v1.0.0)).<!-- esc:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -77,7 +77,7 @@
 
 ```bash
 npm install @esconet/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/Esconet-Technologies/esconet-brand/releases/download/v1.0.0/esconet-brand-1.0.0.tgz   # current release
+npm install https://github.com/amandeep-gill/esconet-brand/releases/download/v1.0.0/esconet-brand-1.0.0.tgz   # current release
 ```
 
 <!-- esc:end install -->
@@ -148,7 +148,7 @@ import { EsconetLogo } from '@esconet/brand/react';
 ```
 
 ```html
-<script src="https://esconet-technologies.github.io/esconet-brand/v2/js/esconet.js"></script>
+<script src="https://amandeep-gill.github.io/esconet-brand/v2/js/esconet.js"></script>
 <esconet-logo form="horizontal"></esconet-logo>
 ```
 
@@ -209,9 +209,9 @@ Change the logo, a colour or a tagline in this repository and every app updates 
 ```
 
 ```html
-<script src="https://esconet-technologies.github.io/esconet-brand/v2/js/esconet.js"></script>
+<script src="https://amandeep-gill.github.io/esconet-brand/v2/js/esconet.js"></script>
 <!-- live: on -->
-<script src="https://esconet-technologies.github.io/esconet-brand/v2/js/esconet.js" data-esc-live="off"></script>
+<script src="https://amandeep-gill.github.io/esconet-brand/v2/js/esconet.js" data-esc-live="off"></script>
 <!-- live: off -->
 ```
 
@@ -225,7 +225,7 @@ Your own manifest instead of the brand channel: `<EsconetProvider remote={{ url,
 
 ```html
 <script
-  src="https://esconet-technologies.github.io/esconet-brand/1.0.0/js/esconet.js"
+  src="https://amandeep-gill.github.io/esconet-brand/1.0.0/js/esconet.js"
   integrity="sha384-…the value of js/esconet.js in /1.0.0/integrity.json"
   crossorigin="anonymous"
 ></script>
@@ -258,7 +258,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://esconet-technologies.github.io; img-src 'self' https://esconet-technologies.github.io/esconet-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- esc:begin csp -->(`https://esconet-technologies.github.io/esconet-brand/1.0.0/`)<!-- esc:end csp -->, never to the whole origin.
+To use the hosted channel add `connect-src https://amandeep-gill.github.io; img-src 'self' https://amandeep-gill.github.io/esconet-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- esc:begin csp -->(`https://amandeep-gill.github.io/esconet-brand/1.0.0/`)<!-- esc:end csp -->, never to the whole origin.
 
 ### Operating keys and manifests
 

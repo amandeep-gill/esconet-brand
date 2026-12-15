@@ -5,8 +5,8 @@ abstract: 'The official Esconet brand system: logo, colour, type, foundations an
 type: software
 authors:
   - name: Esconet (Esconet Technologies Limited)
-repository-code: https://github.com/Esconet-Technologies/esconet-brand
-url: https://esconet-technologies.github.io/esconet-brand/
+repository-code: https://github.com/amandeep-gill/esconet-brand
+url: https://amandeep-gill.github.io/esconet-brand/
 license: Apache-2.0
 version: 1.0.0
 date-released: 2026-12-15

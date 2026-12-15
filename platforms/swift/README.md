@@ -1,6 +1,6 @@
 # EsconetBrand (Swift / SwiftUI)
 
-Add the package by URL (`https://github.com/Esconet-Technologies/esconet-brand`, product `EsconetBrand`), then:
+Add the package by URL (`https://github.com/amandeep-gill/esconet-brand`, product `EsconetBrand`), then:
 
 ```swift
 import EsconetBrand

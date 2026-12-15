@@ -20,7 +20,7 @@ Versions are MAJOR.VISUAL.CHORE: the first number is the major version of the sy
 Node 22 or newer to develop (the published package runs on Node 20+).
 
 ```bash
-git clone https://github.com/Esconet-Technologies/esconet-brand.git
+git clone https://github.com/amandeep-gill/esconet-brand.git
 cd esconet-brand
 npm ci --ignore-scripts
 npm run generate && npm test

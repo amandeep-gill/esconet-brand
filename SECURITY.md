@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Report privately through GitHub: <https://github.com/Esconet-Technologies/esconet-brand/security/advisories/new> (private vulnerability reporting), with details and reproduction steps. Please do not open public issues for vulnerabilities.
+Report privately through GitHub: <https://github.com/amandeep-gill/esconet-brand/security/advisories/new> (private vulnerability reporting), with details and reproduction steps. Please do not open public issues for vulnerabilities.
 Target response: acknowledgement within 3 business days; fix or mitigation plan within 14 days for high severity. Coordinated disclosure; credit given if you wish.
 The website publishes `security.txt` (RFC 9116) at `/.well-known/security.txt` under its project path, not at the domain root. If you host the manifest on your own domain, publish one there.
 
@@ -11,7 +11,7 @@ The website publishes `security.txt` (RFC 9116) at `/.well-known/security.txt` u
 Every release asset carries a build provenance attestation:
 
 ```bash
-gh attestation verify <file> --repo Esconet-Technologies/esconet-brand
+gh attestation verify <file> --repo amandeep-gill/esconet-brand
 ```
 
 ## Supported versions
