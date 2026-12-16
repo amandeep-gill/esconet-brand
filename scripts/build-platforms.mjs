@@ -1,0 +1,64 @@
+// Stages every non-web platform package into dist/platforms/<name>/ with the official fonts and logos copied in
+// (binaries are never committed twice). Needs: npm run build:logos. Output is what release archives/wheels are built from.
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { toAse } from './lib/ase.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(root, 'dist/platforms');
+if (!existsSync(join(root, 'dist/logo'))) throw new Error('build-platforms: dist/logo is missing. Run: npm run build:logos');
+rmSync(out, { recursive: true, force: true });
+
+const fonts = JSON.parse(readFileSync(join(root, 'brand/fonts/fonts.json'), 'utf8')).files;
+const logos = readdirSync(join(root, 'dist/logo')).filter((f) => /\.(png|ico)$/.test(f) || f === 'NOTICE.txt');
+const copy = (from, to) => cpSync(join(root, from), join(out, to), { recursive: true });
+const put = (list, fromDir, toDir, rename = (f) => f) => {
+  mkdirSync(join(out, toDir), { recursive: true });
+  for (const f of list) cpSync(join(root, fromDir, f), join(out, toDir, rename(f)));
+};
+const ttf = fonts.map((f) => f.file.replace('ttf/', ''));
+const androidFont = (f) =>
+  f
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace('-', '_')
+    .toLowerCase();
+const androidLogo = (f) => `esc_logo_${f.replace(/-/g, '_')}`;
+
+for (const p of ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print']) copy(`platforms/${p}`, p);
+for (const dir of [
+  'python/src/esconet_brand/assets/fonts',
+  'flutter/assets/fonts',
+  'swift/Sources/EsconetBrand/Resources',
+  'office/fonts',
+]) {
+  put(ttf, 'brand/fonts/ttf', dir);
+}
+for (const dir of ['python/src/esconet_brand/assets/logo', 'flutter/assets/logo', 'swift/Sources/EsconetBrand/Resources']) {
+  put(logos, 'dist/logo', dir);
+}
+put(ttf, 'brand/fonts/ttf', 'android/esconet-brand/src/main/res/font', androidFont);
+put(
+  logos.filter((f) => f.endsWith('.png')),
+  'dist/logo',
+  'android/esconet-brand/src/main/res/drawable-nodpi',
+  androidLogo,
+);
+const bundles = ['python', 'flutter', 'swift', 'android', 'office', 'email', 'print', 'adobe'];
+for (const p of bundles) cpSync(join(root, 'LICENSE'), join(out, p, 'LICENSE'));
+for (const p of bundles) cpSync(join(root, 'BRAND-LICENSE.md'), join(out, p, 'BRAND-LICENSE.md'));
+// The fonts are SIL OFL: every package that carries them carries their licence texts and the NOTICE too.
+for (const p of bundles) cpSync(join(root, 'NOTICE'), join(out, p, 'NOTICE'));
+for (const dir of [
+  'python/src/esconet_brand/assets/licenses',
+  'flutter/licenses',
+  'swift/Sources/EsconetBrand/Resources/licenses',
+  'android/esconet-brand/src/main/assets/licenses',
+  'office/fonts/licenses',
+]) {
+  copy('brand/fonts/licenses', dir);
+}
+copy('platforms/adobe', 'adobe');
+const adobe = JSON.parse(readFileSync(join(root, 'adobe/sync-payload.json'), 'utf8'));
+writeFileSync(join(out, 'adobe/Esconet.ase'), toAse('Esconet', adobe.colors));
+console.log(`build-platforms: ok -> ${out}`);

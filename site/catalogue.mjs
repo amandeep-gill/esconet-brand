@@ -1,0 +1,177 @@
+// One source for every component example: rendered live on the Components page AND shown as copyable code,
+// so the documentation can never drift from the markup. Strings are authored here (trusted); they are never user input.
+export const CATALOGUE = [
+  {
+    id: 'button',
+    name: 'Button',
+    description: 'Primary, secondary, ghost and danger, in three sizes. Targets are at least 44 px (32 px for small).',
+    a11y: 'Use a real <button> for actions and <a> for navigation. Hover moves to the accent colours, never to grey. Focus ring is always visible.',
+    html: `<div class="esc-cluster">
+  <button class="esc-btn">Get started</button>
+  <button class="esc-btn esc-btn--secondary">Secondary</button>
+  <button class="esc-btn esc-btn--ghost">Ghost</button>
+  <button class="esc-btn esc-btn--danger">Delete</button>
+  <button class="esc-btn" disabled>Disabled</button>
+</div>
+<div class="esc-cluster">
+  <button class="esc-btn esc-btn--sm">Small</button>
+  <button class="esc-btn">Medium</button>
+  <button class="esc-btn esc-btn--lg">Large</button>
+</div>`,
+    react: `<Button>Get started</Button>
+<Button variant="secondary" size="sm">Secondary</Button>
+<ButtonLink href="/docs" variant="ghost">Docs</ButtonLink>`,
+  },
+  {
+    id: 'fields',
+    name: 'Form fields',
+    description: 'Label, input, help and error text wired together. Errors use a bar plus the message, never colour alone.',
+    a11y: 'Connect help and error text with aria-describedby and set aria-invalid. The React TextField does this for you.',
+    html: `<div class="esc-stack">
+  <div class="esc-field">
+    <label class="esc-label" for="f-email">Work email</label>
+    <input class="esc-input" id="f-email" type="email" placeholder="you@example.com" aria-describedby="f-email-help">
+    <p class="esc-help" id="f-email-help">We only use it to reply to you.</p>
+  </div>
+  <div class="esc-field">
+    <label class="esc-label" for="f-name">Name</label>
+    <input class="esc-input" id="f-name" aria-invalid="true" aria-describedby="f-name-err">
+    <p class="esc-error" id="f-name-err">Enter your name.</p>
+  </div>
+  <label class="esc-choice"><input class="esc-check" type="checkbox"> Send me product updates</label>
+  <label class="esc-choice"><input class="esc-switch" type="checkbox" role="switch"> Dark mode</label>
+</div>`,
+    react: `<TextField label="Work email" help="We only use it to reply to you." type="email" />
+<TextField label="Name" error="Enter your name." />`,
+  },
+  {
+    id: 'card',
+    name: 'Card',
+    description: 'A surface with a subtle hairline border. The alternate card uses the secondary surface.',
+    a11y: 'Separate dark surfaces with the grey border, never by colour alone. Links inside the alternate card switch to the strong text colour automatically.',
+    html: `<div class="esc-grid">
+  <div class="esc-card"><h3>Custom servers</h3><p>Engineered to your workload.</p><a class="esc-link" href="#">Learn more</a></div>
+  <div class="esc-card esc-card--alt"><h3>GPU systems</h3><p>High-density, liquid-cooled.</p><a href="#">Learn more</a></div>
+</div>`,
+    react: `<Card><h3>Custom servers</h3></Card>
+<Card alt interactive>…</Card>`,
+  },
+  {
+    id: 'alert',
+    name: 'Alert',
+    description: 'Status uses solid fills with Charcoal text, the only way every status colour keeps 4.5:1 in both themes.',
+    a11y: 'Danger and warning use role="alert"; others role="status". Never rely on colour alone: write the status in the text.',
+    html: `<div class="esc-stack">
+  <div class="esc-alert esc-alert--success" role="status"><strong>Saved.</strong> Your changes are live.</div>
+  <div class="esc-alert esc-alert--warning" role="alert"><strong>Heads up.</strong> Maintenance starts at 02:00.</div>
+  <div class="esc-alert esc-alert--danger" role="alert"><strong>Error.</strong> The payment failed.</div>
+  <div class="esc-alert esc-alert--accent" role="status">New: liquid-cooled GPU racks.</div>
+  <div class="esc-alert" role="status">Neutral information.</div>
+</div>`,
+    react: `<Alert tone="success"><strong>Saved.</strong> Your changes are live.</Alert>`,
+  },
+  {
+    id: 'badge',
+    name: 'Badge',
+    description: 'Compact square-cornered tags. Status badges are solid fills with Charcoal text.',
+    a11y: 'Put the meaning in the text ("Active"), not only in the colour.',
+    html: `<div class="esc-cluster">
+  <span class="esc-badge">Neutral</span>
+  <span class="esc-badge esc-badge--accent">New</span>
+  <span class="esc-badge esc-badge--success">Active</span>
+  <span class="esc-badge esc-badge--warning">Pending</span>
+  <span class="esc-badge esc-badge--danger">Failed</span>
+</div>`,
+    react: `<Badge tone="success">Active</Badge>`,
+  },
+  {
+    id: 'table',
+    name: 'Table',
+    description: 'Tabular numbers, strong header rule, subtle row rules, scrolls horizontally on small screens.',
+    a11y: 'Use <caption>, <th scope> and keep the wrapper focusable only if it scrolls.',
+    html: `<div class="esc-table-wrap">
+  <table class="esc-table">
+    <caption>GPU systems</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">GPUs</th><th scope="col">Cooling</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">HX-8</th><td>8</td><td>Liquid</td></tr>
+      <tr><th scope="row">HX-4</th><td>4</td><td>Air</td></tr>
+    </tbody>
+  </table>
+</div>`,
+    react: null,
+  },
+  {
+    id: 'tabs',
+    name: 'Tabs',
+    description: 'Selected tab gets an accent underline and bold weight, so it never depends on colour alone.',
+    a11y: 'Needs the ARIA tabs pattern: role="tablist", role="tab" with aria-selected and aria-controls, role="tabpanel", arrow-key navigation (app code).',
+    html: `<div role="tablist" class="esc-tabs" aria-label="Product views">
+  <button role="tab" aria-selected="true" id="t1" aria-controls="p1">Overview</button>
+  <button role="tab" aria-selected="false" id="t2" aria-controls="p2" tabindex="-1">Specs</button>
+  <button role="tab" aria-selected="false" id="t3" aria-controls="p3" tabindex="-1">Support</button>
+</div>
+<div role="tabpanel" id="p1" aria-labelledby="t1" class="esc-card"><p>Overview content.</p></div>`,
+    react: null,
+  },
+  {
+    id: 'dialog',
+    name: 'Dialog',
+    description: 'Built on the native <dialog>: focus trapping, Esc to close and the backdrop come from the browser.',
+    a11y: 'Give it a heading and label (aria-labelledby). Return focus to the opener on close (the browser does this for showModal()).',
+    html: `<button class="esc-btn esc-btn--secondary" data-open-dialog="demo-dialog">Open dialog</button>
+<dialog class="esc-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+  <h3 id="demo-dialog-title">Confirm</h3>
+  <p>This action cannot be undone.</p>
+  <form method="dialog" class="esc-cluster"><button class="esc-btn esc-btn--danger" value="ok">Delete</button><button class="esc-btn esc-btn--secondary" value="cancel">Cancel</button></form>
+</dialog>`,
+    react: null,
+  },
+  {
+    id: 'navigation',
+    name: 'Breadcrumb & pagination',
+    description: 'Breadcrumbs mark the current page with aria-current; pagination reuses small buttons.',
+    a11y: 'Wrap in <nav> with an aria-label. aria-current="page" is also what styles the current item.',
+    html: `<nav class="esc-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Home</a></li><li><a href="#">Products</a></li><li aria-current="page">HX-8</li></ol></nav>
+<nav aria-label="Pagination"><ul class="esc-pagination">
+  <li><a class="esc-btn esc-btn--secondary esc-btn--sm" href="#">Previous</a></li>
+  <li><a class="esc-btn esc-btn--secondary esc-btn--sm" href="#">1</a></li>
+  <li><a class="esc-btn esc-btn--sm" href="#" aria-current="page">2</a></li>
+  <li><a class="esc-btn esc-btn--secondary esc-btn--sm" href="#">Next</a></li>
+</ul></nav>`,
+    react: null,
+  },
+  {
+    id: 'feedback',
+    name: 'Spinner, skeleton, tooltip',
+    description: 'Loading and hint patterns. Animations stop under prefers-reduced-motion.',
+    a11y: 'The spinner needs a text label. The tooltip is dismissible with Esc and stays while hovered or focused (WCAG 1.4.13).',
+    html: `<div class="esc-cluster">
+  <span class="esc-spinner" role="status"><span class="esc-sr-only">Loading</span></span>
+  <div class="esc-skeleton site-skel" aria-hidden="true"></div>
+  <esconet-tooltip text="Opens the documentation"><a class="esc-btn esc-btn--ghost" href="#">Hover or focus me</a></esconet-tooltip>
+</div>`,
+    react: `<Spinner label="Loading" />`,
+  },
+  {
+    id: 'identity',
+    name: 'Avatar, code, tagline',
+    description: 'Identity helpers: avatar initials, code blocks in the system monospace stack, and the brand taglines.',
+    a11y: 'Give avatars an accessible name (aria-label) when they carry meaning.',
+    html: `<div class="esc-cluster"><span class="esc-avatar" aria-label="Atri Ganguly">AG</span><esconet-tagline variant="primary"></esconet-tagline></div>
+<pre class="esc-code"><code>npm install @esconet/brand</code></pre>`,
+    react: `<EsconetTagline variant="secondary" />`,
+  },
+  {
+    id: 'layout',
+    name: 'Layout primitives',
+    description: 'Container, stack, cluster, grid, section and hero: composition without custom CSS.',
+    a11y: 'These are layout only; use real landmarks (header, nav, main, footer) around them.',
+    html: `<div class="esc-container esc-stack">
+  <p class="esc-eyebrow">Eyebrow</p>
+  <h3>Stack of content</h3>
+  <div class="esc-grid"><div class="esc-card">One</div><div class="esc-card">Two</div><div class="esc-card">Three</div></div>
+</div>`,
+    react: `<Container><Stack>…</Stack></Container>`,
+  },
+];

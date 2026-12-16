@@ -1,0 +1,77 @@
+{
+  "$description": "Esconet Brand Guidelines palette. Source: brand deck 'Colour Palette' (Esconet Blue #00529F, Light Blue #00AAED, Teal #00BFA6, Subtle Yellow #F9C730, Light Grey #DDDADA). Approved by Esconet on 2026-12-16: charcoal #111827 (near-black stand-in for the deck's #000000, owner-chosen), paper #f8f8f8 (Light Grey 20% tint, page surface), crimson #ff3b30 and green #10b981 (status colours carried over unchanged; the deck defines none). Pure black/white are never tokens.",
+  "color": {
+    "charcoal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.066667, 0.094118, 0.152941],
+        "hex": "#111827"
+      }
+    },
+    "esconetBlue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.321569, 0.623529],
+        "hex": "#00529f"
+      }
+    },
+    "lightBlue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.666667, 0.929412],
+        "hex": "#00aaed"
+      }
+    },
+    "teal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0, 0.74902, 0.65098],
+        "hex": "#00bfa6"
+      }
+    },
+    "subtleYellow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.976471, 0.780392, 0.188235],
+        "hex": "#f9c730"
+      }
+    },
+    "lightGrey": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.866667, 0.854902, 0.854902],
+        "hex": "#dddada"
+      }
+    },
+    "paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.972549, 0.972549, 0.972549],
+        "hex": "#f8f8f8"
+      }
+    },
+    "crimson": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 0.231373, 0.188235],
+        "hex": "#ff3b30"
+      }
+    },
+    "green": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.062745, 0.72549, 0.505882],
+        "hex": "#10b981"
+      }
+    }
+  }
+}

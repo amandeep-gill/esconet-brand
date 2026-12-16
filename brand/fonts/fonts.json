@@ -1,0 +1,93 @@
+{
+  "$description": "Official Esconet brand fonts (static TTF, upright 400/500/600/700), cut unmodified from the official Google Fonts variable files (Manrope Version 4.505; Inter Version 4.001 at opsz 14), 2026-12-14. Code uses the system monospace stack, no shipped mono font. SIL Open Font License 1.1, shipped unmodified.",
+  "files": [
+    {
+      "role": "display",
+      "family": "Manrope",
+      "weight": 400,
+      "file": "ttf/Manrope-Regular.ttf",
+      "postScriptName": "Manrope-Regular",
+      "version": "Version 4.505",
+      "sha256": "0cc67400ee65f84fb5b90509a8fd6359ed00874be83a58579e51a0ce1ad59745",
+      "license": "licenses/manrope-OFL.txt",
+      "licenseSha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "role": "display",
+      "family": "Manrope",
+      "weight": 500,
+      "file": "ttf/Manrope-Medium.ttf",
+      "postScriptName": "Manrope-Medium",
+      "version": "Version 4.505",
+      "sha256": "efba404a0a9010748ea86a5f5f5a9ad1057b6d3ecc6caf12d0837fdf17acb36d",
+      "license": "licenses/manrope-OFL.txt",
+      "licenseSha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "role": "display",
+      "family": "Manrope",
+      "weight": 600,
+      "file": "ttf/Manrope-SemiBold.ttf",
+      "postScriptName": "Manrope-SemiBold",
+      "version": "Version 4.505",
+      "sha256": "093dfc7854b46e0708d0896e8e5f0eb38aa60b609aef80c6a7703ef0314160ba",
+      "license": "licenses/manrope-OFL.txt",
+      "licenseSha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "role": "display",
+      "family": "Manrope",
+      "weight": 700,
+      "file": "ttf/Manrope-Bold.ttf",
+      "postScriptName": "Manrope-Bold",
+      "version": "Version 4.505",
+      "sha256": "74fdd821fb2617834d19325aeacc72f085a4478c8dbb90bc34cd2ee8896e6a0b",
+      "license": "licenses/manrope-OFL.txt",
+      "licenseSha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "role": "body",
+      "family": "Inter",
+      "weight": 400,
+      "file": "ttf/Inter-Regular.ttf",
+      "postScriptName": "Inter-Regular",
+      "version": "Version 4.001;git-66647c0bb",
+      "sha256": "a2af8331dc264861e0abb589b1647039f59ce328e97e9a45620c2c1c7ff76a53",
+      "license": "licenses/inter-OFL.txt",
+      "licenseSha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "role": "body",
+      "family": "Inter",
+      "weight": 500,
+      "file": "ttf/Inter-Medium.ttf",
+      "postScriptName": "Inter-Medium",
+      "version": "Version 4.001;git-66647c0bb",
+      "sha256": "dc4a10ea64cf19e97712ae0ed40d689970b956847d229335217f73b2d8d9e5df",
+      "license": "licenses/inter-OFL.txt",
+      "licenseSha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "role": "body",
+      "family": "Inter",
+      "weight": 600,
+      "file": "ttf/Inter-SemiBold.ttf",
+      "postScriptName": "Inter-SemiBold",
+      "version": "Version 4.001;git-66647c0bb",
+      "sha256": "4d98a013ed1741312ae274f553e33d900510846159ffd214a0332120de9e8250",
+      "license": "licenses/inter-OFL.txt",
+      "licenseSha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "role": "body",
+      "family": "Inter",
+      "weight": 700,
+      "file": "ttf/Inter-Bold.ttf",
+      "postScriptName": "Inter-Bold",
+      "version": "Version 4.001;git-66647c0bb",
+      "sha256": "be6c1fedff2dbc21140f8b6ae833580d164ec8a9fda12cf5d5c288bb4a38d1cb",
+      "license": "licenses/inter-OFL.txt",
+      "licenseSha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    }
+  ]
+}

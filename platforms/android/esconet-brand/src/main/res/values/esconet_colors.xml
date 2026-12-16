@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). -->
+<resources>
+    <color name="esc_charcoal">#111827</color>
+    <color name="esc_esconet_blue">#00529F</color>
+    <color name="esc_light_blue">#00AAED</color>
+    <color name="esc_teal">#00BFA6</color>
+    <color name="esc_subtle_yellow">#F9C730</color>
+    <color name="esc_light_grey">#DDDADA</color>
+    <color name="esc_paper">#F8F8F8</color>
+    <color name="esc_crimson">#FF3B30</color>
+    <color name="esc_green">#10B981</color>
+    <color name="esc_bg">#F8F8F8</color>
+    <color name="esc_fg">#111827</color>
+    <color name="esc_fg_strong">#111827</color>
+    <color name="esc_fg_muted">#111827</color>
+    <color name="esc_bg_alt">#F8F8F8</color>
+    <color name="esc_fg_on_alt">#111827</color>
+    <color name="esc_accent">#00529F</color>
+    <color name="esc_border_strong">#111827</color>
+    <color name="esc_border_subtle">#DDDADA</color>
+    <color name="esc_accent_fill">#00529F</color>
+    <color name="esc_on_accent_fill">#F8F8F8</color>
+    <color name="esc_accent_fill_hover">#111827</color>
+    <color name="esc_indicator">#00529F</color>
+    <color name="esc_danger">#FF3B30</color>
+    <color name="esc_warning">#F9C730</color>
+    <color name="esc_success">#10B981</color>
+    <color name="esc_on_status">#111827</color>
+</resources>

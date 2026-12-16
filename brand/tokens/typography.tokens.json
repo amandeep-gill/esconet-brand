@@ -1,0 +1,156 @@
+{
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": ["Manrope", "Helvetica Neue", "Arial", "system-ui", "sans-serif"],
+        "$description": "Titles, headings and key statements",
+        "$extensions": {
+          "com.esconet": {
+            "family": "Manrope",
+            "role": "Titles, headings and key statements"
+          }
+        }
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Inter",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "Noto Sans Devanagari",
+          "Nirmala UI",
+          "Kohinoor Devanagari",
+          "sans-serif"
+        ],
+        "$description": "Subtitles, paragraphs and body copy",
+        "$extensions": {
+          "com.esconet": {
+            "family": "Inter",
+            "role": "Subtitles, paragraphs and body copy"
+          }
+        }
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": ["ui-monospace", "SF Mono", "Menlo", "Cascadia Mono", "Liberation Mono", "Consolas", "Courier New", "monospace"],
+        "$description": "Code and data (system monospace: the Esconet deck defines no mono typeface)",
+        "$extensions": {
+          "com.esconet": {
+            "family": "ui-monospace",
+            "role": "Code and data (system monospace stack, no shipped font)"
+          }
+        }
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$extensions": {
+        "com.esconet": {
+          "status": "approved",
+          "note": "Carried over from the HexaData foundations; the Esconet deck gives pt sizes per role only. Approved by Esconet on 2026-12-16."
+        }
+      },
+      "xs": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        }
+      },
+      "base": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        }
+      },
+      "3xl": {
+        "$value": {
+          "value": 1.875,
+          "unit": "rem"
+        }
+      },
+      "4xl": {
+        "$value": {
+          "value": 2.25,
+          "unit": "rem"
+        }
+      },
+      "5xl": {
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      },
+      "6xl": {
+        "$value": {
+          "value": 3.75,
+          "unit": "rem"
+        }
+      }
+    },
+    "lineHeight": {
+      "$type": "number",
+      "$extensions": {
+        "com.esconet": {
+          "status": "approved",
+          "note": "Carried over from the HexaData foundations; the Esconet deck gives pt sizes per role only. Approved by Esconet on 2026-12-16."
+        }
+      },
+      "tight": {
+        "$value": 1.2
+      },
+      "snug": {
+        "$value": 1.35
+      },
+      "normal": {
+        "$value": 1.5
+      },
+      "relaxed": {
+        "$value": 1.7
+      }
+    }
+  }
+}

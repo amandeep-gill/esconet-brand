@@ -1,0 +1,84 @@
+{
+  "$generated": "GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).",
+  "version": "1.0.1",
+  "revision": 1,
+  "colors": {
+    "charcoal": "#111827",
+    "esconet-blue": "#00529F",
+    "light-blue": "#00AAED",
+    "teal": "#00BFA6",
+    "subtle-yellow": "#F9C730",
+    "light-grey": "#DDDADA",
+    "paper": "#F8F8F8",
+    "crimson": "#FF3B30",
+    "green": "#10B981"
+  },
+  "fonts": {
+    "display": {
+      "family": "Manrope",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "mono": {
+      "family": "ui-monospace",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  },
+  "logos": [
+    {
+      "id": "centered-primary-on-light",
+      "sha256": "fcee63f88f14e185db8298e5b911eedc42eff377950cfd96a5988254dfa826c0"
+    },
+    {
+      "id": "centered-primary-on-dark",
+      "sha256": "bea7145617295b1c3dc86a53e4c691e99c7a387452792d02280e1884a775ab60"
+    },
+    {
+      "id": "centered-mono",
+      "sha256": "688af77923a9be70b6b6fd340aac684aab573adb2b3f0991f8c504690759903c"
+    },
+    {
+      "id": "horizontal-primary-on-light",
+      "sha256": "d7f3c17e86d9396404a2ed609ae6fd4ef47ac2bf0cb6dd2a6ab29ec8aef9b2e6"
+    },
+    {
+      "id": "horizontal-primary-on-dark",
+      "sha256": "d2bc879694d53af7d92daa5a31dbb515dfe6e8f60b17cbe487b958ac6897d684"
+    },
+    {
+      "id": "horizontal-mono",
+      "sha256": "9288e9bb52ec6d66ae4db296d86c05d1c549ef4acc4efce007da8842b7035bc1"
+    },
+    {
+      "id": "icon-on-light",
+      "sha256": "b60c0b21d776b537ec6fe7dc9dde73798d820cd4a9faf05b0e6387d9d1159bbd"
+    },
+    {
+      "id": "icon-on-dark",
+      "sha256": "0be8521feaa589a1022b2ed99c3a8ea4aca19393fededff9f7e964bbb97eaf84"
+    }
+  ],
+  "descriptor": "enterprise technology solutions",
+  "taglines": {
+    "primary": "Expertise That Speaks Through Technology.",
+    "secondary": "Precise in knowledge. Confident in communication. Credible in every claim."
+  }
+}

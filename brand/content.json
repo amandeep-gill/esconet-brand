@@ -1,0 +1,17 @@
+{
+  "source": "Esconet Brand Guidelines (deck, 2026-12)",
+  "owner": "Esconet Technologies Limited",
+  "revision": 1,
+  "issuedAt": "2026-12-14T00:00:00Z",
+  "taglines": {
+    "primary": "Expertise That Speaks Through Technology.",
+    "secondary": "Precise in knowledge. Confident in communication. Credible in every claim."
+  },
+  "fallbackColors": {
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "note": "The Esconet brand deck: pure black/white are acceptable ONLY where the defined shades are technically unusable (print, email clients, forced-colors) or as a fallback. They are never palette or manifest tokens."
+  },
+  "descriptor": "enterprise technology solutions",
+  "origin": "https://amandeep-gill.github.io/esconet-brand"
+}

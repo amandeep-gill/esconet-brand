@@ -1,0 +1,89 @@
+name: Platforms
+# Compiles the generated non-web packages with their real toolchains. Kept separate from CI so a toolchain outage never blocks web work.
+on:
+  push: { branches: [main] }
+  pull_request: # no path filter: "platforms-ok" is a required check, so it has to report on every pull request
+permissions: { contents: read }
+concurrency: { group: 'platforms-${{ github.ref }}', cancel-in-progress: true }
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      # The wheel is built from the staged copy, which is what releases ship (fonts, logos and licence files included).
+      - run: npm ci --ignore-scripts && npm run build && npm run build:logos && npm run build:platforms
+      - run: pip install --require-hashes -r platforms/python/requirements-ci.txt
+      - name: Build the wheel with the hash-pinned backend and unpack it
+        run: |
+          (cd dist/platforms/python && python -m hatchling build -t wheel -d "$RUNNER_TEMP/wheel")
+          for f in /licenses/LICENSE /licenses/NOTICE /licenses/BRAND-LICENSE.md inter-tight-OFL.txt; do
+            python -m zipfile -l "$RUNNER_TEMP"/wheel/*.whl | grep -q "$f" || { echo "wheel lacks $f"; exit 1; }
+          done
+          python -m zipfile -e "$RUNNER_TEMP"/wheel/*.whl "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
+      - run: python -I -m unittest discover -s platforms/python/tests -v
+
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      # Fonts and logos are staged (not committed twice), so build the package from the staged copy.
+      - run: npm ci --ignore-scripts && npm run build && npm run build:logos && npm run build:platforms
+      - name: Install Flutter at a pinned tag and commit (no third-party action)
+        env: { FLUTTER_VERSION: '3.50.1', FLUTTER_COMMIT: ae9b586f34a8443573f82ef57c3bf914a908cbf7 }
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter/bin/flutter" --version
+      - run: flutter pub get
+        working-directory: dist/platforms/flutter
+      - run: flutter analyze --no-fatal-infos
+        working-directory: dist/platforms/flutter
+      - run: flutter test
+        working-directory: dist/platforms/flutter
+
+  swift:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: swift build
+      - run: swift test
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: platforms/android } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        # basic = the MIT-licensed cache; the default provider carries separate terms of use.
+        with: { gradle-version: '8.14.4', cache-provider: basic }
+      - run: gradle :esconet-brand:assembleRelease
+
+  platforms-ok:
+    # The one required check for the four toolchain builds.
+    needs: [python, flutter, swift, android]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env: { RESULTS: "${{ join(needs.*.result, ' ') }}" }
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do test "$r" = success; done

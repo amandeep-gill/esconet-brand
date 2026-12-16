@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). -->
+<resources>
+    <color name="esc_bg">#111827</color>
+    <color name="esc_fg">#F8F8F8</color>
+    <color name="esc_fg_strong">#F8F8F8</color>
+    <color name="esc_fg_muted">#DDDADA</color>
+    <color name="esc_bg_alt">#111827</color>
+    <color name="esc_fg_on_alt">#F8F8F8</color>
+    <color name="esc_accent">#00AAED</color>
+    <color name="esc_border_strong">#DDDADA</color>
+    <color name="esc_border_subtle">#DDDADA</color>
+    <color name="esc_accent_fill">#00AAED</color>
+    <color name="esc_on_accent_fill">#111827</color>
+    <color name="esc_accent_fill_hover">#00BFA6</color>
+    <color name="esc_indicator">#00AAED</color>
+    <color name="esc_danger">#FF3B30</color>
+    <color name="esc_warning">#F9C730</color>
+    <color name="esc_success">#10B981</color>
+    <color name="esc_on_status">#111827</color>
+</resources>

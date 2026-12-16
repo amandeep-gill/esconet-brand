@@ -1,0 +1,57 @@
+import { html, raw } from '../lib/html.mjs';
+import { logoMarkup, page } from '../lib/layout.mjs';
+
+/**
+ * The Brand Kit PDF is the website's own pages (logo, colour, typography, foundations, components, legal) printed in one go,
+ * behind a cover and an introduction, so the PDF and the site can never drift apart.
+ */
+export function printKit(ctx, captured) {
+  const { data } = ctx;
+  const minor = data.kit;
+  const cover = html`<section class="print-page print-cover">
+    <div>${logoMarkup(ctx, { form: 'centered', size: 'xl', on: 'light', eager: true })}</div>
+    <div>
+      <p class="esc-eyebrow">Brand Kit v${minor}</p>
+      <h1>Esconet Brand Guidelines</h1>
+      <p class="site-lede">${data.taglines.primary}</p>
+      <p>${data.taglines.secondary}</p>
+    </div>
+    <p class="esc-help">
+      Issued ${data.issued}<br />The latest version is always at ${data.origin}/downloads/.
+    </p>
+  </section>`;
+  const intro = html`<section class="print-page">
+    <h2>About these guidelines</h2>
+    <p>
+      Esconet's logo and other branded elements are key to our company's unique identity and differentiation. These assets may not be used
+      in any manner that isn't expressly authorised in writing by Esconet or Esconet Technologies Limited.
+    </p>
+    <p>
+      The Esconet logo is our primary brand identifier and the most often-used element of Esconet's visual identity. It's our signature,
+      so consistent and proper use is important. Usage of our logo also implies a partnership or endorsement, so following the guidance
+      below is critical to ensure brand consistency across all touchpoints.
+    </p>
+    <h3>Examples of approved logo usage</h3>
+    <ul>
+      <li>For co-branding with partner logos.</li>
+      <li>When Esconet is a sponsor.</li>
+      <li>In a group of logos alongside other companies ("logo garden").</li>
+      <li>In educational or research applications that use Esconet technologies and products.</li>
+      <li>Any other forms of officially-approved usage.</li>
+    </ul>
+    <p><strong>Use the right size, use the right colour, keep it legible.</strong></p>
+    <h3>Our taglines</h3>
+    <p class="site-h2 esc-text-display">${data.taglines.primary}</p>
+    <p class="site-lede">${data.taglines.secondary}</p>
+    <h3>How to use this system</h3>
+    <p>
+      Developers import the package (CSS, Tailwind, React, React Native or web components) and never re-implement the brand. When the brand
+      changes, the brand is updated once at the source and every product receives the change. See the Stacks page of the website for
+      each integration.
+    </p>
+  </section>`;
+  const articles = captured.map((c) => html`<article class="print-page">${c.body}</article>`);
+  return page(ctx, { path: 'print/', title: 'Brand Kit (print)', print: true, body: html`${cover}${intro}${articles}` });
+}
+
+export { raw };

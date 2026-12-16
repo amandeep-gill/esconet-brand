@@ -1,0 +1,147 @@
+{
+  "$generated": "GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).",
+  "status": "UNPROOFED",
+  "warning": "CMYK values are a naive mathematical conversion from sRGB. They are NOT Pantone matches and NOT press-proofed. Have the printer proof and sign off before any print run, then record the approved values in brand/.",
+  "fallbacks": {
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "note": "The Esconet brand deck: pure black/white are acceptable ONLY where the defined shades are technically unusable (print, email clients, forced-colors) or as a fallback. They are never palette or manifest tokens."
+  },
+  "colors": {
+    "charcoal": {
+      "hex": "#111827",
+      "rgb": [
+        17,
+        24,
+        39
+      ],
+      "cmykNominal": [
+        56,
+        38,
+        0,
+        85
+      ],
+      "pantone": null
+    },
+    "esconetBlue": {
+      "hex": "#00529F",
+      "rgb": [
+        0,
+        82,
+        159
+      ],
+      "cmykNominal": [
+        100,
+        48,
+        0,
+        38
+      ],
+      "pantone": null
+    },
+    "lightBlue": {
+      "hex": "#00AAED",
+      "rgb": [
+        0,
+        170,
+        237
+      ],
+      "cmykNominal": [
+        100,
+        28,
+        0,
+        7
+      ],
+      "pantone": null
+    },
+    "teal": {
+      "hex": "#00BFA6",
+      "rgb": [
+        0,
+        191,
+        166
+      ],
+      "cmykNominal": [
+        100,
+        0,
+        13,
+        25
+      ],
+      "pantone": null
+    },
+    "subtleYellow": {
+      "hex": "#F9C730",
+      "rgb": [
+        249,
+        199,
+        48
+      ],
+      "cmykNominal": [
+        0,
+        20,
+        81,
+        2
+      ],
+      "pantone": null
+    },
+    "lightGrey": {
+      "hex": "#DDDADA",
+      "rgb": [
+        221,
+        218,
+        218
+      ],
+      "cmykNominal": [
+        0,
+        1,
+        1,
+        13
+      ],
+      "pantone": null
+    },
+    "paper": {
+      "hex": "#F8F8F8",
+      "rgb": [
+        248,
+        248,
+        248
+      ],
+      "cmykNominal": [
+        0,
+        0,
+        0,
+        3
+      ],
+      "pantone": null
+    },
+    "crimson": {
+      "hex": "#FF3B30",
+      "rgb": [
+        255,
+        59,
+        48
+      ],
+      "cmykNominal": [
+        0,
+        77,
+        81,
+        0
+      ],
+      "pantone": null
+    },
+    "green": {
+      "hex": "#10B981",
+      "rgb": [
+        16,
+        185,
+        129
+      ],
+      "cmykNominal": [
+        91,
+        0,
+        30,
+        27
+      ],
+      "pantone": null
+    }
+  }
+}

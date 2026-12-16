@@ -1,0 +1,184 @@
+{
+  "$description": "Esconet logo masters. Three files are official Esconet artwork as supplied by the brand owner on 2026-12-14 (identical to the Esconet Brand Guid.pptx deck): horizontal-primary-on-light, horizontal-primary-on-dark and icon-on-light. The other five ids are marked PLACEHOLDER tiles until the official files arrive; replace the file keeping the id and run `npm run logo:measure`. RASTER ONLY (500 px wordmarks, 300 px icon); vector masters will follow. These files are Esconet trademarks: see BRAND-LICENSE.md.",
+  "notice": "Esconet and the Esconet logo are trademarks of Esconet Technologies Limited. All rights reserved. Use only as permitted by BRAND-LICENSE.md (https://github.com/amandeep-gill/esconet-brand).",
+  "background": {
+    "light": "Use on light surfaces (--esc-bg in light mode).",
+    "dark": "Use on dark surfaces (--esc-bg in dark mode)."
+  },
+  "rules": {
+    "status": "approved",
+    "note": "Approved by Esconet on 2026-12-16. The Esconet Brand Guid.pptx deck defines no clear space, minimum size or misuse rules; these values were proposed and then approved by the brand owner.",
+    "clearSpace": "Keep clear on every side at least the height of the lowercase \"e\" of the logo (about 0.2 x logo height).",
+    "minWidthPx": {
+      "icon": 24,
+      "horizontal": 120,
+      "centered": 96
+    },
+    "never": [
+      "stretch or skew",
+      "recolour (use the mono variant instead)",
+      "place on a busy photo without a solid backing",
+      "add effects or outlines",
+      "rotate"
+    ]
+  },
+  "variants": [
+    {
+      "id": "centered-primary-on-light",
+      "form": "centered",
+      "tone": "primary",
+      "background": "light",
+      "file": "source/centered-primary-on-light.png",
+      "width": 500,
+      "height": 500,
+      "opaque": false,
+      "sha256": "fcee63f88f14e185db8298e5b911eedc42eff377950cfd96a5988254dfa826c0",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
+      "trim": {
+        "left": 90,
+        "top": 90,
+        "width": 320,
+        "height": 320
+      },
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
+    },
+    {
+      "id": "centered-primary-on-dark",
+      "form": "centered",
+      "tone": "primary",
+      "background": "dark",
+      "file": "source/centered-primary-on-dark.png",
+      "width": 500,
+      "height": 500,
+      "opaque": false,
+      "sha256": "bea7145617295b1c3dc86a53e4c691e99c7a387452792d02280e1884a775ab60",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
+      "trim": {
+        "left": 90,
+        "top": 90,
+        "width": 320,
+        "height": 320
+      },
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
+    },
+    {
+      "id": "centered-mono",
+      "form": "centered",
+      "tone": "mono",
+      "background": "dark",
+      "file": "source/centered-mono.png",
+      "width": 500,
+      "height": 500,
+      "opaque": false,
+      "sha256": "688af77923a9be70b6b6fd340aac684aab573adb2b3f0991f8c504690759903c",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
+      "trim": {
+        "left": 90,
+        "top": 90,
+        "width": 320,
+        "height": 320
+      },
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
+    },
+    {
+      "id": "horizontal-primary-on-light",
+      "form": "horizontal",
+      "tone": "primary",
+      "background": "light",
+      "file": "source/horizontal-primary-on-light.png",
+      "width": 500,
+      "height": 500,
+      "opaque": false,
+      "sha256": "d7f3c17e86d9396404a2ed609ae6fd4ef47ac2bf0cb6dd2a6ab29ec8aef9b2e6",
+      "kitRef": "Esconet Brand Guid.pptx p.6, Logo Usage (light background)",
+      "trim": {
+        "left": 28,
+        "top": 177,
+        "width": 454,
+        "height": 112
+      },
+      "suppliedAs": "chat attachment 2026-12-14"
+    },
+    {
+      "id": "horizontal-primary-on-dark",
+      "form": "horizontal",
+      "tone": "primary",
+      "background": "dark",
+      "file": "source/horizontal-primary-on-dark.png",
+      "width": 500,
+      "height": 500,
+      "opaque": false,
+      "sha256": "d2bc879694d53af7d92daa5a31dbb515dfe6e8f60b17cbe487b958ac6897d684",
+      "kitRef": "Esconet Brand Guid.pptx p.6, Logo Usage (dark background, white wordmark)",
+      "trim": {
+        "left": 9,
+        "top": 168,
+        "width": 484,
+        "height": 120
+      },
+      "suppliedAs": "chat attachment 2026-12-14"
+    },
+    {
+      "id": "horizontal-mono",
+      "form": "horizontal",
+      "tone": "mono",
+      "background": "dark",
+      "file": "source/horizontal-mono.png",
+      "width": 500,
+      "height": 500,
+      "opaque": false,
+      "sha256": "9288e9bb52ec6d66ae4db296d86c05d1c549ef4acc4efce007da8842b7035bc1",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
+      "trim": {
+        "left": 23,
+        "top": 194,
+        "width": 454,
+        "height": 112
+      },
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
+    },
+    {
+      "id": "icon-on-light",
+      "form": "icon",
+      "tone": "primary",
+      "background": "light",
+      "file": "source/icon-on-light.png",
+      "width": 300,
+      "height": 300,
+      "opaque": false,
+      "sha256": "b60c0b21d776b537ec6fe7dc9dde73798d820cd4a9faf05b0e6387d9d1159bbd",
+      "kitRef": "Esconet Brand Guid.pptx p.6, Logo Usage (icon, transparent, 300 px)",
+      "trim": {
+        "left": 9,
+        "top": 8,
+        "width": 283,
+        "height": 283
+      },
+      "suppliedAs": "Esconet Brand Guid.pptx media"
+    },
+    {
+      "id": "icon-on-dark",
+      "form": "icon",
+      "tone": "primary",
+      "background": "dark",
+      "file": "source/icon-on-dark.png",
+      "width": 500,
+      "height": 500,
+      "opaque": true,
+      "sha256": "0be8521feaa589a1022b2ed99c3a8ea4aca19393fededff9f7e964bbb97eaf84",
+      "kitRef": "PLACEHOLDER: official Esconet file not yet supplied",
+      "trim": {
+        "left": 0,
+        "top": 0,
+        "width": 500,
+        "height": 500
+      },
+      "suppliedAs": "none (placeholder)",
+      "placeholder": true
+    }
+  ]
+}

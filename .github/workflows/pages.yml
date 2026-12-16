@@ -1,0 +1,75 @@
+name: Pages
+# Deploys the website AND the hosted channel to GitHub Pages: on every push to main, and monthly so the signed manifest
+# never reaches its 120-day expiry. /v2/ follows main; released /<version>/ folders come from their release archive.
+# Needs: Settings > Pages > Source = "GitHub Actions", and the secret ESC_SIGNING_JWK (Ed25519 private JWK whose public key is
+# in brand/keys.json), best stored in the environment "signing" limited to main and v* tags.
+# Without the secret the run fails and the last good, signed deployment stays live.
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '17 3 1 * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: pages, cancel-in-progress: false }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned to full commit SHAs; Dependabot keeps them current.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build && npm run build:fonts && npm run build:logos
+      - name: Channel (unsigned here; the signing key never meets the build toolchain)
+        run: npm run build:channel
+      - run: npm run build:pdf
+      - run: npm run build:site
+      - name: Released version folders come from their release archives
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: node scripts/restore-pinned.mjs --out site-out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: site-unsigned, path: site-out, include-hidden-files: true, retention-days: 1 }
+
+  sign:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: signing
+    permissions: { contents: read, pages: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: site-unsigned, path: site-out }
+      - name: Sign /v2/ (no npm install in this job)
+        env: { ESC_SIGNING_JWK: '${{ secrets.ESC_SIGNING_JWK }}' }
+        run: node scripts/sign-channel.mjs --dir site-out --require-signed
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with: { path: site-out, include-hidden-files: true } # /.well-known/security.txt and .nojekyll
+
+  deploy:
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.deployment.outputs.page_url }}' }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  keepalive:
+    # GitHub pauses scheduled workflows after 60 days without commits: the runs that renew and watch the manifest included.
+    if: github.event_name != 'push' # the monthly run, or a manual one to try it
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { actions: write }
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
+        run: for w in ci.yml pages.yml codeql.yml scorecard.yml; do gh api -X PUT "repos/$REPO/actions/workflows/$w/enable"; done

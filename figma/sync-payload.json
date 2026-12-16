@@ -1,0 +1,241 @@
+{
+  "$generated": "GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).",
+  "version": "1.0.1",
+  "revision": 1,
+  "colors": {
+    "charcoal": {
+      "hex": "#111827",
+      "css": "--esc-charcoal"
+    },
+    "esconet-blue": {
+      "hex": "#00529F",
+      "css": "--esc-esconet-blue"
+    },
+    "light-blue": {
+      "hex": "#00AAED",
+      "css": "--esc-light-blue"
+    },
+    "teal": {
+      "hex": "#00BFA6",
+      "css": "--esc-teal"
+    },
+    "subtle-yellow": {
+      "hex": "#F9C730",
+      "css": "--esc-subtle-yellow"
+    },
+    "light-grey": {
+      "hex": "#DDDADA",
+      "css": "--esc-light-grey"
+    },
+    "paper": {
+      "hex": "#F8F8F8",
+      "css": "--esc-paper"
+    },
+    "crimson": {
+      "hex": "#FF3B30",
+      "css": "--esc-crimson"
+    },
+    "green": {
+      "hex": "#10B981",
+      "css": "--esc-green"
+    }
+  },
+  "roles": {
+    "bg": {
+      "light": "paper",
+      "dark": "charcoal",
+      "css": "--esc-bg"
+    },
+    "fg": {
+      "light": "charcoal",
+      "dark": "paper",
+      "css": "--esc-fg"
+    },
+    "fg-strong": {
+      "light": "charcoal",
+      "dark": "paper",
+      "css": "--esc-fg-strong"
+    },
+    "fg-muted": {
+      "light": "charcoal",
+      "dark": "light-grey",
+      "css": "--esc-fg-muted"
+    },
+    "bg-alt": {
+      "light": "paper",
+      "dark": "charcoal",
+      "css": "--esc-bg-alt"
+    },
+    "fg-on-alt": {
+      "light": "charcoal",
+      "dark": "paper",
+      "css": "--esc-fg-on-alt"
+    },
+    "accent": {
+      "light": "esconet-blue",
+      "dark": "light-blue",
+      "css": "--esc-accent"
+    },
+    "border-strong": {
+      "light": "charcoal",
+      "dark": "light-grey",
+      "css": "--esc-border-strong"
+    },
+    "border-subtle": {
+      "light": "light-grey",
+      "dark": "light-grey",
+      "css": "--esc-border-subtle"
+    },
+    "accent-fill": {
+      "light": "esconet-blue",
+      "dark": "light-blue",
+      "css": "--esc-accent-fill"
+    },
+    "on-accent-fill": {
+      "light": "paper",
+      "dark": "charcoal",
+      "css": "--esc-on-accent-fill"
+    },
+    "accent-fill-hover": {
+      "light": "charcoal",
+      "dark": "teal",
+      "css": "--esc-accent-fill-hover"
+    },
+    "indicator": {
+      "light": "esconet-blue",
+      "dark": "light-blue",
+      "css": "--esc-indicator"
+    },
+    "danger": {
+      "light": "crimson",
+      "dark": "crimson",
+      "css": "--esc-danger"
+    },
+    "warning": {
+      "light": "subtle-yellow",
+      "dark": "subtle-yellow",
+      "css": "--esc-warning"
+    },
+    "success": {
+      "light": "green",
+      "dark": "green",
+      "css": "--esc-success"
+    },
+    "on-status": {
+      "light": "charcoal",
+      "dark": "charcoal",
+      "css": "--esc-on-status"
+    }
+  },
+  "space": {
+    "0": 0,
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "16": 64,
+    "20": 80,
+    "24": 96,
+    "0-5": 2
+  },
+  "radius": {
+    "none": 0,
+    "sm": 2,
+    "md": 4,
+    "lg": 8,
+    "xl": 12,
+    "full": 9999
+  },
+  "fontSize": {
+    "xs": 12,
+    "sm": 14,
+    "base": 16,
+    "lg": 18,
+    "xl": 20,
+    "2xl": 24,
+    "3xl": 30,
+    "4xl": 36,
+    "5xl": 48,
+    "6xl": 60
+  },
+  "fonts": {
+    "display": {
+      "family": "Manrope",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    },
+    "mono": {
+      "family": "ui-monospace",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ]
+    }
+  },
+  "shadows": [
+    {
+      "name": "1",
+      "layers": [
+        {
+          "y": 1,
+          "blur": 2,
+          "alpha": 0.12
+        }
+      ]
+    },
+    {
+      "name": "2",
+      "layers": [
+        {
+          "y": 2,
+          "blur": 6,
+          "alpha": 0.14
+        },
+        {
+          "y": 1,
+          "blur": 2,
+          "alpha": 0.1
+        }
+      ]
+    },
+    {
+      "name": "3",
+      "layers": [
+        {
+          "y": 8,
+          "blur": 24,
+          "alpha": 0.18
+        },
+        {
+          "y": 2,
+          "blur": 6,
+          "alpha": 0.12
+        }
+      ]
+    }
+  ],
+  "taglines": {
+    "primary": "Expertise That Speaks Through Technology.",
+    "secondary": "Precise in knowledge. Confident in communication. Credible in every claim."
+  }
+}

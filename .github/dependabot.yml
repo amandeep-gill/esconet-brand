@@ -1,0 +1,42 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 5
+    groups:
+      dev-tooling: { dependency-type: development }
+    ignore:
+      # typescript-eslint supports TypeScript up to a given minor; let a human bump both together.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Types must match the lowest Node major we support and test in CI (22).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      # init, analyze and upload-sarif must always run the same version.
+      codeql: { patterns: ['github/codeql-action*'] }
+      actions: { patterns: ['*'], exclude-patterns: ['github/codeql-action*'] }
+  - package-ecosystem: pip
+    directory: /platforms/python
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      python-tooling: { patterns: ['*'] }
+  - package-ecosystem: gradle
+    directory: /platforms/android
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      android: { patterns: ['*'] }
+    ignore:
+      # A major Android Gradle plugin or Kotlin release needs a newer Gradle (pinned in platforms.yml): upgrade them by hand.
+      - dependency-name: 'com.android.*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'org.jetbrains.kotlin*'
+        update-types: ['version-update:semver-major']

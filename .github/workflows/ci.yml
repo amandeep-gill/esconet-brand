@@ -1,0 +1,83 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: '7 4 * * 3' }] # weekly: catches drift, expiry and new advisories on a quiet repo
+permissions: { contents: read }
+concurrency: { group: 'ci-${{ github.ref }}-${{ github.event_name }}', cancel-in-progress: true } # a push never cancels the weekly run
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { node: [22, 24] }
+    steps:
+      # Actions are pinned to full commit SHAs; Dependabot keeps them current.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false } # full history and tags: version:check compares with the last release
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: '${{ matrix.node }}', cache: npm }
+      - name: Lockfile is mandatory (integrity pins the font binaries and every dependency)
+        run: test -f package-lock.json || (echo "package-lock.json missing" && exit 1)
+      - run: npm ci --ignore-scripts
+      - name: Changes to what ships come with a changelog entry
+        if: github.event_name == 'pull_request' && matrix.node == 22
+        env: { BASE_REF: '${{ github.base_ref }}', PR_AUTHOR: '${{ github.event.pull_request.user.login }}' }
+        run: npm run changelog:check -- --base "origin/$BASE_REF"
+      - name: Generated files are in sync with brand/
+        run: npm run generate:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build && npm run build:fonts && npm run build:logos
+      - run: npm run test:dist
+      - run: npm run verify:release
+      - name: Committed Brand Kit PDF carries the current brand fingerprint
+        run: npm run pdf:check
+      - name: Version follows MAJOR.VISUAL.CHORE (compared with the last release tag)
+        run: npm run version:check
+      - name: Documentation is current (index, kit versions, citation, legal review date)
+        run: npm run docs:check
+      - name: External documentation links still respond (weekly only, so pull requests never depend on the network)
+        if: github.event_name == 'schedule' && matrix.node == 22
+        run: npm run links:check
+      - name: The live signed manifest and security.txt are not close to expiry (weekly only)
+        if: github.event_name == 'schedule' && matrix.node == 22
+        run: npm run expiry:check
+      - name: Dependency audit (runtime deps must be clean)
+        run: npm audit --omit=dev --audit-level=high
+
+  node20:
+    # package.json promises Node >=20: the built package must still load there.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm run build && npm run build:fonts && npm run build:logos
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 20 }
+      - run: node --version && node --test test/dist.test.mjs
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: verify
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build && npm run build:fonts && npm run build:logos
+      - name: Strict-CSP, live-update, component-contrast checks in real Chromium
+        run: npm run test:e2e
+      - name: Website axe WCAG 2.2 AA (light and dark), links, console, phone width
+        run: npm run test:site

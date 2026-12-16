@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`). Install: copy to %AppData%\Microsoft\Templates\Document Themes\Theme Colors\ -->
+<a:clrScheme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Esconet">
+  <a:dk1><a:srgbClr val="111827"/></a:dk1>
+  <a:lt1><a:srgbClr val="F8F8F8"/></a:lt1>
+  <a:dk2><a:srgbClr val="111827"/></a:dk2>
+  <a:lt2><a:srgbClr val="DDDADA"/></a:lt2>
+  <a:accent1><a:srgbClr val="00529F"/></a:accent1>
+  <a:accent2><a:srgbClr val="00BFA6"/></a:accent2>
+  <a:accent3><a:srgbClr val="00AAED"/></a:accent3>
+  <a:accent4><a:srgbClr val="10B981"/></a:accent4>
+  <a:accent5><a:srgbClr val="F9C730"/></a:accent5>
+  <a:accent6><a:srgbClr val="FF3B30"/></a:accent6>
+  <a:hlink><a:srgbClr val="00529F"/></a:hlink>
+  <a:folHlink><a:srgbClr val="111827"/></a:folHlink>
+</a:clrScheme>

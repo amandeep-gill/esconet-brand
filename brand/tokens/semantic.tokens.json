@@ -1,0 +1,145 @@
+{
+  "$description": "Semantic roles per theme mode, as aliases to palette colours. Style with roles, never raw palette.",
+  "semantic": {
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.paper}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "fgStrong": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "bgAlt": {
+        "$type": "color",
+        "$value": "{color.paper}"
+      },
+      "fgOnAlt": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.esconetBlue}"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "borderSubtle": {
+        "$type": "color",
+        "$value": "{color.lightGrey}"
+      },
+      "accentFill": {
+        "$type": "color",
+        "$value": "{color.esconetBlue}"
+      },
+      "onAccentFill": {
+        "$type": "color",
+        "$value": "{color.paper}"
+      },
+      "accentFillHover": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.esconetBlue}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.crimson}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.subtleYellow}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green}"
+      },
+      "onStatus": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      }
+    },
+    "dark": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.paper}"
+      },
+      "fgStrong": {
+        "$type": "color",
+        "$value": "{color.paper}"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "{color.lightGrey}"
+      },
+      "bgAlt": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "fgOnAlt": {
+        "$type": "color",
+        "$value": "{color.paper}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.lightBlue}"
+      },
+      "borderStrong": {
+        "$type": "color",
+        "$value": "{color.lightGrey}"
+      },
+      "borderSubtle": {
+        "$type": "color",
+        "$value": "{color.lightGrey}"
+      },
+      "accentFill": {
+        "$type": "color",
+        "$value": "{color.lightBlue}"
+      },
+      "onAccentFill": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      },
+      "accentFillHover": {
+        "$type": "color",
+        "$value": "{color.teal}"
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{color.lightBlue}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.crimson}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.subtleYellow}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.green}"
+      },
+      "onStatus": {
+        "$type": "color",
+        "$value": "{color.charcoal}"
+      }
+    }
+  }
+}
