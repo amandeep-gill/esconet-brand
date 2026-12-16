@@ -23,7 +23,7 @@ jobs:
       - name: Build the wheel with the hash-pinned backend and unpack it
         run: |
           (cd dist/platforms/python && python -m hatchling build -t wheel -d "$RUNNER_TEMP/wheel")
-          for f in /licenses/LICENSE /licenses/NOTICE /licenses/BRAND-LICENSE.md inter-tight-OFL.txt; do
+          for f in /licenses/LICENSE /licenses/NOTICE /licenses/BRAND-LICENSE.md manrope-OFL.txt inter-OFL.txt; do
             python -m zipfile -l "$RUNNER_TEMP"/wheel/*.whl | grep -q "$f" || { echo "wheel lacks $f"; exit 1; }
           done
           python -m zipfile -e "$RUNNER_TEMP"/wheel/*.whl "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
