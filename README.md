@@ -338,3 +338,7 @@ Every push runs (see [`.github/workflows`](.github/workflows)):
 <sub>Esconet, the Esconet logo and the Esconet taglines are trademarks of Esconet Technologies Limited. Use of the name, logos and taglines is governed by [BRAND-LICENSE.md](BRAND-LICENSE.md). Software licensed under [Apache-2.0](LICENSE). Brand and permission questions: esconet.marketing12@gmail.com.</sub>
 
 </div>
+
+## Credits
+
+The generator behind this package began as the HexaData Brand system, created by [Atri Ganguly](https://github.com/atriganguly). Esconet Brand keeps that work's structure and tooling under Apache-2.0; every Esconet brand value, name and asset is Esconet's own.

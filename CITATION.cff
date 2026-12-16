@@ -5,6 +5,9 @@ abstract: 'The official Esconet brand system: logo, colour, type, foundations an
 type: software
 authors:
   - name: Esconet (Esconet Technologies Limited)
+  - family-names: Ganguly
+    given-names: Atri
+    alias: atriganguly
 repository-code: https://github.com/amandeep-gill/esconet-brand
 url: https://amandeep-gill.github.io/esconet-brand/
 license: Apache-2.0
