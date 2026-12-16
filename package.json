@@ -1,6 +1,6 @@
 {
   "name": "@esconet/brand",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Esconet brand system (colour, type, logos, taglines, foundations, components) for web, React, React Native and Tailwind, generated from one source of truth. No runtime dependencies and no browser storage; live brand updates from the brand origin are on by default and can be turned off.",
   "license": "Apache-2.0 AND OFL-1.1 AND LicenseRef-Esconet-Brand",
   "author": "Esconet (Esconet Technologies Limited)",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (2026-12-16)
+
+Chore release: no change to any brand value, colour, shape or component style.
+
+- CI: the Python wheel check now looks for the Manrope and Inter licence texts, and the Flutter token test uses the Esconet palette (both still carried HexaData values).
+- Credits: the README and `CITATION.cff` credit Atri Ganguly, author of the HexaData Brand system this generator began as.
+- Repository: `main` is the only branch.
+
 ## 1.0.1 (2026-12-16)
 
 Chore release: no change to any brand value, colour, shape or component style.

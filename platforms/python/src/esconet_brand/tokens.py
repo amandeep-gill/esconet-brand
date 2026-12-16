@@ -3,7 +3,7 @@
 
 BRAND_SOURCE = "Esconet Brand Guidelines (deck, 2026-12)"
 BRAND_REVISION = 1
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 ORIGIN = "https://amandeep-gill.github.io/esconet-brand"
 DESCRIPTOR = "enterprise technology solutions"
 

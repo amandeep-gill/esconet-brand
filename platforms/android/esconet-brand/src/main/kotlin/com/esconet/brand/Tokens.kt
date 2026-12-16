@@ -4,7 +4,7 @@ package com.esconet.brand
 import androidx.compose.ui.graphics.Color
 
 object EsconetBrand {
-    const val VERSION = "1.0.1"
+    const val VERSION = "1.0.2"
     const val REVISION = 1
     const val DESCRIPTOR = "enterprise technology solutions"
     const val PRIMARY_TAGLINE = "Expertise That Speaks Through Technology."

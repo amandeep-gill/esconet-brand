@@ -2,7 +2,7 @@
 import SwiftUI
 
 public enum EsconetBrand {
-    public static let version = "1.0.1"
+    public static let version = "1.0.2"
     public static let revision = 1
     public static let descriptor = "enterprise technology solutions"
     public static let primaryTagline = "Expertise That Speaks Through Technology."

@@ -42,7 +42,7 @@
   <b>One source, generated everywhere, updated everywhere.</b>
 </p>
 
-> **Status:** <!-- esc:begin status -->v1.0.1 is released ([release notes](https://github.com/amandeep-gill/esconet-brand/releases/tag/v1.0.1)).<!-- esc:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
+> **Status:** <!-- esc:begin status -->v1.0.2 is released ([release notes](https://github.com/amandeep-gill/esconet-brand/releases/tag/v1.0.2)).<!-- esc:end status --> npm and PyPI publishing is on hold; install from the GitHub release assets or use the hosted channel.
 
 ## Contents
 
@@ -77,7 +77,7 @@
 
 ```bash
 npm install @esconet/brand        # only after npm publishing is switched on (not published yet)
-npm install https://github.com/amandeep-gill/esconet-brand/releases/download/v1.0.1/esconet-brand-1.0.1.tgz   # current release
+npm install https://github.com/amandeep-gill/esconet-brand/releases/download/v1.0.2/esconet-brand-1.0.2.tgz   # current release
 ```
 
 <!-- esc:end install -->
@@ -225,8 +225,8 @@ Your own manifest instead of the brand channel: `<EsconetProvider remote={{ url,
 
 ```html
 <script
-  src="https://amandeep-gill.github.io/esconet-brand/1.0.1/js/esconet.js"
-  integrity="sha384-…the value of js/esconet.js in /1.0.1/integrity.json"
+  src="https://amandeep-gill.github.io/esconet-brand/1.0.2/js/esconet.js"
+  integrity="sha384-…the value of js/esconet.js in /1.0.2/integrity.json"
   crossorigin="anonymous"
 ></script>
 ```
@@ -258,7 +258,7 @@ Nothing here needs `unsafe-inline`, `unsafe-eval` or inline scripts. Self-hosted
 default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'
 ```
 
-To use the hosted channel add `connect-src https://amandeep-gill.github.io; img-src 'self' https://amandeep-gill.github.io/esconet-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- esc:begin csp -->(`https://amandeep-gill.github.io/esconet-brand/1.0.1/`)<!-- esc:end csp -->, never to the whole origin.
+To use the hosted channel add `connect-src https://amandeep-gill.github.io; img-src 'self' https://amandeep-gill.github.io/esconet-brand/`. If you also load files from it, scope `script-src`, `style-src` and `font-src` to the path <!-- esc:begin csp -->(`https://amandeep-gill.github.io/esconet-brand/1.0.2/`)<!-- esc:end csp -->, never to the whole origin.
 
 ### Operating keys and manifests
 

@@ -1,7 +1,7 @@
 // GENERATED FILE: DO NOT EDIT. Source: brand/ (run `npm run generate`).
 import 'dart:ui' show Color;
 
-const String esconetBrandVersion = "1.0.1";
+const String esconetBrandVersion = "1.0.2";
 const int esconetBrandRevision = 1;
 const String esconetDescriptor = "enterprise technology solutions";
 const String esconetPrimaryTagline = "Expertise That Speaks Through Technology.";
